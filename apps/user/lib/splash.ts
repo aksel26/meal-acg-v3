@@ -15,8 +15,8 @@ export const SPLASH_VIDEO_SRC = "/noprecache/splash/splash-20261203-4.mp4";
 /** 영상 첫 프레임. 영상을 불러오는 동안 보인다 */
 export const SPLASH_POSTER_SRC = "/noprecache/splash/splash-20261203-4-poster.jpg";
 /** PC처럼 가로가 긴 화면(SPLASH_WIDE_QUERY)에서 쓰는 가로 영상과 첫 프레임 */
-export const SPLASH_VIDEO_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-1.mp4";
-export const SPLASH_POSTER_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-1-poster.jpg";
+export const SPLASH_VIDEO_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-2.mp4";
+export const SPLASH_POSTER_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-2-poster.jpg";
 /** 이 조건이면 가로 영상을 쓴다. 가로가 세로보다 길거나 같은 화면이다 */
 export const SPLASH_WIDE_QUERY = "(min-aspect-ratio: 1/1)";
 /** 영상이 흰 화면으로 넘어가기 시작하는 시각(초): 102프레임 / 30fps */

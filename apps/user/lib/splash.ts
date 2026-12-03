@@ -11,12 +11,12 @@ export const SPLASH_SEEN_KEY = "acg:user:splash-seen";
  * 서비스 워커 precache에서 빠지도록 public/noprecache 아래에 둔다(next.config.ts publicExcludes).
  * 영상 런타임 캐시는 CacheFirst라서 영상을 바꿀 때는 파일 이름도 바꾼다.
  */
-export const SPLASH_VIDEO_SRC = "/noprecache/splash/splash-20261203-5.mp4";
+export const SPLASH_VIDEO_SRC = "/noprecache/splash/splash-20261203-6.mp4";
 /** 영상 첫 프레임. 영상을 불러오는 동안 보인다 */
-export const SPLASH_POSTER_SRC = "/noprecache/splash/splash-20261203-5-poster.jpg";
+export const SPLASH_POSTER_SRC = "/noprecache/splash/splash-20261203-6-poster.jpg";
 /** PC처럼 가로가 긴 화면(SPLASH_WIDE_QUERY)에서 쓰는 가로 영상과 첫 프레임 */
-export const SPLASH_VIDEO_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-3.mp4";
-export const SPLASH_POSTER_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-3-poster.jpg";
+export const SPLASH_VIDEO_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-4.mp4";
+export const SPLASH_POSTER_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-4-poster.jpg";
 /** 이 조건이면 가로 영상을 쓴다. 가로가 세로보다 길거나 같은 화면이다 */
 export const SPLASH_WIDE_QUERY = "(min-aspect-ratio: 1/1)";
 /**

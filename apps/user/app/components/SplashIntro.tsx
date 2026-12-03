@@ -33,14 +33,11 @@ function drawBackdropIris(video: HTMLVideoElement, circle: HTMLDivElement | null
   const cx = box.left + (box.width - SPLASH_IRIS.videoW * k) / 2 + SPLASH_IRIS.cx * k;
   const cy = box.top + (box.height - SPLASH_IRIS.videoH * k) / 2 + SPLASH_IRIS.cy * k;
   const r = SPLASH_IRIS.r * k * easeInOutCubic(p);
-  // 영상의 원 가장자리처럼 금빛으로 잠깐 빛나다가 다 열리면 사라진다
-  const glow = 4 * p * (1 - p) * 0.85;
   Object.assign(circle.style, {
     left: `${cx - r}px`,
     top: `${cy - r}px`,
     width: `${2 * r}px`,
     height: `${2 * r}px`,
-    boxShadow: `0 0 ${24 * k}px ${10 * k}px rgba(255, 217, 138, ${glow})`,
   });
 }
 

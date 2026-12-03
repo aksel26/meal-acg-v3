@@ -478,10 +478,10 @@ function CollectionListView({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.04 }}
                 onClick={() => onSelect(col)}
-                className={`group w-full rounded-[18px] px-4 py-3 text-left transition-colors active:scale-[0.96] ${
+                className={`group w-full rounded-[18px] px-4 py-3 text-left transition-colors hover:bg-[var(--xmas-green)] hover:text-white active:scale-[0.96] ${
                   selectedCollectionId === col.id
                     ? "bg-[var(--xmas-green)] text-white"
-                    : "bg-[rgba(244,244,244,0.58)] hover:bg-[var(--xmas-green-light)]"
+                    : "bg-[rgba(244,244,244,0.58)]"
                 }`}
               >
                 <div className="flex items-center justify-between">

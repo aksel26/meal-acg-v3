@@ -20,12 +20,26 @@ export const SPLASH_POSTER_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-3
 /** 이 조건이면 가로 영상을 쓴다. 가로가 세로보다 길거나 같은 화면이다 */
 export const SPLASH_WIDE_QUERY = "(min-aspect-ratio: 1/1)";
 /**
- * 세로 영상 양옆 배경(3:4~1:1 화면)을 흰색으로 바꾸기 시작하는 시각(초)과 걸리는 시간.
- * 영상 끝에 산타 자리에서 흰 원이 열리는데(102~120프레임), 원이 영상 옆 가장자리에 닿는 때가 약 3.68초,
- * 옆 가장자리를 다 덮는 때가 약 3.87초다. SplashIntro가 requestVideoFrameCallback으로 프레임마다 시각을 확인한다.
+ * 세로 영상 끝의 원형 전환: 산타 자리에서 흰 원이 열린다(Remotion GiftDropScene의 iris, 102~120프레임).
+ * 3:4~1:1 화면에서는 영상 양옆 배경에도 같은 원을 그려 영상과 맞춘다(SplashIntro, requestVideoFrameCallback).
+ * 값은 세로 영상 px(1080×1920) 기준이다. 영상의 원 위치나 시점이 바뀌면 같이 고친다.
  */
-export const SPLASH_FADE_TO_WHITE_AT = 3.68;
-export const SPLASH_BACKDROP_FADE_MS = 190;
+export const SPLASH_IRIS = {
+  cx: 553.68,
+  cy: 765.88,
+  r: 1340.06,
+  startFrame: 102,
+  frames: 18,
+  fps: 30,
+  videoW: 1080,
+  videoH: 1920,
+} as const;
+/**
+ * requestVideoFrameCallback이 없는 브라우저는 timeupdate로 시각을 보고 양옆 배경을 한꺼번에 흰색으로 바꾼다.
+ * 원이 옆 가장자리에 닿는 때가 약 3.68초, 다 덮는 때가 약 3.87초다. timeupdate는 최대 약 0.25초 늦게 오므로 조금 일찍 시작한다.
+ */
+export const SPLASH_FADE_TO_WHITE_AT = 3.6;
+export const SPLASH_BACKDROP_FADE_MS = 300;
 
 /**
  * 첫 화면을 그리기 전에 스플래시를 보여 줄지 정해 <html data-splash="on|off">로 남긴다.

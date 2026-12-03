@@ -4,6 +4,8 @@ import "@repo/ui/styles.css";
 import type { Metadata, Viewport } from "next";
 import QueryProvider from "./providers/QueryProvider"; // 위에서 생성한 Provider 임포트
 import MotionProvider from "./providers/MotionProvider";
+import SplashIntro from "./components/SplashIntro";
+import { SPLASH_DECIDE_SCRIPT } from "@/lib/splash";
 import { Analytics } from "@vercel/analytics/next";
 import dayjs from "dayjs";
 
@@ -65,8 +67,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko">
+    // <head>의 스플래시 판단 스크립트가 hydration 전에 data-splash 속성을 붙이므로 html의 속성 차이 경고를 끈다
+    <html lang="ko" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SPLASH_DECIDE_SCRIPT }} />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -84,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Analytics />
         </QueryProvider>
         <Sonner />
+        <SplashIntro />
       </body>
     </html>
   );

@@ -871,3 +871,18 @@ h1:not([class*="leading-"]) {
     animation: none;
   }
 }
+
+/*
+ * 스플래시 영상(app/components/SplashIntro.tsx).
+ * <head> 스크립트가 data-splash="on"으로 정한 경우에만 보인다. 첫 화면부터 가려야 해서 CSS로 숨긴다.
+ */
+html:not([data-splash="on"]) .splash-intro {
+  display: none;
+}
+
+/* 세로 화면은 영상을 꽉 채우고(cover), 가로가 넓은 화면은 영상 전체를 보이게(contain) 한다 */
+@media (min-aspect-ratio: 3/4) {
+  .splash-intro-video {
+    object-fit: contain;
+  }
+}

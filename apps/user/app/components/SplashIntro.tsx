@@ -1,0 +1,102 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { SPLASH_FADE_TO_WHITE_AT, SPLASH_POSTER_SRC, SPLASH_VIDEO_SRC } from "@/lib/splash";
+
+/** 이 시간 안에 재생이 시작되지 않으면 걷는다(느린 네트워크) */
+const START_TIMEOUT_MS = 2500;
+/** 어떤 경우에도 이 시간이 지나면 걷는다. 영상 길이는 5.6초다 */
+const MAX_MS = 8000;
+/** 걷힐 때 투명해지는 시간 */
+const LEAVE_MS = 250;
+
+/**
+ * 앱을 열 때 한 번 전체 화면으로 재생하는 스플래시 영상.
+ * 보여 줄지는 layout.tsx <head>의 SPLASH_DECIDE_SCRIPT가 정하고, 숨길 때는 globals.css가 첫 화면부터 가린다.
+ * 화면을 누르거나 키를 누르면 건너뛴다. 자동 재생이 막히거나 영상을 못 불러오면 바로 걷힌다.
+ */
+export default function SplashIntro() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [leaving, setLeaving] = useState(false);
+  const [gone, setGone] = useState(false);
+  const [toWhite, setToWhite] = useState(false);
+
+  const leave = useCallback(() => setLeaving(true), []);
+
+  useEffect(() => {
+    if (document.documentElement.dataset.splash !== "on") {
+      setGone(true);
+      return;
+    }
+    const video = videoRef.current;
+    if (!video) return;
+
+    // 새로고침처럼 스플래시를 안 보여 줄 때는 영상을 받지 않도록, 보여 줄 때만 src를 넣는다
+    if (!video.src) video.src = SPLASH_VIDEO_SRC;
+    let started = false;
+    const onPlaying = () => {
+      started = true;
+    };
+    video.addEventListener("playing", onPlaying);
+    video.play().catch((error: unknown) => {
+      // StrictMode 재실행 등으로 재생 요청이 중단된 경우(AbortError)는 시작 대기 시간에 맡긴다
+      if (!(error instanceof DOMException && error.name === "AbortError")) leave();
+    });
+    const startTimer = window.setTimeout(() => {
+      if (!started) leave();
+    }, START_TIMEOUT_MS);
+    const maxTimer = window.setTimeout(leave, MAX_MS);
+    window.addEventListener("keydown", leave);
+
+    return () => {
+      video.removeEventListener("playing", onPlaying);
+      window.clearTimeout(startTimer);
+      window.clearTimeout(maxTimer);
+      window.removeEventListener("keydown", leave);
+    };
+  }, [leave]);
+
+  useEffect(() => {
+    if (!leaving) return;
+    const timer = window.setTimeout(() => setGone(true), LEAVE_MS);
+    return () => window.clearTimeout(timer);
+  }, [leaving]);
+
+  if (gone) return null;
+
+  return (
+    <div
+      aria-hidden
+      onClick={leave}
+      className="splash-intro fixed inset-0 z-[1000] bg-white"
+      style={{
+        opacity: leaving ? 0 : 1,
+        pointerEvents: leaving ? "none" : "auto",
+        transition: `opacity ${LEAVE_MS}ms ease-out`,
+      }}
+    >
+      {/* 가로가 넓은 화면에서 영상 양옆을 채우는 배경: 위는 빨강, 아래 17%는 눈 언덕 흰색. 영상이 흰색으로 넘어갈 때 같이 사라진다 */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: "linear-gradient(to bottom, #B5112A 0%, #B5112A 83%, #F4F7FA 83%, #F4F7FA 100%)",
+          opacity: toWhite ? 0 : 1,
+          transition: "opacity 600ms linear",
+        }}
+      />
+      <video
+        ref={videoRef}
+        className="splash-intro-video absolute inset-0 h-full w-full object-cover"
+        poster={SPLASH_POSTER_SRC}
+        muted
+        playsInline
+        preload="none"
+        onTimeUpdate={(event) => {
+          if (!toWhite && event.currentTarget.currentTime >= SPLASH_FADE_TO_WHITE_AT) setToWhite(true);
+        }}
+        onEnded={leave}
+        onError={leave}
+      />
+    </div>
+  );
+}

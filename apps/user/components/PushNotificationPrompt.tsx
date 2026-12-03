@@ -136,7 +136,7 @@ export default function PushNotificationPrompt() {
                       <div className="mt-2 flex gap-2">
                         <button
                           onClick={handleAllow}
-                          className="h-8 rounded-full bg-[var(--ink-black)] px-4 text-xs font-medium text-white transition-opacity hover:opacity-85"
+                          className="h-8 rounded-full bg-[var(--xmas-red)] px-4 text-xs font-medium text-white transition-colors hover:bg-[var(--xmas-red-hover)]"
                         >
                           알림 허용
                         </button>

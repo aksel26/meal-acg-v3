@@ -54,7 +54,7 @@ export function MealTypeStep() {
               onClick={() => handleSelect(meal.value as "breakfast" | "lunch" | "dinner")}
               className={`relative flex flex-col items-center gap-2 py-5 px-4 rounded-[18px] transition-colors duration-200 ${
                 isSelected
-                  ? "bg-[var(--ink-black)] text-white"
+                  ? "bg-[var(--xmas-green)] text-white"
                   : "bg-[var(--whisper-cream)] text-[var(--granite)] hover:bg-[var(--soft-bone)]"
               }`}
             >
@@ -67,7 +67,7 @@ export function MealTypeStep() {
                   animate={{ scale: 1 }}
                   transition={{ type: "spring", duration: 0.3, bounce: 0 }}
                 >
-                  <div className="w-1.5 h-1.5 rounded-full bg-[var(--ink-black)]" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[var(--xmas-green)]" />
                 </motion.div>
               )}
             </motion.button>

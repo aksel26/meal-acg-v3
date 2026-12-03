@@ -176,7 +176,7 @@ export function AmountStep({ onSubmit, isSubmitting }: AmountStepProps) {
         transition={{ duration: 0.2 }}
         onClick={handleSubmit}
         disabled={!canSubmit || isSubmitting}
-        className="w-full py-4 px-4 rounded-full bg-[var(--ink-black)] text-white font-medium hover:bg-[var(--granite)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-4 px-4 rounded-full bg-[var(--xmas-red)] text-white font-medium hover:bg-[var(--xmas-red-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {isSubmitting ? (
           <div className="flex items-center justify-center gap-2">

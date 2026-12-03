@@ -45,7 +45,7 @@ const mealStyles: Record<MealType, { dot: string }> = {
     dot: "bg-[#7c5cff]",
   },
   lunch: {
-    dot: "bg-[var(--ink-black)]",
+    dot: "bg-[var(--xmas-green)]",
   },
   dinner: {
     dot: "bg-[#3b82f6]",

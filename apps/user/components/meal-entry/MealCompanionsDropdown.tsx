@@ -148,7 +148,7 @@ export function MealCompanionsDropdown({
                     onClick={() => setActiveDate(day.date)}
                     className={`h-auto min-w-0 flex-1 flex-col gap-0 rounded-[10px] px-0 py-1 text-xs font-normal leading-tight ${
                       day.date === activeDate
-                        ? "bg-[var(--ink-black)] text-white hover:bg-[var(--ink-black)]"
+                        ? "bg-[var(--xmas-green)] text-white hover:bg-[var(--xmas-green)]"
                         : "bg-[var(--whisper-cream)] text-[var(--granite)] hover:bg-[var(--whisper-cream)]"
                     }`}
                   >

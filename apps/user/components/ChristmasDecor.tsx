@@ -1,0 +1,263 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "motion/react";
+import { useState, type CSSProperties } from "react";
+
+const DECOR_IMAGES = [
+  "/images/christmas/gift-box.webp",
+  "/images/christmas/stocking.webp",
+  "/images/christmas/candy-cane.webp",
+];
+
+/** 제자리에서 오르내리는 움직임(globals.css의 .xmas-float). 장식마다 속도와 시작점을 달리해 함께 움직이지 않게 한다 */
+type Float = { duration: number; delay: number; distance: number };
+
+type BackDecor = {
+  src: string;
+  float: Float;
+  /** 가로 위치(화면 너비 %) */
+  x: number;
+  /** 세로 위치(화면 높이 %) */
+  y: number;
+  size: number;
+  rotate: number;
+};
+
+type FrontDecor = {
+  src: string;
+  float: Float;
+  size: number;
+  rotate: number;
+  /** 본문 틀 기준 위치. 숫자는 px */
+  position: { top: number; left?: number | string; right?: number };
+};
+
+const random = (min: number, max: number) => min + Math.random() * (max - min);
+
+const shuffled = <T,>(items: T[]) => [...items].sort(() => Math.random() - 0.5);
+
+/** 주기(초) 범위와 오르내리는 거리(px)를 받아 움직임을 정한다. 시작점은 주기 안 아무 데나 둔다 */
+const makeFloat = (
+  minSeconds: number,
+  maxSeconds: number,
+  distance: number,
+): Float => {
+  const duration = random(minSeconds, maxSeconds);
+  return { duration, delay: -random(0, duration), distance };
+};
+
+const floatStyle = ({ duration, delay, distance }: Float) =>
+  ({
+    animationDuration: `${duration.toFixed(2)}s`,
+    animationDelay: `${delay.toFixed(2)}s`,
+    "--float-distance": `${distance}px`,
+  }) as CSSProperties;
+
+/** 화면을 3×3 칸으로 나누고 칸마다 하나씩 아무 데나 놓는다. 한쪽에 몰리지 않게 하려는 것이다 */
+function makeBackDecors(): BackDecor[] {
+  const images = shuffled([...DECOR_IMAGES, ...DECOR_IMAGES, ...DECOR_IMAGES]);
+  return images.map((src, index) => {
+    const column = index % 3;
+    const row = Math.floor(index / 3);
+    return {
+      src,
+      // 흐린 장식은 크고 멀리 있는 느낌이 나도록 더 느리고 크게 움직인다
+      float: makeFloat(6, 9, 12),
+      x: random(column * 33 + 4, column * 33 + 29),
+      y: random(row * 33 + 4, row * 33 + 29),
+      // 카드에 대부분 가려지므로 크게 두어 가장자리 밖으로 비치게 한다
+      size: Math.round(random(80, 150)),
+      rotate: random(-25, 25),
+    };
+  });
+}
+
+/**
+ * 세 장식을 화면 맨 위 제목 카드 둘레에 놓는다: 왼쪽 위 모서리, 위 가장자리, 오른쪽 아래 모서리.
+ * 제목 카드는 본문 틀 위에서 약 16~24px 아래에서 시작하고 높이는 약 56px이다.
+ * 어느 그림이 어느 자리에 갈지와 위치·기울기는 조금씩 무작위로 정한다.
+ */
+function makeFrontDecors(): FrontDecor[] {
+  const [first, second, third] = shuffled(DECOR_IMAGES);
+  const cornerSize = Math.round(random(42, 48));
+  return [
+    {
+      // 제목 글자는 본문 틀 왼쪽에서 약 32px부터 시작한다. 오른쪽 끝이 30px을 넘지 않게 해서 글자를 덮지 않는다
+      src: first!,
+      float: makeFloat(3.6, 5, 6),
+      size: cornerSize,
+      rotate: random(-22, -8),
+      position: {
+        top: Math.round(random(-8, -2)),
+        left: Math.round(30 - cornerSize - random(0, 6)),
+      },
+    },
+    {
+      src: second!,
+      float: makeFloat(3.6, 5, 6),
+      size: Math.round(random(36, 42)),
+      rotate: random(-12, 12),
+      position: {
+        top: Math.round(random(-6, 0)),
+        left: `${Math.round(random(58, 72))}%`,
+      },
+    },
+    {
+      src: third!,
+      float: makeFloat(3.6, 5, 6),
+      size: Math.round(random(46, 54)),
+      rotate: random(8, 22),
+      position: {
+        top: Math.round(random(42, 50)),
+        right: Math.round(random(-14, -8)),
+      },
+    },
+  ];
+}
+
+/**
+ * 로그인 화면 제목("사내 복지를, 더 똑똑하게") 둘레의 세 자리: 위 왼쪽 위, 첫 줄 오른쪽 끝, 둘째 줄 오른쪽 끝.
+ * 제목을 감싼 inline-block 상자 기준이라, 오른쪽 두 자리는 글자 끝 바깥(100% + px)에 놓여 글자를 덮지 않는다.
+ */
+function makeLoginTitleDecors(): FrontDecor[] {
+  const [first, second, third] = shuffled(DECOR_IMAGES);
+  return [
+    {
+      src: first!,
+      float: makeFloat(3.6, 5, 6),
+      size: Math.round(random(36, 42)),
+      rotate: random(-20, -6),
+      position: {
+        top: Math.round(random(-54, -46)),
+        left: Math.round(random(-6, 4)),
+      },
+    },
+    {
+      src: second!,
+      float: makeFloat(3.6, 5, 6),
+      size: Math.round(random(44, 50)),
+      rotate: random(6, 20),
+      position: {
+        top: Math.round(random(-16, -8)),
+        left: `calc(100% + ${Math.round(random(4, 12))}px)`,
+      },
+    },
+    {
+      src: third!,
+      float: makeFloat(3.6, 5, 6),
+      size: Math.round(random(38, 44)),
+      rotate: random(-14, 14),
+      position: {
+        top: Math.round(random(46, 56)),
+        left: `calc(100% + ${Math.round(random(22, 36))}px)`,
+      },
+    },
+  ];
+}
+
+const fadeIn = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+} as const;
+
+/** 앞 장식 묶음. 그림자를 살짝 줘서 아래 요소 위에 얹힌 것처럼 보이게 한다 */
+function FrontDecorLayer({
+  decors,
+  className,
+}: {
+  decors: FrontDecor[];
+  className: string;
+}) {
+  return (
+    <motion.div
+      aria-hidden="true"
+      {...fadeIn}
+      transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+      className={`pointer-events-none ${className}`}
+    >
+      {decors.map((decor, index) => (
+        <Image
+          key={index}
+          src={decor.src}
+          alt=""
+          width={decor.size}
+          height={decor.size}
+          unoptimized
+          className="xmas-float absolute"
+          style={{
+            ...floatStyle(decor.float),
+            ...decor.position,
+            transform: `rotate(${decor.rotate}deg)`,
+            filter: "drop-shadow(0 4px 6px rgba(25, 28, 31, 0.15))",
+          }}
+        />
+      ))}
+    </motion.div>
+  );
+}
+
+/**
+ * 크리스마스 장식은 열 때마다 자리가 바뀐다.
+ * 무작위 값이 서버 렌더와 어긋나지 않도록 아래 컴포넌트는 모두 ssr: false로 불러 쓴다.
+ */
+
+/**
+ * 카드(z-10) 뒤에 흐리게 흩뿌리는 장식. 태블릿·데스크톱만 보인다.
+ * 부모가 isolate여야 body 배경에 가려지지 않는다.
+ */
+export function ChristmasBackDecor() {
+  const [backDecors] = useState(makeBackDecors);
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      {...fadeIn}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      // 모바일(767px 이하)은 배경이 흰색이라 흐린 장식이 카드 가장자리에 얼룩처럼 비친다. 그래서 숨긴다
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden max-md:hidden"
+    >
+      {backDecors.map((decor, index) => (
+        <Image
+          key={index}
+          src={decor.src}
+          alt=""
+          width={decor.size}
+          height={decor.size}
+          unoptimized
+          className="xmas-float absolute"
+          style={{
+            ...floatStyle(decor.float),
+            left: `${decor.x}%`,
+            top: `${decor.y}%`,
+            transform: `translate(-50%, -50%) rotate(${decor.rotate}deg)`,
+            filter: "blur(6px)",
+            opacity: 0.55,
+          }}
+        />
+      ))}
+    </motion.div>
+  );
+}
+
+/** 로그인 화면 제목 둘레의 장식. 제목을 감싼 relative inline-block 상자 안에 둔다 */
+export function ChristmasLoginTitleDecor() {
+  const [decors] = useState(makeLoginTitleDecors);
+  return <FrontDecorLayer decors={decors} className="absolute inset-0" />;
+}
+
+/** 로그인 뒤 화면(레이아웃)용: 뒤 흐린 장식 + 제목 카드 둘레의 앞 장식 */
+export default function ChristmasDecor() {
+  const [frontDecors] = useState(makeFrontDecors);
+
+  return (
+    <>
+      <ChristmasBackDecor />
+      {/* 본문 틀(레이아웃 바깥 div) 맨 위에 붙는다. 페이지와 같이 스크롤되고, 제목 카드(헤더 z-40) 위에 걸친다 */}
+      <FrontDecorLayer
+        decors={frontDecors}
+        className="absolute inset-x-0 top-0 z-[45]"
+      />
+    </>
+  );
+}

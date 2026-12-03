@@ -140,7 +140,7 @@ const ScratchLottery: React.FC<ScratchLotteryProps> = ({
               aria-label="점심조 뽑기"
             >
               <Image
-                src="/images/meal-sticker.webp"
+                src="/images/christmas/gingerbread.webp"
                 alt=""
                 width={112}
                 height={112}
@@ -164,14 +164,14 @@ const ScratchLottery: React.FC<ScratchLotteryProps> = ({
           {phase === "revealed" && (
             <>
               <Image
-                src="/images/meal-sticker.webp"
+                src="/images/christmas/gingerbread.webp"
                 alt=""
                 width={112}
                 height={112}
                 className="lunch-poof pointer-events-none absolute h-28 w-28 object-contain drop-shadow-[0_12px_24px_rgba(236,126,0,0.24)]"
                 draggable={false}
               />
-              <span className="lunch-ring pointer-events-none absolute left-1/2 top-1/2 h-16 w-16 rounded-full border-4 border-[rgba(236,126,0,0.45)]" />
+              <span className="lunch-ring pointer-events-none absolute left-1/2 top-1/2 h-16 w-16 rounded-full border-4 border-[rgba(31,122,77,0.45)]" />
               <span className="lunch-burst absolute text-5xl font-black text-[var(--ink-black)] drop-shadow-[0_6px_0_rgba(236,126,0,0.16)]">
                 {result}조
               </span>

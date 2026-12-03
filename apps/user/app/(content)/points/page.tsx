@@ -15,7 +15,6 @@ import { Tooltip, TooltipTrigger, TooltipContent } from "@repo/ui/src/tooltip";
 import { motion } from "motion/react";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
-import NoDataIcon from "@/public/none.png";
 import Image from "next/image";
 import StateBlock from "@/components/StateBlock";
 import QuickActionsSection from "@/components/dashboard/QuickActionsSection";
@@ -141,7 +140,7 @@ function BudgetRow({
                 ? "bg-[var(--danger)]"
                 : isLow
                   ? "bg-[var(--warning)]"
-                  : "bg-[var(--ink-black)]"
+                  : "bg-[var(--xmas-green)]"
             }`}
           />
         </div>
@@ -926,7 +925,7 @@ export default function Points() {
               <div className="card-premium flex min-h-0 flex-1 flex-col items-center justify-center py-12 text-center">
                 <div className="empty-icon-waddle mx-auto mb-3 h-[54px] w-[54px] opacity-80">
                   <Image
-                    src={NoDataIcon}
+                    src="/images/christmas/snowman.webp"
                     alt="No Data"
                     width={54}
                     height={54}

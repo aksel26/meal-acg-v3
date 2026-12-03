@@ -114,7 +114,7 @@ export function UpdateNotificationDialog() {
         <DialogFooter className="flex flex-col sm:flex-col gap-2 shrink-0">
           <Button
             onClick={handleClose}
-            className="w-full text-base"
+            className="w-full text-base bg-[var(--xmas-red)] hover:bg-[var(--xmas-red-hover)]"
           >
             확인
           </Button>

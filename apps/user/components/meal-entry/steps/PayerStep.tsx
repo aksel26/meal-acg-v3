@@ -98,7 +98,7 @@ export function PayerStep() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
           onClick={() => completeStep("payer")}
-          className="w-full py-3.5 px-4 rounded-full bg-[var(--ink-black)] text-white font-medium hover:bg-[var(--granite)] transition-colors"
+          className="w-full py-3.5 px-4 rounded-full bg-[var(--xmas-red)] text-white font-medium hover:bg-[var(--xmas-red-hover)] transition-colors"
         >
           다음
         </motion.button>

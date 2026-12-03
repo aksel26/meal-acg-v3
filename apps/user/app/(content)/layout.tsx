@@ -16,6 +16,10 @@ const PixelSnow = dynamic(() => import("@/components/PixelSnow/PixelSnow"), {
   ssr: false,
 });
 
+const ChristmasDecor = dynamic(() => import("@/components/ChristmasDecor"), {
+  ssr: false,
+});
+
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
   const isDashboard = pathname.startsWith("/dashboard");
@@ -35,7 +39,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <>
       <div
-        className={`relative mx-auto w-full px-4 pt-4 sm:px-6 ${
+        className={`relative isolate mx-auto w-full px-4 pt-4 sm:px-6 ${
           isMonthly
             ? "monthly-layout-frame flex h-dvh flex-col overflow-hidden"
             : "min-h-dvh"
@@ -45,7 +49,11 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
             : "max-w-[820px] pb-6"
         }`}
       >
+        {/* body의 자체 배경이 음수 z-index 레이어를 덮지 않도록 바깥 틀에 isolate를 준다 */}
         <div className="fixed inset-0 gradient-mesh -z-20" />
+
+        {/* 크리스마스 장식: 카드 뒤(-z-10)에는 흐리게, 제목 카드 둘레에는 위에(z-[45]) 살짝 걸치게 */}
+        <ChristmasDecor />
 
         {/* 전 화면 눈 효과: 카드(z-10) 앞, 헤더(z-40)·하단 메뉴·Dialog(z-50) 뒤. 클릭은 통과한다 */}
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-30">

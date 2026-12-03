@@ -30,6 +30,18 @@
   --yellow: #b09000;
   --grey-tone-20: #c9c9cd;
 
+  /* 크리스마스 색. 빨강은 주요 버튼, 초록은 선택·정상 상태에 쓴다.
+     흰 글자를 얹어도 대비가 충분하다(빨강 5.84:1, 초록 5.32:1). 빨강은 --danger보다 깊게 잡아 경고색과 구분한다 */
+  --xmas-red: #c41e3a;
+  --xmas-red-hover: #a3182f;
+  --xmas-green: #1f7a4d;
+  --xmas-green-soft: rgba(31, 122, 77, 0.1);
+  /* 초록을 글자에 쓸 때의 값. 베이지 선택 칸 위에서도 6.2:1 */
+  --xmas-green-text: #18603c;
+  /* 연한 초록 면(선택 안 된 메뉴 버튼). --xmas-green-text 글자를 얹는다 */
+  --xmas-green-light: #e6f1ea;
+  --xmas-green-light-hover: #d4e8db;
+
   --color-primary-50: #ffffff;
   --color-primary-100: #f7f8fb;
   --color-primary-200: #eceef7;
@@ -298,14 +310,15 @@ h1:not([class*="leading-"]) {
 }
 
 .btn-primary {
-  background: var(--ink-black);
-  border: 1px solid var(--ink-black);
+  background: var(--xmas-red);
+  border: 1px solid var(--xmas-red);
   color: var(--white);
 }
 
 @media (hover: hover) {
   .btn-primary:hover {
-    opacity: 0.85;
+    background: var(--xmas-red-hover);
+    border-color: var(--xmas-red-hover);
   }
 
   .btn-secondary:hover {
@@ -316,6 +329,46 @@ h1:not([class*="leading-"]) {
 .btn-primary:not(:disabled):active,
 .btn-secondary:not(:disabled):active {
   transform: scale(0.96);
+}
+
+/* 초록 주요 버튼(로그인). .btn-primary와 같이 붙여 색만 바꾼다 */
+.btn-primary.btn-green {
+  background: var(--xmas-green);
+  border-color: var(--xmas-green);
+}
+
+@media (hover: hover) {
+  .btn-primary.btn-green:hover {
+    background: var(--xmas-green-text);
+    border-color: var(--xmas-green-text);
+  }
+}
+
+/*
+ * 크리스마스 장식이 제자리에서 천천히 오르내리며 살짝 흔들린다(ChristmasDecor).
+ * 기울기는 인라인 transform에 있으므로 translate·rotate 속성으로 따로 움직인다.
+ * 주기·시작점·거리(--float-distance)는 장식마다 인라인으로 준다.
+ */
+.xmas-float {
+  animation: xmas-float 4s ease-in-out infinite;
+}
+
+@keyframes xmas-float {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -1.5deg;
+  }
+  50% {
+    translate: 0 calc(var(--float-distance, 6px) * -1);
+    rotate: 1.5deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-float {
+    animation: none;
+  }
 }
 
 .btn-secondary {
@@ -400,7 +453,15 @@ h1:not([class*="leading-"]) {
   }
 
   .gradient-mesh {
-    background: linear-gradient(180deg, #ffffff 0%, var(--canvas-cream) 100%);
+    /* 크리스마스 분홍 #FCC9CA를 연하게 푼 배경 */
+    background: linear-gradient(180deg, #fff6f6 0%, #fee7e8 100%);
+  }
+
+  /* 모바일(767px 이하)은 배경을 흰색으로 둔다 */
+  @media (max-width: 767px) {
+    .gradient-mesh {
+      background: var(--white);
+    }
   }
 
   .stat-card {
@@ -441,7 +502,7 @@ h1:not([class*="leading-"]) {
   }
 
   .nav-item-active {
-    background: var(--ink-black);
+    background: var(--xmas-green);
     color: var(--white);
   }
 

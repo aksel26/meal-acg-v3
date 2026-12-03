@@ -170,7 +170,7 @@ const LunchGroupList: React.FC<LunchGroupListProps> = ({
                   <span
                     className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                       isMyTeamHighlight
-                        ? "bg-[var(--ink-black)] text-white"
+                        ? "bg-[var(--xmas-green)] text-white"
                         : "bg-[var(--whisper-cream)] text-[var(--granite)]"
                     }`}
                   >
@@ -230,7 +230,7 @@ const LunchGroupList: React.FC<LunchGroupListProps> = ({
                       <div
                         className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium ${
                           isMe
-                            ? "bg-[var(--ink-black)] text-white"
+                            ? "bg-[var(--xmas-green)] text-white"
                             : "bg-white text-[var(--granite)]"
                         }`}
                       >

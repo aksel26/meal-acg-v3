@@ -7,11 +7,22 @@ import { Input } from "@repo/ui/src/input";
 import { Label } from "@repo/ui/src/label";
 import { Loader2 } from "@repo/ui/icons";
 import { motion } from "motion/react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import PWAInstallPrompt from "./components/PWAInstallPrompt";
 import { useUserStore } from "@/stores/userStore";
+
+// 크리스마스 장식은 위치가 무작위라 서버 렌더에서 뺀다
+const ChristmasBackDecor = dynamic(
+  () => import("@/components/ChristmasDecor").then((mod) => mod.ChristmasBackDecor),
+  { ssr: false },
+);
+const ChristmasLoginTitleDecor = dynamic(
+  () => import("@/components/ChristmasDecor").then((mod) => mod.ChristmasLoginTitleDecor),
+  { ssr: false },
+);
 
 const REMEMBER_LOGIN_KEY = "acg:user:remember-login";
 const REMEMBERED_CREDENTIALS_KEY = "acg:user:remembered-credentials";
@@ -118,7 +129,9 @@ export default function HomePage() {
     <>
       <PWAInstallPrompt />
 
-      <div className="min-h-dvh bg-white">
+      {/* isolate: 흐린 장식(-z-10)이 body 배경에 가려지지 않고 이 흰 배경 위에 그려지게 한다 */}
+      <div className="relative isolate min-h-dvh bg-white">
+        <ChristmasBackDecor />
         <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 py-6 sm:px-8 lg:px-10">
           <header className="flex items-center justify-between">
             <Image
@@ -147,14 +160,14 @@ export default function HomePage() {
             >
               <div className="mx-auto w-full max-w-sm md:mx-0">
                 <div className="mb-10 space-y-3">
-                  <h1 className="font-display text-4xl font-medium leading-tight text-[var(--ink-black)]">
-                    사내 복지를,
-                    <br />더 똑똑하게
-                  </h1>
-                  <p className="text-sm leading-6 text-[var(--granite)]">
-                    복지포인트, 식대, Monthly커피, 점심조까지 한 곳에서
-                    확인하고 관리하세요.
-                  </p>
+                  {/* 장식이 글자 끝을 기준으로 놓이도록 제목 너비만큼만 감싼다 */}
+                  <div className="relative inline-block">
+                    <h1 className="font-display text-4xl font-medium leading-tight text-[var(--ink-black)]">
+                      사내 복지를,
+                      <br />더 똑똑하게
+                    </h1>
+                    <ChristmasLoginTitleDecor />
+                  </div>
                 </div>
 
                 <form onSubmit={handleLogin} className="space-y-5">
@@ -226,7 +239,7 @@ export default function HomePage() {
 
                   <Button
                     type="submit"
-                    className="btn-primary h-[3.25rem] w-full"
+                    className="btn-primary btn-green h-[3.25rem] w-full"
                     disabled={loading}
                   >
                     {loading ? (

@@ -116,7 +116,7 @@ export default function PWAInstallPrompt() {
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="h-8 rounded-full bg-[var(--ink-black)] px-4 text-xs font-medium text-white transition-opacity hover:opacity-85"
+                className="h-8 rounded-full bg-[var(--xmas-red)] px-4 text-xs font-medium text-white transition-colors hover:bg-[var(--xmas-red-hover)]"
               >
                 설치하기
               </button>

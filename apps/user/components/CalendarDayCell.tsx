@@ -105,14 +105,14 @@ export const CalendarDayCell = React.memo(function CalendarDayCell({
       }
     >
       {isToday && (
-        <span className="absolute left-2 top-1 h-1.5 w-1.5 rounded-full bg-[var(--signal-orange)]" />
+        <span className="absolute left-2 top-1 h-1.5 w-1.5 rounded-full bg-[var(--xmas-green)]" />
       )}
       <div className="flex min-h-[clamp(3rem,12.5vw,3.5rem)] min-w-0 flex-col items-center justify-center sm:min-h-[52px] lg:h-full lg:min-h-0">
         <div className="flex h-[18px] min-w-0 items-center justify-center sm:h-5 lg:h-[18px]">
           <span
             className={`
               text-[15px] sm:text-lg lg:text-base font-normal transition-colors duration-150 leading-none
-              ${isToday ? "text-[var(--signal-orange)]" : ""}
+              ${isToday ? "text-[var(--xmas-green-text)]" : ""}
               ${isSelected && !isToday ? "text-[var(--ink-black)]" : ""}
               ${isSunday ? "text-[var(--danger-text)]" : ""}
               ${!isSunday && !isToday && !isSelected && isHoliday ? "text-[var(--danger-text)]" : ""}

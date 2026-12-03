@@ -405,7 +405,7 @@ export function EditPointDialog({
                 }}
                 className={`flex-1 py-4 rounded-[18px] transition-colors duration-200 text-sm font-semibold ${
                   editingPoint.type === "welfare"
-                    ? "bg-[var(--ink-black)] text-white"
+                    ? "bg-[var(--xmas-green)] text-white"
                     : "bg-[var(--whisper-cream)] text-[var(--granite)] hover:bg-[var(--soft-bone)]"
                 }`}
               >
@@ -419,7 +419,7 @@ export function EditPointDialog({
                 }}
                 className={`flex-1 py-4 rounded-[18px] transition-colors duration-200 text-sm font-semibold ${
                   editingPoint.type === "activity"
-                    ? "bg-[var(--ink-black)] text-white"
+                    ? "bg-[var(--xmas-green)] text-white"
                     : "bg-[var(--whisper-cream)] text-[var(--granite)] hover:bg-[var(--soft-bone)]"
                 }`}
               >
@@ -464,7 +464,7 @@ export function EditPointDialog({
               type="button"
               disabled={!editingPoint.vendor.trim()}
               onClick={() => completeAndNext("vendor")}
-              className="w-full py-3.5 rounded-full bg-[var(--ink-black)] text-white text-sm font-medium hover:opacity-85 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+              className="w-full py-3.5 rounded-full bg-[var(--xmas-red)] text-white text-sm font-medium hover:bg-[var(--xmas-red-hover)] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             >
               다음
             </button>
@@ -627,7 +627,7 @@ export function EditPointDialog({
                   setCompanionSearchValue("");
                   completeAndNext("proxy");
                 }}
-                className="flex-1 py-3.5 rounded-full bg-[var(--ink-black)] text-white text-sm font-medium hover:opacity-85 transition-colors"
+                className="flex-1 py-3.5 rounded-full bg-[var(--xmas-red)] text-white text-sm font-medium hover:bg-[var(--xmas-red-hover)] transition-colors"
               >
                 다음
               </button>
@@ -758,11 +758,7 @@ export function EditPointDialog({
                 isSaving
               }
               onClick={handleSave}
-              className={`w-full py-3.5 rounded-full text-sm font-semibold transition-colors disabled:opacity-30 disabled:cursor-not-allowed ${
-                isNewPoint
-                  ? "bg-gradient-to-r from-[var(--ink-black)] to-[var(--granite)] hover:from-[var(--ink-black)] hover:to-[#0e0f0c] text-white"
-                  : "bg-[var(--ink-black)] hover:bg-[var(--granite)] text-white"
-              }`}
+              className="w-full py-3.5 rounded-full text-sm font-semibold transition-colors disabled:opacity-30 disabled:cursor-not-allowed bg-[var(--xmas-red)] hover:bg-[var(--xmas-red-hover)] text-white"
             >
               {isSaving ? (
                 <div className="flex items-center justify-center gap-2">
@@ -933,7 +929,7 @@ export function EditPointDialog({
                   type="button"
                   onClick={handleSave}
                   disabled={isSaving}
-                  className="w-full py-4 rounded-full bg-[var(--ink-black)] hover:bg-[var(--granite)] text-white text-sm font-semibold transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="w-full py-4 rounded-full bg-[var(--xmas-red)] hover:bg-[var(--xmas-red-hover)] text-white text-sm font-semibold transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                 >
                   {isSaving ? (
                     <div className="flex items-center justify-center gap-2">

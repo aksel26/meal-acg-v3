@@ -91,7 +91,7 @@ export function AttendanceStep({
               onClick={() => handleSelect(option.value)}
               className={`flex items-center gap-3 py-3.5 px-4 rounded-[16px] transition-colors duration-200 text-left ${
                 isSelected
-                  ? "bg-[var(--ink-black)] text-white"
+                  ? "bg-[var(--xmas-green)] text-white"
                   : "bg-[var(--whisper-cream)] text-[var(--granite)] hover:bg-[var(--soft-bone)]"
               }`}
             >
@@ -132,7 +132,7 @@ export function AttendanceStep({
             type="button"
             onClick={handleSave}
             disabled={isSubmitting}
-            className="w-full py-4 px-4 rounded-full bg-[var(--ink-black)] text-white font-medium hover:bg-[var(--granite)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-4 px-4 rounded-full bg-[var(--xmas-red)] text-white font-medium hover:bg-[var(--xmas-red-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <div className="flex items-center justify-center gap-2">

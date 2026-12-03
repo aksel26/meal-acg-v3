@@ -85,7 +85,7 @@ export const AllHistoryDialog = ({
                 initial={{ width: 0 }}
                 animate={{ width: `${completionRate}%` }}
                 transition={{ duration: 1, ease: EASE_OUT_EXPO, delay: 0.2 }}
-                className="h-full rounded-full bg-[var(--ink-black)]"
+                className="h-full rounded-full bg-[var(--xmas-green)]"
               />
             </div>
           )}

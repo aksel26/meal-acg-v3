@@ -33,7 +33,7 @@ export default function NotFound() {
 
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[var(--ink-black)] hover:bg-[var(--granite)] active:scale-[0.96] transition-[scale,background-color] shadow-md"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[var(--xmas-red)] hover:bg-[var(--xmas-red-hover)] active:scale-[0.96] transition-[scale,background-color] shadow-md"
         >
           홈으로 돌아가기
         </Link>

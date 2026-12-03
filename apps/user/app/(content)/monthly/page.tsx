@@ -478,9 +478,9 @@ function CollectionListView({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.04 }}
                 onClick={() => onSelect(col)}
-                className={`group w-full rounded-[18px] px-4 py-3 text-left transition-colors hover:bg-[var(--ink-black)] hover:text-white active:scale-[0.96] ${
+                className={`group w-full rounded-[18px] px-4 py-3 text-left transition-colors hover:bg-[var(--xmas-green)] hover:text-white active:scale-[0.96] ${
                   selectedCollectionId === col.id
-                    ? "bg-[var(--ink-black)] text-white"
+                    ? "bg-[var(--xmas-green)] text-white"
                     : "bg-[rgba(244,244,244,0.58)]"
                 }`}
               >
@@ -784,7 +784,7 @@ function DrinkSelectionView({
               disabled={
                 isAssigning || (selectedDrink === "기타" && !customDrink.trim())
               }
-              className="h-11 sm:flex-1 bg-[var(--ink-black)] hover:opacity-85 text-white font-semibold rounded-full disabled:opacity-40"
+              className="h-11 sm:flex-1 bg-[var(--xmas-red)] hover:bg-[var(--xmas-red-hover)] text-white font-semibold rounded-full disabled:opacity-40"
             >
               {isAssigning ? "저장 중..." : "이 음료로 신청"}
             </Button>

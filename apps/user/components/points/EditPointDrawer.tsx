@@ -289,11 +289,7 @@ export function EditPointDrawer({ isOpen, onOpenChange, editingPoint, onSave, on
           </DrawerClose>
           <Button
             onClick={handleSave}
-            className={`flex-1 rounded-lg hover:shadow-sm transition-all duration-200 text-xs font-semibold ${
-              isNewPoint
-                ? "bg-gradient-to-r from-[var(--ink-black)] to-[var(--granite)] hover:from-[var(--ink-black)] hover:to-[#0e0f0c] text-white"
-                : "bg-[var(--ink-black)] hover:bg-[var(--granite)] text-white"
-            } `}
+            className="flex-1 rounded-lg hover:shadow-sm transition-all duration-200 text-xs font-semibold bg-[var(--xmas-red)] hover:bg-[var(--xmas-red-hover)] text-white"
           >
             {isNewPoint ? "추가하기" : "수정하기"}
           </Button>

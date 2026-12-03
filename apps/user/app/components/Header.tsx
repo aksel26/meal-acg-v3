@@ -16,7 +16,7 @@ const sectionLabels = [
   },
   {
     matcher: (pathname: string) => pathname.startsWith("/monthly"),
-    label: "Monthly커피",
+    label: "음료취합",
   },
   {
     matcher: (pathname: string) => pathname.startsWith("/lunch"),

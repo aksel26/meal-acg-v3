@@ -106,7 +106,7 @@ export function AttendanceStep({
       {showSaveButton && (
         <div className="space-y-3 pt-2">
           {isNoMealSupport && (
-            <div className="bg-[rgba(236,126,0,0.1)] rounded-[18px] p-4">
+            <div className="bg-[rgba(236,126,0,0.1)] rounded-[16px] p-4">
               <p className="text-sm text-[var(--warning-text)] font-medium">
                 {attendanceConfig[selectedValue]?.shortLabel} 시에는 식대가
                 지원되지 않습니다.
@@ -118,11 +118,8 @@ export function AttendanceStep({
           )}
 
           {isIndividualMeal && (
-            <div className="bg-[var(--whisper-cream)] rounded-[18px] p-4">
-              <p className="text-sm text-[var(--ink-black)] font-medium">
-                개별식사로 기록됩니다.
-              </p>
-              <p className="text-xs text-[var(--granite)] mt-1">
+            <div className="bg-[var(--whisper-cream)] rounded-[16px] p-4">
+              <p className="text-sm text-[var(--granite)]">
                 식대 입력 없이 저장됩니다.
               </p>
             </div>

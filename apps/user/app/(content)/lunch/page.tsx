@@ -151,15 +151,15 @@ const Lunch = () => {
                     </div>
                   )}
 
-                  {/* 미추첨 인원 Popover: 카드 우측 상단 아이콘 버튼 */}
+                  {/* 미배정 인원 Popover: 카드 우측 상단 아이콘 버튼 */}
                   {!isLoading && !error && unassignedMembers.length > 0 && (
                     <Popover>
                       <PopoverTrigger asChild>
                         <button
                           type="button"
-                          aria-label={`미추첨 ${unassignedMembers.length}명`}
-                          title="미추첨 인원"
-                          className="absolute right-4 top-2.5 inline-flex h-8 items-center gap-1 rounded-full bg-[rgba(236,126,0,0.12)] px-3 text-xs font-medium tabular-nums text-[#9a4f00] transition-colors hover:bg-[rgba(236,126,0,0.18)]"
+                          aria-label={`미배정 ${unassignedMembers.length}명`}
+                          title="미배정 인원"
+                          className="absolute right-4 top-2.5 inline-flex h-8 items-center gap-1 rounded-full bg-[rgba(236,126,0,0.12)] px-3 text-xs font-medium tabular-nums text-[var(--warning-text)] transition-colors hover:bg-[rgba(236,126,0,0.18)]"
                         >
                           <Hourglass size={14} aria-hidden="true" />
                           {unassignedMembers.length}
@@ -171,11 +171,8 @@ const Lunch = () => {
                       >
                         <div className="p-4">
                           <h4 className="text-sm font-medium text-[var(--ink-black)]">
-                            미추첨 인원
+                            미배정 인원
                           </h4>
-                          <p className="mt-0.5 text-xs text-[var(--granite)]">
-                            아직 점심조에 배정되지 않은 인원
-                          </p>
                         </div>
 
                         <div className="max-h-52 overflow-y-auto px-3 pb-3">
@@ -208,11 +205,6 @@ const Lunch = () => {
                           )}
                         </div>
 
-                        <div className="bg-[var(--whisper-cream)] px-4 py-3">
-                          <p className="text-center text-xs text-[var(--slate-gray)]">
-                            총 {unassignedMembers.length}명 미배정
-                          </p>
-                        </div>
                       </PopoverContent>
                     </Popover>
                   )}
@@ -229,20 +221,13 @@ const Lunch = () => {
             className="lg:row-start-3"
           >
             <div className="card-premium px-5 py-4">
-              <div>
-                <h2 className="text-sm font-medium text-[var(--ink-black)]">
-                  점심조 뽑기
-                </h2>
-                <p className="mt-0.5 text-xs text-[var(--granite)]">
-                  {myGroupNumber !== null
-                    ? "이번 주 조가 이미 배정되어 있습니다."
-                    : "스티커를 클릭해 점심조를 배정하세요."}
-                </p>
-              </div>
+              <h2 className="text-sm font-medium text-[var(--ink-black)]">
+                점심조 뽑기
+              </h2>
 
               {isExcluded ? (
                 <div className="rounded-[18px] bg-[var(--whisper-cream)] px-4 py-5 text-center text-sm font-medium text-[var(--slate-gray)]">
-                  이번주 점심조 배정 대상이 아닙니다
+                  이번 주 점심조 배정 대상이 아닙니다
                 </div>
               ) : (
                 <ScratchLottery assignedGroupNumber={myGroupNumber} />
@@ -262,9 +247,6 @@ const Lunch = () => {
                 <h2 className="text-sm font-medium text-[var(--ink-black)]">
                   고정 점심 정보
                 </h2>
-                <p className="mt-0.5 text-xs text-[var(--granite)]">
-                  월요일 · 금요일 고정 스케줄
-                </p>
               </div>
             </div>
             <WeeklySchedule
@@ -314,7 +296,8 @@ const Lunch = () => {
               ) : error ? (
                 <StateBlock
                   title="점심조 목록을 불러오지 못했어요"
-                  description="위쪽 카드의 다시 시도를 눌러 주세요."
+                  description="연결을 확인하고 다시 시도해 주세요."
+                  action={{ label: "다시 시도", onClick: () => void refetch() }}
                   className="card-premium h-full"
                 />
               ) : (

@@ -478,10 +478,10 @@ function CollectionListView({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.04 }}
                 onClick={() => onSelect(col)}
-                className={`group w-full rounded-[18px] px-4 py-3 text-left transition-colors hover:bg-[var(--xmas-green)] hover:text-white active:scale-[0.96] ${
+                className={`group w-full rounded-[18px] px-4 py-3 text-left transition-colors active:scale-[0.96] ${
                   selectedCollectionId === col.id
                     ? "bg-[var(--xmas-green)] text-white"
-                    : "bg-[rgba(244,244,244,0.58)]"
+                    : "bg-[rgba(244,244,244,0.58)] hover:bg-[var(--xmas-green-light)]"
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -631,7 +631,7 @@ function DrinkSelectionView({
                 }}
                 className={`flex min-h-11 w-full items-center justify-between rounded-[18px] px-4 py-3 text-sm font-medium transition-colors ${
                   isMyDrink || isMyCustomDrink
-                    ? "bg-[rgba(236,126,0,0.1)] text-[var(--ink-black)]"
+                    ? "bg-[var(--xmas-green-light)] text-[var(--xmas-green-text)]"
                     : isNoSelection
                       ? "bg-[rgba(244,244,244,0.58)] text-[var(--slate-gray)]"
                       : "bg-[rgba(244,244,244,0.58)] text-[var(--granite)] hover:bg-[var(--whisper-cream)]"
@@ -647,7 +647,7 @@ function DrinkSelectionView({
                 </span>
                 {(isMyDrink || isMyCustomDrink) && (
                   <Check
-                    className="h-4 w-4 shrink-0 text-[#9a4f00]"
+                    className="h-4 w-4 shrink-0 text-[var(--xmas-green-text)]"
                     strokeWidth={3}
                   />
                 )}
@@ -681,7 +681,7 @@ function DrinkSelectionView({
             className="shrink-0 rounded-[18px] bg-[rgba(244,244,244,0.72)] px-3 py-2 text-right transition-colors hover:bg-[var(--whisper-cream)] active:scale-[0.96]"
           >
             <span className="block text-xs font-medium text-[var(--slate-gray)]">
-              신청현황
+              신청 현황
             </span>
             <span className="mt-0.5 block text-sm font-bold tabular-nums text-[var(--ink-black)]">
               {isLoading ? (
@@ -706,19 +706,19 @@ function DrinkSelectionView({
                 <div className="skeleton h-5 w-32" />
               </div>
             ) : myDrink ? (
-              <div className="rounded-[18px] bg-[rgba(236,126,0,0.1)] p-3">
+              <div className="rounded-[18px] bg-[var(--xmas-green-light)] p-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs font-medium text-[#9a4f00]">
+                    <p className="text-xs font-medium text-[var(--xmas-green-text)]">
                       내 선택
                     </p>
                     <p className="mt-0.5 text-sm font-semibold text-[var(--ink-black)]">
                       {myDrink}
                     </p>
                   </div>
-                  <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[rgba(236,126,0,0.18)]">
+                  <div className="flex h-5 w-5 items-center justify-center rounded-full bg-white">
                     <Check
-                      className="h-3 w-3 text-[#9a4f00]"
+                      className="h-3 w-3 text-[var(--xmas-green-text)]"
                       strokeWidth={3}
                     />
                   </div>
@@ -730,7 +730,7 @@ function DrinkSelectionView({
                   내 선택
                 </p>
                 <p className="mt-0.5 text-sm text-[var(--slate-gray)]">
-                  아래에서 음료를 선택해주세요
+                  아직 고르지 않았어요
                 </p>
               </div>
             )}

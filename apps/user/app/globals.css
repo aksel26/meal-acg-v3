@@ -595,8 +595,9 @@ h1:not([class*="leading-"]) {
   }
 
   .badge-success {
-    background: rgba(0, 168, 126, 0.1);
-    color: var(--success-text);
+    /* 크리스마스 테마: 바로 옆 진행 막대(--xmas-green)와 같은 초록을 쓴다 */
+    background: var(--xmas-green-soft);
+    color: var(--xmas-green-text);
   }
 
   .badge-warning {

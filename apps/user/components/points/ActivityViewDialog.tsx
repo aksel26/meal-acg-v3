@@ -566,7 +566,7 @@ function LegendRow({
                 </div>
               ) : (
                 <div className="text-center py-6 text-[var(--slate-gray)]">
-                  <p className="text-xs">이 달에 사용 내역이 없습니다.</p>
+                  <p className="text-xs">이 달 사용 내역이 없습니다.</p>
                 </div>
               )}
             </div>

@@ -243,10 +243,7 @@ function AllUsageRecordsInline({
       <div className="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="break-keep text-base font-medium text-[var(--ink-black)]">
-            전체인원 사용내역
-          </p>
-          <p className="mt-0.5 text-xs text-[var(--slate-gray)]">
-            해당 월 조직 전체 내역
+            전체 사용 내역
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
@@ -738,7 +735,7 @@ export default function Points() {
                       </span>
                     </div>
                     <span className="flex items-center gap-0.5 text-sm text-[var(--ink-black)]">
-                      팀별 활동비 내역
+                      활동비 현황
                       <ChevronRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -855,10 +852,10 @@ export default function Points() {
               {isManager && (
                 <Popover>
                   <PopoverTrigger asChild>
-                    <button className="relative h-8.5 w-8.5 flex items-center justify-center rounded-[8px] bg-white border border-input">
+                    <button className="relative h-11 w-11 flex items-center justify-center rounded-md bg-white">
                       <ListFilter className="w-4 h-4 text-[var(--granite)]" />
                       {typeFilter !== "all" && (
-                        <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[var(--signal-orange)]" />
+                        <span className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[var(--xmas-green)]" />
                       )}
                     </button>
                   </PopoverTrigger>
@@ -875,7 +872,7 @@ export default function Points() {
                         onClick={() => setTypeFilter(option.value)}
                         className={`w-full text-left px-3 py-2 text-sm rounded-[8px] transition-colors ${
                           typeFilter === option.value
-                            ? "bg-[var(--whisper-cream)] font-medium text-[var(--ink-black)]"
+                            ? "bg-[var(--xmas-green-light)] font-medium text-[var(--xmas-green-text)]"
                             : "text-[var(--granite)] hover:bg-[var(--soft-bone)]"
                         }`}
                       >
@@ -891,7 +888,7 @@ export default function Points() {
           <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden">
             {/* Add New Point */}
             <button
-              className="w-full py-3 bg-white rounded-[24px] text-sm font-medium text-[var(--ink-black)] flex items-center justify-center gap-2 border border-dashed border-[rgba(25,28,31,0.2)] hover:border-[var(--ink-black)] hover:bg-[rgba(22,51,0,0.05)] active:bg-[rgba(22,51,0,0.08)] transition-colors"
+              className="w-full py-3 bg-white rounded-[24px] text-sm font-medium text-[var(--ink-black)] flex items-center justify-center gap-2 border border-dashed border-[rgba(25,28,31,0.2)] hover:border-[var(--ink-black)] hover:bg-[var(--whisper-cream)] active:bg-[var(--soft-bone)] transition-colors"
               onClick={handleAddNewPoint}
             >
               <Plus className="w-4 h-4" />새 내역 추가

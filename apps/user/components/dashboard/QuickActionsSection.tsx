@@ -8,7 +8,6 @@ const quickActions = [
   {
     id: "dashboard",
     title: "식대",
-    description: "일자별 식사 기록 입력",
     href: "/dashboard#meal-calendar",
     Icon: Utensils,
   },
@@ -17,21 +16,18 @@ const quickActions = [
     title: "복지포인트",
     // 좁은 화면에서 두 줄로 나눌 위치
     lines: ["복지", "포인트"],
-    description: "잔액과 사용 기록 확인",
     href: "/points",
     Icon: WalletCards,
   },
   {
     id: "lunch",
     title: "점심조",
-    description: "조 편성과 일정 확인",
     href: "/lunch",
     Icon: UsersRound,
   },
   {
     id: "monthly",
     title: "음료취합",
-    description: "음료 취합과 신청 관리",
     href: "/monthly",
     Icon: Coffee,
   },
@@ -48,11 +44,11 @@ export default function QuickActionsSection() {
 
   return (
     <section
-      aria-label="Welfare Hub"
+      aria-label="바로가기 메뉴"
       className="mx-auto flex w-full max-w-none flex-col p-0 lg:h-full lg:min-h-0"
     >
       <div className="grid grid-cols-4 gap-2 rounded-[28px] border border-white/15 bg-white/10 p-2 shadow-[0_18px_48px_rgba(25,28,31,0.05)] backdrop-blur-2xl lg:h-full lg:min-h-0 lg:flex-1">
-        {quickActions.map(({ title, lines, description, href, Icon }) => {
+        {quickActions.map(({ title, lines, href, Icon }) => {
           const isActive = isActivePath(pathname, href);
           return (
             <div key={title} className="lg:h-full lg:min-h-0">
@@ -92,9 +88,6 @@ export default function QuickActionsSection() {
                       : title}
                   </h3>
                 </div>
-                <span className="ml-2 hidden shrink-0 text-[10px] font-medium text-[var(--slate-gray)]">
-                  {description}
-                </span>
               </Link>
             </div>
           );

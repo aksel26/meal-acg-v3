@@ -216,7 +216,7 @@ export default function HomePage() {
                       onCheckedChange={(checked) =>
                         setRememberCredentials(checked === true)
                       }
-                      className="border-[rgba(25,28,31,0.18)] data-[state=checked]:border-[var(--ink-black)] data-[state=checked]:bg-[var(--ink-black)]"
+                      className="border-[rgba(25,28,31,0.18)] data-[state=checked]:border-[var(--xmas-green)] data-[state=checked]:bg-[var(--xmas-green)]"
                     />
                     <label
                       htmlFor="rememberCredentials"
@@ -275,12 +275,8 @@ export default function HomePage() {
                 />
               </div>
 
-              <p className="mt-8 max-w-sm font-display text-3xl font-medium leading-tight text-[var(--ink-black)]">
-                포인트부터 Monthly커피까지 빠르게.
-              </p>
-              <p className="mt-3 max-w-sm text-sm leading-6 text-[var(--granite)]">
-                ACG 복지관리에서 식대 기록, 복지포인트, Monthly커피, 점심조
-                흐름까지 자연스럽게 이어집니다.
+              <p className="mt-8 max-w-sm text-balance break-keep font-display text-3xl font-medium leading-tight text-[var(--ink-black)]">
+                복지포인트부터 음료취합까지 빠르게.
               </p>
             </motion.section>
           </main>

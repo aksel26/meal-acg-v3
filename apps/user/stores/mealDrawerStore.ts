@@ -20,7 +20,7 @@ export const DINNER_NO_MEAL_SUPPORT_ATTENDANCE = ["연차/휴무", "재택근무
 export const INDIVIDUAL_MEAL_ATTENDANCE = "근무(개별식사 / 식사안함)";
 
 export const STEP_LABELS: Record<StepId, string> = {
-  mealType: "식사 타입",
+  mealType: "식사",
   attendance: "근태",
   payer: "결제자",
   store: "식당",

@@ -34,9 +34,6 @@ export function MealTypeStep() {
         <h3 className="text-lg font-medium text-[var(--ink-black)]">
           어떤 식사인가요?
         </h3>
-        <p className="text-sm text-[var(--slate-gray)]">
-          기록할 식사 타입을 선택해주세요
-        </p>
       </div>
 
       <div className="grid grid-cols-3 gap-3">
@@ -52,24 +49,14 @@ export function MealTypeStep() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: index * 0.1, duration: 0.3 }}
               onClick={() => handleSelect(meal.value as "breakfast" | "lunch" | "dinner")}
-              className={`relative flex flex-col items-center gap-2 py-5 px-4 rounded-[18px] transition-colors duration-200 ${
+              className={`relative flex flex-col items-center gap-2 py-5 px-4 rounded-[16px] transition-colors duration-200 ${
                 isSelected
                   ? "bg-[var(--xmas-green)] text-white"
                   : "bg-[var(--whisper-cream)] text-[var(--granite)] hover:bg-[var(--soft-bone)]"
               }`}
             >
               <span className="text-2xl">{config.emoji}</span>
-              <span className="text-sm font-semibold">{config.label}</span>
-              {isSelected && (
-                <motion.div
-                  layoutId="mealTypeIndicator"
-                  className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-white flex items-center justify-center"
-                  animate={{ scale: 1 }}
-                  transition={{ type: "spring", duration: 0.3, bounce: 0 }}
-                >
-                  <div className="w-1.5 h-1.5 rounded-full bg-[var(--xmas-green)]" />
-                </motion.div>
-              )}
+              <span className="text-sm font-medium">{config.label}</span>
             </motion.button>
           );
         })}

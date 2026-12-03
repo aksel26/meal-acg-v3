@@ -32,12 +32,10 @@ export function UpdateNotificationDialog() {
   }, [dontShowAgain]);
 
   const guideItems: Array<{
-    icon: string;
     title: string;
     steps: string[];
   }> = [
     {
-      icon: "",
       title: "본인 카드로 결제한 경우",
       steps: [
         "결제자 → 본인 선택",
@@ -46,11 +44,9 @@ export function UpdateNotificationDialog() {
       ],
     },
     {
-      icon: "",
       title: "타인 카드로 결제한 경우",
       steps: [
         "결제자 → 카드 명의자(결제해 준 사람) 선택",
-        "이후 안내에 따라 진행",
       ],
     },
   ];
@@ -66,11 +62,8 @@ export function UpdateNotificationDialog() {
 
         <div className="py-3 space-y-3 overflow-y-auto flex-1 min-h-0">
           {guideItems.map((item, index) => (
-            <div key={index} className="p-3 bg-[var(--whisper-cream)] rounded-lg">
-              <div className="flex items-center space-x-2 mb-2">
-                <span className="text-lg shrink-0">{item.icon}</span>
-                <h4 className="text-base font-medium text-[var(--ink-black)]">{item.title}</h4>
-              </div>
+            <div key={index} className="p-3 bg-[var(--whisper-cream)] rounded-[18px]">
+              <h4 className="mb-2 text-base font-medium text-[var(--ink-black)]">{item.title}</h4>
               <ol className="space-y-1.5 pl-6">
                 {item.steps.map((step, stepIndex) => (
                   <li key={stepIndex} className="text-sm text-[var(--granite)] leading-relaxed list-decimal">
@@ -82,7 +75,7 @@ export function UpdateNotificationDialog() {
           ))}
         </div>
 
-        <div className="px-3 py-3 bg-[var(--whisper-cream)] rounded-lg shrink-0 space-y-1">
+        <div className="px-3 py-3 bg-[var(--whisper-cream)] rounded-[18px] shrink-0 space-y-1">
           <p className="text-sm text-[var(--ink-black)] leading-relaxed">
             · 동반 결제자도 <span className="font-semibold">각자 별도로</span> 내역을 입력해야 합니다.
           </p>
@@ -103,6 +96,7 @@ export function UpdateNotificationDialog() {
             id="dontShowAgain"
             checked={dontShowAgain}
             onCheckedChange={(checked) => setDontShowAgain(checked as boolean)}
+            className="data-[state=checked]:border-[var(--xmas-green)] data-[state=checked]:bg-[var(--xmas-green)]"
           />
           <label htmlFor="dontShowAgain" className="text-sm text-[var(--granite)] cursor-pointer select-none">
             다시 보지 않기
@@ -114,7 +108,7 @@ export function UpdateNotificationDialog() {
         <DialogFooter className="flex flex-col sm:flex-col gap-2 shrink-0">
           <Button
             onClick={handleClose}
-            className="w-full text-base bg-[var(--xmas-red)] hover:bg-[var(--xmas-red-hover)]"
+            className="btn-primary w-full"
           >
             확인
           </Button>

@@ -493,7 +493,7 @@ export function EditPointDialog({
 
               {/* 현재 선택된 대표 결제자 표시 */}
               <div className="flex items-center gap-2 mb-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgba(56,200,255,0.12)] text-[#0f4c75] text-sm font-medium">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--xmas-green-light)] text-[var(--xmas-green-text)] text-sm font-medium">
                   {currentPayer}
                   {editingPoint.proxy_payer &&
                     editingPoint.proxy_payer !== userName && (
@@ -503,7 +503,7 @@ export function EditPointDialog({
                           updatePoint({ proxy_payer: undefined });
                           setProxySearchValue("");
                         }}
-                        className="ml-0.5 hover:bg-[rgba(56,200,255,0.15)] rounded-full p-0.5 transition-colors"
+                        className="ml-0.5 hover:bg-[var(--xmas-green-light-hover)] rounded-full p-0.5 transition-colors"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -552,7 +552,7 @@ export function EditPointDialog({
                       동반 결제자
                     </h3>
                     <p className="text-xs text-[var(--slate-gray)]">
-                      함께 결제한 인원들을 선택해 주세요.
+                      선택한 사람에게 본인 사용분 입력 알림이 가요.
                     </p>
                   </div>
 
@@ -562,7 +562,7 @@ export function EditPointDialog({
                       {selectedCompanions.map((name) => (
                         <span
                           key={name}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[rgba(56,200,255,0.12)] text-[#0f4c75] text-sm font-medium"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--xmas-green-light)] text-[var(--xmas-green-text)] text-sm font-medium"
                         >
                           {name}
                           <button
@@ -574,7 +574,7 @@ export function EditPointDialog({
                                 ),
                               });
                             }}
-                            className="ml-0.5 hover:bg-[rgba(56,200,255,0.15)] rounded-full p-0.5 transition-colors"
+                            className="ml-0.5 hover:bg-[var(--xmas-green-light-hover)] rounded-full p-0.5 transition-colors"
                           >
                             <X className="w-3 h-3" />
                           </button>
@@ -676,10 +676,9 @@ export function EditPointDialog({
                       onSelect={handleDateSelect}
                       showOutsideDays={false}
                       classNames={{
-                        day_selected:
-                          "bg-[rgba(56,200,255,0.12)]0! text-white! hover:bg-[var(--ink-black)] focus:bg-[var(--ink-black)]",
-                        day_today:
-                          "bg-orange-100 text-orange-900 font-semibold",
+                        // 선택한 날: @repo/ui CalendarDayButton의 data-selected-single 기본색(파랑)을 테마 초록으로 덮는다
+                        day_button:
+                          "data-[selected-single=true]:bg-[var(--xmas-green)] data-[selected-single=true]:text-white",
                         today: "border border-[var(--granite)] rounded-[10px]",
                       }}
                       components={{
@@ -806,8 +805,8 @@ export function EditPointDialog({
 
             {/* Center: Title */}
             <div className="flex-1 text-center">
-              <DialogTitle className="text-base text-[var(--ink-black)]">
-                {isNewPoint ? "포인트 내역 추가" : "포인트 내역 수정"}
+              <DialogTitle className="text-lg font-medium text-[var(--ink-black)]">
+                {isNewPoint ? "사용 내역 추가" : "사용 내역 수정"}
               </DialogTitle>
             </div>
 

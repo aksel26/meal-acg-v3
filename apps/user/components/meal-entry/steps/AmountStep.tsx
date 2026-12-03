@@ -77,16 +77,16 @@ export function AmountStep({ onSubmit, isSubmitting }: AmountStepProps) {
 
   return (
     <motion.div {...stepMotion} className="space-y-4">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-center justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <h3 className="text-lg font-medium text-[var(--ink-black)]">
             {isIndividualMeal ? "개별식사로 처리할게요" : "얼마였나요?"}
           </h3>
-          <p className="text-sm text-[var(--slate-gray)]">
-            {isIndividualMeal
-              ? `총 금액에서 ${individualMealAmount.toLocaleString()}원이 차감됩니다`
-              : "결제 금액을 입력해주세요"}
-          </p>
+          {isIndividualMeal && (
+            <p className="text-sm text-[var(--slate-gray)]">
+              총 금액에서 {individualMealAmount.toLocaleString()}원이 차감됩니다
+            </p>
+          )}
         </div>
         <MealCompanionsTitleButton />
       </div>
@@ -139,32 +139,6 @@ export function AmountStep({ onSubmit, isSubmitting }: AmountStepProps) {
               </li>
               <li>입금자명 예시: 5/21 홍길동 석식초과</li>
             </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Individual meal info card */}
-      <AnimatePresence>
-        {isIndividualMeal && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="p-4 rounded-[16px] bg-[var(--whisper-cream)]"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center">
-                <span className="text-lg">🍱</span>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-[var(--ink-black)]">
-                  개별식사 처리
-                </p>
-                <p className="text-xs text-[var(--granite)]">
-                  -{individualMealAmount.toLocaleString()}원 자동 차감
-                </p>
-              </div>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -27,13 +27,11 @@ export default function NotFound() {
         </h1>
         <p className="text-sm text-[var(--slate-gray)] leading-relaxed mb-8">
           찾으시는 페이지가 밥 먹으러 간 것 같아요.
-          <br />
-          아래 버튼을 눌러 홈으로 돌아가 주세요!
         </p>
 
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[var(--xmas-red)] hover:bg-[var(--xmas-red-hover)] active:scale-[0.96] transition-[scale,background-color] shadow-md"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-white bg-[var(--xmas-red)] hover:bg-[var(--xmas-red-hover)] active:scale-[0.96] transition-[scale,background-color]"
         >
           홈으로 돌아가기
         </Link>

@@ -154,7 +154,7 @@ const LunchGroupList: React.FC<LunchGroupListProps> = ({
               ease: [0.16, 1, 0.3, 1],
             }}
             className={`card-premium overflow-hidden ${
-              isMyTeamHighlight ? "ring-1 ring-[rgba(25,28,31,0.24)]" : ""
+              isMyTeamHighlight ? "ring-1 ring-[var(--xmas-green)]" : ""
             } ${onTeamClick ? "cursor-pointer" : ""}`}
             onClick={() =>
               onTeamClick?.(
@@ -181,7 +181,7 @@ const LunchGroupList: React.FC<LunchGroupListProps> = ({
                   </span>
                 </div>
                 {isMyTeamHighlight && (
-                  <span className="rounded-full bg-[rgba(236,126,0,0.12)] px-2.5 py-1 text-xs font-medium text-[#9a4f00]">
+                  <span className="rounded-full bg-[var(--xmas-green-soft)] px-2.5 py-1 text-xs font-medium text-[var(--xmas-green-text)]">
                     내 조
                   </span>
                 )}

@@ -45,9 +45,6 @@ export function PointsGuideDialog() {
           <DialogTitle className="text-center text-lg font-medium text-[var(--ink-black)]">
             복지포인트 & 활동비 가이드
           </DialogTitle>
-          <p className="mt-1 text-center text-xs text-[var(--slate-gray)]">
-            지급 기준과 사용 범위를 빠르게 확인하세요
-          </p>
         </DialogHeader>
 
         <div className="flex-1 space-y-4 overflow-y-auto px-5 pb-5">

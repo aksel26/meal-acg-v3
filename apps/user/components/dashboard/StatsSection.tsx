@@ -554,7 +554,7 @@ function CalculationResult({
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="rounded-[24px] border-0 bg-white p-6">
           <DialogHeader>
-            <DialogTitle>복지포인트로 정산할까요?</DialogTitle>
+            <DialogTitle className="text-lg font-medium text-[var(--ink-black)]">복지포인트로 정산할까요?</DialogTitle>
             <DialogDescription>{month}월 점심식대 초과분</DialogDescription>
           </DialogHeader>
 
@@ -598,10 +598,6 @@ function CalculationResult({
             );
           })()}
 
-          <p className="text-sm text-[var(--slate-gray)]">
-            {month}월 점심식대 초과분을 복지포인트에서 차감합니다.
-          </p>
-
           <DialogFooter>
             <Button
               variant="outline"
@@ -615,7 +611,7 @@ function CalculationResult({
               disabled={addMutation.isPending}
               className="btn-primary"
             >
-              포인트로 정산
+              복지포인트로 정산
             </Button>
           </DialogFooter>
         </DialogContent>

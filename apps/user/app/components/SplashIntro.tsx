@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  SPLASH_BACKDROP_FADE_MS,
   SPLASH_FADE_TO_WHITE_AT,
   SPLASH_POSTER_SRC,
   SPLASH_POSTER_WIDE_SRC,
@@ -98,7 +99,7 @@ export default function SplashIntro() {
           background:
             "linear-gradient(to bottom, #FDDFE1 0%, #FEE4E5 17%, #FFE7E9 33%, #FEE8E9 50%, #FFE7E9 67%, #FEE4E5 78%, #FEE4E5 81.8%, #E1EAF4 81.8%, #E1EAF4 84.1%, #FEFEFE 84.1%, #F8F9FC 100%)",
           opacity: toWhite ? 0 : 1,
-          transition: "opacity 600ms linear",
+          transition: `opacity ${SPLASH_BACKDROP_FADE_MS}ms linear`,
         }}
       />
       <video

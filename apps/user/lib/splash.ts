@@ -11,16 +11,21 @@ export const SPLASH_SEEN_KEY = "acg:user:splash-seen";
  * 서비스 워커 precache에서 빠지도록 public/noprecache 아래에 둔다(next.config.ts publicExcludes).
  * 영상 런타임 캐시는 CacheFirst라서 영상을 바꿀 때는 파일 이름도 바꾼다.
  */
-export const SPLASH_VIDEO_SRC = "/noprecache/splash/splash-20261203-4.mp4";
+export const SPLASH_VIDEO_SRC = "/noprecache/splash/splash-20261203-5.mp4";
 /** 영상 첫 프레임. 영상을 불러오는 동안 보인다 */
-export const SPLASH_POSTER_SRC = "/noprecache/splash/splash-20261203-4-poster.jpg";
+export const SPLASH_POSTER_SRC = "/noprecache/splash/splash-20261203-5-poster.jpg";
 /** PC처럼 가로가 긴 화면(SPLASH_WIDE_QUERY)에서 쓰는 가로 영상과 첫 프레임 */
-export const SPLASH_VIDEO_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-2.mp4";
-export const SPLASH_POSTER_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-2-poster.jpg";
+export const SPLASH_VIDEO_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-3.mp4";
+export const SPLASH_POSTER_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-3-poster.jpg";
 /** 이 조건이면 가로 영상을 쓴다. 가로가 세로보다 길거나 같은 화면이다 */
 export const SPLASH_WIDE_QUERY = "(min-aspect-ratio: 1/1)";
-/** 영상이 흰 화면으로 넘어가기 시작하는 시각(초): 102프레임 / 30fps */
-export const SPLASH_FADE_TO_WHITE_AT = 3.4;
+/**
+ * 세로 영상 양옆 배경(3:4~1:1 화면)을 흰색으로 바꾸기 시작하는 시각(초)과 걸리는 시간.
+ * 영상 끝에 산타 자리에서 흰 원이 열리는데(102~120프레임), 원이 영상 옆 가장자리에 닿는 때가 약 3.68초,
+ * 옆 가장자리를 다 덮는 때가 약 3.87초다. timeupdate가 최대 약 0.25초 늦게 오므로 조금 일찍 시작한다.
+ */
+export const SPLASH_FADE_TO_WHITE_AT = 3.6;
+export const SPLASH_BACKDROP_FADE_MS = 300;
 
 /**
  * 첫 화면을 그리기 전에 스플래시를 보여 줄지 정해 <html data-splash="on|off">로 남긴다.

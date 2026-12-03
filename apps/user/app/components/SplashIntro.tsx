@@ -53,6 +53,14 @@ export default function SplashIntro() {
       started = true;
     };
     video.addEventListener("playing", onPlaying);
+    // 양옆 배경을 흰색으로 바꾸는 때는 프레임 단위로 맞춘다. timeupdate는 최대 약 0.25초 늦게 와서 영상 끝의 원형 전환과 어긋난다.
+    // requestVideoFrameCallback이 없는 브라우저는 <video onTimeUpdate>로 처리한다
+    let frameRequest = 0;
+    const onFrame: VideoFrameRequestCallback = (_now, meta) => {
+      if (meta.mediaTime >= SPLASH_FADE_TO_WHITE_AT) setToWhite(true);
+      else frameRequest = video.requestVideoFrameCallback(onFrame);
+    };
+    if ("requestVideoFrameCallback" in video) frameRequest = video.requestVideoFrameCallback(onFrame);
     video.play().catch((error: unknown) => {
       // StrictMode 재실행 등으로 재생 요청이 중단된 경우(AbortError)는 시작 대기 시간에 맡긴다
       if (!(error instanceof DOMException && error.name === "AbortError")) leave();
@@ -65,6 +73,7 @@ export default function SplashIntro() {
 
     return () => {
       video.removeEventListener("playing", onPlaying);
+      if (frameRequest && "cancelVideoFrameCallback" in video) video.cancelVideoFrameCallback(frameRequest);
       window.clearTimeout(startTimer);
       window.clearTimeout(maxTimer);
       window.removeEventListener("keydown", leave);

@@ -11,12 +11,12 @@ export const SPLASH_SEEN_KEY = "acg:user:splash-seen";
  * 서비스 워커 precache에서 빠지도록 public/noprecache 아래에 둔다(next.config.ts publicExcludes).
  * 영상 런타임 캐시는 CacheFirst라서 영상을 바꿀 때는 파일 이름도 바꾼다.
  */
-export const SPLASH_VIDEO_SRC = "/noprecache/splash/splash-20261203-6.mp4";
+export const SPLASH_VIDEO_SRC = "/noprecache/splash/splash-20261203-7.mp4";
 /** 영상 첫 프레임. 영상을 불러오는 동안 보인다 */
-export const SPLASH_POSTER_SRC = "/noprecache/splash/splash-20261203-6-poster.jpg";
+export const SPLASH_POSTER_SRC = "/noprecache/splash/splash-20261203-7-poster.jpg";
 /** PC처럼 가로가 긴 화면(SPLASH_WIDE_QUERY)에서 쓰는 가로 영상과 첫 프레임 */
-export const SPLASH_VIDEO_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-4.mp4";
-export const SPLASH_POSTER_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-4-poster.jpg";
+export const SPLASH_VIDEO_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-5.mp4";
+export const SPLASH_POSTER_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-5-poster.jpg";
 /** 이 조건이면 가로 영상을 쓴다. 가로가 세로보다 길거나 같은 화면이다 */
 export const SPLASH_WIDE_QUERY = "(min-aspect-ratio: 1/1)";
 /**
@@ -25,9 +25,9 @@ export const SPLASH_WIDE_QUERY = "(min-aspect-ratio: 1/1)";
  * 값은 세로 영상 px(1080×1920) 기준이다. 영상의 원 위치나 시점이 바뀌면 같이 고친다.
  */
 export const SPLASH_IRIS = {
-  cx: 553.68,
-  cy: 765.88,
-  r: 1340.06,
+  cx: 551.4,
+  cy: 777.4,
+  r: 1328.69,
   startFrame: 102,
   frames: 18,
   fps: 30,

@@ -5,7 +5,7 @@ import { SPLASH_FADE_TO_WHITE_AT, SPLASH_POSTER_SRC, SPLASH_VIDEO_SRC } from "@/
 
 /** 이 시간 안에 재생이 시작되지 않으면 걷는다(느린 네트워크) */
 const START_TIMEOUT_MS = 2500;
-/** 어떤 경우에도 이 시간이 지나면 걷는다. 영상 길이는 5.6초다 */
+/** 어떤 경우에도 이 시간이 지나면 걷는다. 영상 길이는 4.1초다 */
 const MAX_MS = 8000;
 /** 걷힐 때 투명해지는 시간 */
 const LEAVE_MS = 250;

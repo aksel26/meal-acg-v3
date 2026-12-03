@@ -880,9 +880,26 @@ html:not([data-splash="on"]) .splash-intro {
   display: none;
 }
 
-/* 세로 화면은 영상을 꽉 채우고(cover), 가로가 넓은 화면은 영상 전체를 보이게(contain) 한다 */
+/* 세로 영상: 세로 화면은 꽉 채우고(cover), 세로 영상보다 넓은 화면(3:4 이상)은 영상 전체를 보이게(contain) 한다 */
 @media (min-aspect-ratio: 3/4) {
   .splash-intro-video {
     object-fit: contain;
   }
+}
+
+/*
+ * 가로 영상(data-splash-layout="wide", 가로가 세로보다 길거나 같은 화면): 꽉 채운다(cover).
+ * 서버가 그린 <video poster>는 세로용이라, src가 들어오기 전까지 영상을 가리고 가로 첫 프레임을 배경으로 깐다.
+ */
+html[data-splash-layout="wide"] .splash-intro {
+  background: var(--splash-poster-wide) center / cover no-repeat;
+}
+html[data-splash-layout="wide"] .splash-intro-backdrop {
+  display: none;
+}
+html[data-splash-layout="wide"] .splash-intro-video {
+  object-fit: cover;
+}
+html[data-splash-layout="wide"] .splash-intro-video:not([src]) {
+  visibility: hidden;
 }

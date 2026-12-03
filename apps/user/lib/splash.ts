@@ -1,6 +1,7 @@
 /**
  * 앱을 열 때 한 번 보여 주는 스플래시 영상 설정.
- * 영상은 apps/splash-video(Remotion)의 GiftDrop 시안을 렌더한 것이다. 소스는 저장소에 넣지 않았다.
+ * 영상은 apps/splash-video(Remotion)의 GiftDrop(세로 1080×1920)·GiftDropWide(가로 1920×1080) 시안을 렌더한 것이다.
+ * 소스는 저장소에 넣지 않았다. 두 영상은 길이와 타임라인이 같다.
  *
  * 서버 컴포넌트(layout.tsx)와 클라이언트 컴포넌트(SplashIntro)가 같이 쓰므로 "use client" 파일에 두지 않는다.
  */
@@ -13,12 +14,19 @@ export const SPLASH_SEEN_KEY = "acg:user:splash-seen";
 export const SPLASH_VIDEO_SRC = "/noprecache/splash/splash-20261203-4.mp4";
 /** 영상 첫 프레임. 영상을 불러오는 동안 보인다 */
 export const SPLASH_POSTER_SRC = "/noprecache/splash/splash-20261203-4-poster.jpg";
+/** PC처럼 가로가 긴 화면(SPLASH_WIDE_QUERY)에서 쓰는 가로 영상과 첫 프레임 */
+export const SPLASH_VIDEO_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-1.mp4";
+export const SPLASH_POSTER_WIDE_SRC = "/noprecache/splash/splash-20261203-wide-1-poster.jpg";
+/** 이 조건이면 가로 영상을 쓴다. 가로가 세로보다 길거나 같은 화면이다 */
+export const SPLASH_WIDE_QUERY = "(min-aspect-ratio: 1/1)";
 /** 영상이 흰 화면으로 넘어가기 시작하는 시각(초): 102프레임 / 30fps */
 export const SPLASH_FADE_TO_WHITE_AT = 3.4;
 
 /**
  * 첫 화면을 그리기 전에 스플래시를 보여 줄지 정해 <html data-splash="on|off">로 남긴다.
  * 이 브라우저 세션에서 이미 봤거나 동작 줄이기 설정이면 off다. 스크립트가 못 돌면 속성이 없어 스플래시가 숨는다.
+ * on이면 화면 비율로 쓸 영상도 정해 <html data-splash-layout="wide|portrait">로 남긴다.
+ * CSS와 SplashIntro가 모두 이 값을 읽으므로, 재생 중 창 크기가 바뀌어도 둘이 어긋나지 않는다.
  * 보여 주기로 정한 순간 본 것으로 기록하므로, 재생 중 새로고침해도 다시 나오지 않는다.
  */
-export const SPLASH_DECIDE_SCRIPT = `(function(){var d=document.documentElement;try{if(sessionStorage.getItem("${SPLASH_SEEN_KEY}")||window.matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.splash="off"}else{sessionStorage.setItem("${SPLASH_SEEN_KEY}","1");d.dataset.splash="on"}}catch(e){d.dataset.splash="off"}})();`;
+export const SPLASH_DECIDE_SCRIPT = `(function(){var d=document.documentElement;try{if(sessionStorage.getItem("${SPLASH_SEEN_KEY}")||window.matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.splash="off"}else{sessionStorage.setItem("${SPLASH_SEEN_KEY}","1");d.dataset.splash="on";d.dataset.splashLayout=window.matchMedia("${SPLASH_WIDE_QUERY}").matches?"wide":"portrait"}}catch(e){d.dataset.splash="off"}})();`;

@@ -1,7 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SPLASH_FADE_TO_WHITE_AT, SPLASH_POSTER_SRC, SPLASH_VIDEO_SRC } from "@/lib/splash";
+import {
+  SPLASH_FADE_TO_WHITE_AT,
+  SPLASH_POSTER_SRC,
+  SPLASH_POSTER_WIDE_SRC,
+  SPLASH_VIDEO_SRC,
+  SPLASH_VIDEO_WIDE_SRC,
+} from "@/lib/splash";
 
 /** 이 시간 안에 재생이 시작되지 않으면 걷는다(느린 네트워크) */
 const START_TIMEOUT_MS = 2500;
@@ -12,7 +18,7 @@ const LEAVE_MS = 250;
 
 /**
  * 앱을 열 때 한 번 전체 화면으로 재생하는 스플래시 영상.
- * 보여 줄지는 layout.tsx <head>의 SPLASH_DECIDE_SCRIPT가 정하고, 숨길 때는 globals.css가 첫 화면부터 가린다.
+ * 보여 줄지와 세로·가로 영상 중 무엇을 쓸지는 layout.tsx <head>의 SPLASH_DECIDE_SCRIPT가 정하고, 숨길 때는 globals.css가 첫 화면부터 가린다.
  * 화면을 누르거나 키를 누르면 건너뛴다. 자동 재생이 막히거나 영상을 못 불러오면 바로 걷힌다.
  */
 export default function SplashIntro() {
@@ -32,7 +38,15 @@ export default function SplashIntro() {
     if (!video) return;
 
     // 새로고침처럼 스플래시를 안 보여 줄 때는 영상을 받지 않도록, 보여 줄 때만 src를 넣는다
-    if (!video.src) video.src = SPLASH_VIDEO_SRC;
+    if (!video.src) {
+      if (document.documentElement.dataset.splashLayout === "wide") {
+        // 서버가 그린 poster는 세로용이라 가로 영상의 첫 프레임으로 바꾼다. globals.css가 src 전까지 영상을 가린다
+        video.poster = SPLASH_POSTER_WIDE_SRC;
+        video.src = SPLASH_VIDEO_WIDE_SRC;
+      } else {
+        video.src = SPLASH_VIDEO_SRC;
+      }
+    }
     let started = false;
     const onPlaying = () => {
       started = true;
@@ -70,6 +84,8 @@ export default function SplashIntro() {
       onClick={leave}
       className="splash-intro fixed inset-0 z-[1000] bg-white"
       style={{
+        // 가로 영상일 때 영상이 뜨기 전까지 보이는 첫 프레임(globals.css에서 쓴다)
+        ["--splash-poster-wide" as string]: `url(${SPLASH_POSTER_WIDE_SRC})`,
         opacity: leaving ? 0 : 1,
         pointerEvents: leaving ? "none" : "auto",
         transition: `opacity ${LEAVE_MS}ms ease-out`,
@@ -77,7 +93,7 @@ export default function SplashIntro() {
     >
       {/* 가로가 넓은 화면에서 영상 양옆을 채우는 배경. 영상 가장자리 색(Chrome에서 잰 값)과 눈 언덕 경계(81.8%·84.1%)에 맞췄다. 영상이 흰색으로 넘어갈 때 같이 사라진다 */}
       <div
-        className="absolute inset-0"
+        className="splash-intro-backdrop absolute inset-0"
         style={{
           background:
             "linear-gradient(to bottom, #FDDFE1 0%, #FEE4E5 17%, #FFE7E9 33%, #FEE8E9 50%, #FFE7E9 67%, #FEE4E5 78%, #FEE4E5 81.8%, #E1EAF4 81.8%, #E1EAF4 84.1%, #FEFEFE 84.1%, #F8F9FC 100%)",

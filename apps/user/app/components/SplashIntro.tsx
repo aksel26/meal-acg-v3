@@ -90,6 +90,9 @@ export default function SplashIntro() {
       drawBackdropIris(video, irisRef.current, meta.mediaTime);
       if (meta.mediaTime * SPLASH_IRIS.fps < SPLASH_IRIS.startFrame + SPLASH_IRIS.frames) {
         frameRequest = video.requestVideoFrameCallback(onFrame);
+      } else {
+        // 원은 영상 모서리까지만 덮어 화면 아래 모서리에 눈 언덕 색이 조금 남는다. 다 열리면 배경을 걷는다
+        setToWhite(true);
       }
     };
     if ("requestVideoFrameCallback" in video) {

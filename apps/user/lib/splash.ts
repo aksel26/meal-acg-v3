@@ -10,9 +10,9 @@ export const SPLASH_SEEN_KEY = "acg:user:splash-seen";
  * 서비스 워커 precache에서 빠지도록 public/noprecache 아래에 둔다(next.config.ts publicExcludes).
  * 영상 런타임 캐시는 CacheFirst라서 영상을 바꿀 때는 파일 이름도 바꾼다.
  */
-export const SPLASH_VIDEO_SRC = "/noprecache/splash/splash-20261203-2.mp4";
+export const SPLASH_VIDEO_SRC = "/noprecache/splash/splash-20261203-3.mp4";
 /** 영상 첫 프레임. 영상을 불러오는 동안 보인다 */
-export const SPLASH_POSTER_SRC = "/noprecache/splash/splash-20261203-2-poster.jpg";
+export const SPLASH_POSTER_SRC = "/noprecache/splash/splash-20261203-3-poster.jpg";
 /** 영상이 흰 화면으로 넘어가기 시작하는 시각(초): 102프레임 / 30fps */
 export const SPLASH_FADE_TO_WHITE_AT = 3.4;
 

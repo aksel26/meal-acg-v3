@@ -75,11 +75,12 @@ export default function SplashIntro() {
         transition: `opacity ${LEAVE_MS}ms ease-out`,
       }}
     >
-      {/* 가로가 넓은 화면에서 영상 양옆을 채우는 배경: 위는 영상 가장자리와 같은 연분홍, 아래 17%는 눈 언덕 흰색. 영상이 흰색으로 넘어갈 때 같이 사라진다 */}
+      {/* 가로가 넓은 화면에서 영상 양옆을 채우는 배경. 영상 가장자리 색(Chrome에서 잰 값)과 눈 언덕 경계(81.8%·84.1%)에 맞췄다. 영상이 흰색으로 넘어갈 때 같이 사라진다 */}
       <div
         className="absolute inset-0"
         style={{
-          background: "linear-gradient(to bottom, #FBD9D9 0%, #FDE4E5 45%, #FCDFDE 83%, #F4F7FA 83%, #F4F7FA 100%)",
+          background:
+            "linear-gradient(to bottom, #FDDFE1 0%, #FEE4E5 17%, #FFE7E9 33%, #FEE8E9 50%, #FFE7E9 67%, #FEE4E5 78%, #FEE4E5 81.8%, #E1EAF4 81.8%, #E1EAF4 84.1%, #FEFEFE 84.1%, #F8F9FC 100%)",
           opacity: toWhite ? 0 : 1,
           transition: "opacity 600ms linear",
         }}

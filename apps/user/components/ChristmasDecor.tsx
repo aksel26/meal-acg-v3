@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { useState, type CSSProperties } from "react";
+import TiltedCard from "./TiltedCard";
 
 /** 장식 그림 묶음. 화면마다 이 가운데서 겹치지 않게 골라 쓴다 */
 const DECOR_IMAGES = [
@@ -360,29 +361,34 @@ export function ChristmasLoginPanelDecor() {
   );
 }
 
-/** 로그인 PC 소개 패널의 큰 그림. 부모가 크기를 정하고, 그림은 그 상자를 채우며 둥실 떠서 좌우로 살짝 흔들린다(xmas-hero-float) */
+/**
+ * 로그인 PC 소개 패널의 큰 그림. 부모가 크기를 정하고, 그림은 그 상자를 채운다.
+ * React Bits TiltedCard로 마우스를 따라 3D로 기울고(창 전체 추적), 올리면 커지며 반사광이 돈다. 가만히 있을 때는 둥실 떠 있다.
+ * 값은 사용자가 고른 데모 설정(perspective 1100 · parallax 0.9 · shadow 0.95 · scale 1.08 · glare 0.75 · radius 18)이다.
+ * 그림 배경이 투명해서 cutout으로 그림자·반사광을 그림 모양대로 그린다. 그래서 radius는 화면에 드러나지 않는다.
+ * gyroscope는 끈다. 켜 두면 iPad 같은 터치 기기에서 로그인 화면을 누를 때 동작 센서 권한을 묻는다.
+ */
 export function ChristmasLoginHeroImage() {
   return (
-    <motion.div
-      aria-hidden="true"
-      {...fadeIn}
-      transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-      className="h-full w-full"
-    >
-      {/* PC에서만 보이는 패널이라 lazy로 둬서, 패널이 숨겨진 모바일에서는 받지 않게 한다 */}
-      <Image
-        src={LOGIN_HERO_IMAGE}
-        alt=""
-        width={512}
-        height={512}
-        unoptimized
-        loading="lazy"
-        className="xmas-hero-float h-full w-full object-contain"
-        style={{
-          filter: "drop-shadow(0 28px 36px rgba(25, 28, 31, 0.24))",
-        }}
-      />
-    </motion.div>
+    <TiltedCard
+      imageSrc={LOGIN_HERO_IMAGE}
+      altText=""
+      cutout
+      containerWidth="100%"
+      containerHeight="100%"
+      imageWidth="100%"
+      imageHeight="100%"
+      perspective={1100}
+      parallax={0.9}
+      shadow={0.95}
+      scaleOnHover={1.08}
+      glare={0.75}
+      radius={18}
+      floating
+      trackWindow
+      gyroscope={false}
+      showTooltip={false}
+    />
   );
 }
 

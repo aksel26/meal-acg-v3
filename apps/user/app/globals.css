@@ -529,15 +529,8 @@ h1:not([class*="leading-"]) {
   }
 
   .gradient-mesh {
-    /* 크리스마스 분홍 #FCC9CA를 연하게 푼 배경 */
-    background: linear-gradient(180deg, #fff6f6 0%, #fee7e8 100%);
-  }
-
-  /* 모바일(767px 이하)은 배경을 흰색으로 둔다 */
-  @media (max-width: 767px) {
-    .gradient-mesh {
-      background: var(--white);
-    }
+    /* 로그인 뒤 화면 배경. 로그인 화면과 같은 크리스마스 빨강을 모든 화면 폭에 쓴다 */
+    background: var(--xmas-login-bg);
   }
 
   .stat-card {

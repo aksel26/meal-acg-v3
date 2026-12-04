@@ -135,6 +135,31 @@ function makeBackDecors(): BackDecor[] {
 }
 
 /**
+ * 로그인 뒤 화면용. 가운데는 본문 카드가 덮으므로 양옆 가장자리 띠에 나눠 놓는다.
+ * 왼쪽과 오른쪽에 번갈아 넣고, 쪽마다 위에서 아래로 칸을 나눠 칸마다 하나씩 놓아 고르게 퍼지게 한다.
+ * 가로 위치는 화면 밖으로 조금 나가도 되게 잡아(-2~9%, 91~102%) 가장자리에 걸친 느낌을 낸다.
+ */
+function makeEdgeBackDecors(): BackDecor[] {
+  const counts = [
+    Math.ceil(BACK_IMAGES.length / 2),
+    Math.floor(BACK_IMAGES.length / 2),
+  ];
+  return BACK_IMAGES.map((src, index) => {
+    const side = index % 2;
+    const row = Math.floor(index / 2);
+    const rowHeight = 100 / counts[side]!;
+    return {
+      src,
+      float: makeFloat(6, 9, 12),
+      x: side === 0 ? random(-2, 9) : random(91, 102),
+      y: random(row * rowHeight + 4, (row + 1) * rowHeight - 4),
+      size: Math.round(random(90, 160)),
+      rotate: random(-25, 25),
+    };
+  });
+}
+
+/**
  * 세 장식을 화면 맨 위 제목 카드 둘레에 놓는다: 왼쪽 위 모서리, 위 가장자리, 오른쪽 아래 모서리.
  * 제목 카드는 본문 틀 위에서 약 16~24px 아래에서 시작하고 높이는 약 56px이다.
  * 어느 그림이 어느 자리에 갈지와 위치·기울기는 조금씩 무작위로 정한다.
@@ -306,18 +331,23 @@ function FrontDecorLayer({
  */
 export function ChristmasBackDecor({
   showOnMobile = false,
+  placement = "grid",
 }: {
   /** 모바일에서도 보일지. 로그인 화면은 유리 카드 뒤로 비쳐 보이도록 켠다 */
   showOnMobile?: boolean;
+  /** grid: 화면 전체 3×3 칸에 하나씩(로그인). edges: 양옆 가장자리(로그인 뒤 화면) */
+  placement?: "grid" | "edges";
 }) {
-  const [backDecors] = useState(makeBackDecors);
+  const [backDecors] = useState(
+    placement === "edges" ? makeEdgeBackDecors : makeBackDecors,
+  );
 
   return (
     <motion.div
       aria-hidden="true"
       {...fadeIn}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      // 모바일(767px 이하) 본문 화면은 배경이 흰색이라 흐린 장식이 카드 가장자리에 얼룩처럼 비친다. 그래서 기본은 숨긴다
+      // 모바일(767px 이하) 본문 화면은 카드가 화면 폭을 거의 다 채워 흐린 장식이 카드 가장자리에 얼룩처럼 비친다. 그래서 기본은 숨긴다
       className={`pointer-events-none fixed inset-0 -z-10 overflow-hidden ${showOnMobile ? "" : "max-md:hidden"}`}
     >
       {backDecors.map((decor, index) => (
@@ -398,7 +428,7 @@ export default function ChristmasDecor() {
 
   return (
     <>
-      <ChristmasBackDecor />
+      <ChristmasBackDecor placement="edges" />
       {/* 본문 틀(레이아웃 바깥 div) 맨 위에 붙는다. 페이지와 같이 스크롤되고, 제목 카드(헤더 z-40) 위에 걸친다 */}
       <FrontDecorLayer
         decors={frontDecors}

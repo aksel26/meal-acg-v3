@@ -4,10 +4,34 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { useState, type CSSProperties } from "react";
 
+/** 장식 그림 묶음. 화면마다 이 가운데서 겹치지 않게 골라 쓴다 */
 const DECOR_IMAGES = [
   "/images/christmas/gift-box.webp",
+  "/images/christmas/gift-stack.webp",
   "/images/christmas/stocking.webp",
+  "/images/christmas/argyle-stocking.webp",
   "/images/christmas/candy-cane.webp",
+  "/images/christmas/gingerbread.webp",
+  "/images/christmas/snowman.webp",
+  "/images/christmas/snowman-hat.webp",
+  "/images/christmas/santa.webp",
+  "/images/christmas/santa-hat.webp",
+  "/images/christmas/elf-gift.webp",
+  "/images/christmas/elf-sitting.webp",
+  "/images/christmas/nutcracker.webp",
+  "/images/christmas/teddy-bear.webp",
+  "/images/christmas/reindeer.webp",
+  "/images/christmas/antler-headband.webp",
+  "/images/christmas/sleigh.webp",
+  "/images/christmas/star-ornament.webp",
+  "/images/christmas/wreath.webp",
+  "/images/christmas/garland.webp",
+  "/images/christmas/mistletoe.webp",
+  "/images/christmas/mistletoe-ball.webp",
+  "/images/christmas/candle.webp",
+  "/images/christmas/cocoa-mug.webp",
+  "/images/christmas/eggnog.webp",
+  "/images/christmas/snow-village.webp",
 ];
 
 /** 제자리에서 오르내리는 움직임(globals.css의 .xmas-float). 장식마다 속도와 시작점을 달리해 함께 움직이지 않게 한다 */
@@ -35,7 +59,15 @@ type FrontDecor = {
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 
-const shuffled = <T,>(items: T[]) => [...items].sort(() => Math.random() - 0.5);
+/** Fisher–Yates. sort(() => random - 0.5)는 목록 앞쪽 그림이 두 배 가까이 자주 뽑혀서 쓰지 않는다 */
+const shuffled = <T,>(items: T[]) => {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j]!, result[i]!];
+  }
+  return result;
+};
 
 /** 주기(초) 범위와 오르내리는 거리(px)를 받아 움직임을 정한다. 시작점은 주기 안 아무 데나 둔다 */
 const makeFloat = (
@@ -54,10 +86,18 @@ const floatStyle = ({ duration, delay, distance }: Float) =>
     "--float-distance": `${distance}px`,
   }) as CSSProperties;
 
+/**
+ * 앱을 열 때 한 번 섞고 구간을 나눠 쓴다. 한 화면에서 흐린 뒤 장식과 앞 장식이 같은 그림이 되지 않고,
+ * 로그인 제목과 로그인 뒤 제목도 서로 다른 그림을 쓴다.
+ */
+const DECK = shuffled(DECOR_IMAGES);
+const BACK_IMAGES = DECK.slice(0, 9);
+const TITLE_IMAGES = DECK.slice(9, 12);
+const LOGIN_TITLE_IMAGES = DECK.slice(12, 15);
+
 /** 화면을 3×3 칸으로 나누고 칸마다 하나씩 아무 데나 놓는다. 한쪽에 몰리지 않게 하려는 것이다 */
 function makeBackDecors(): BackDecor[] {
-  const images = shuffled([...DECOR_IMAGES, ...DECOR_IMAGES, ...DECOR_IMAGES]);
-  return images.map((src, index) => {
+  return BACK_IMAGES.map((src, index) => {
     const column = index % 3;
     const row = Math.floor(index / 3);
     return {
@@ -79,7 +119,7 @@ function makeBackDecors(): BackDecor[] {
  * 어느 그림이 어느 자리에 갈지와 위치·기울기는 조금씩 무작위로 정한다.
  */
 function makeFrontDecors(): FrontDecor[] {
-  const [first, second, third] = shuffled(DECOR_IMAGES);
+  const [first, second, third] = shuffled(TITLE_IMAGES);
   const cornerSize = Math.round(random(42, 48));
   return [
     {
@@ -121,7 +161,7 @@ function makeFrontDecors(): FrontDecor[] {
  * 제목을 감싼 inline-block 상자 기준이라, 오른쪽 두 자리는 글자 끝 바깥(100% + px)에 놓여 글자를 덮지 않는다.
  */
 function makeLoginTitleDecors(): FrontDecor[] {
-  const [first, second, third] = shuffled(DECOR_IMAGES);
+  const [first, second, third] = shuffled(LOGIN_TITLE_IMAGES);
   return [
     {
       src: first!,

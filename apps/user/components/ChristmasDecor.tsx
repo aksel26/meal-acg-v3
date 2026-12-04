@@ -53,8 +53,12 @@ type FrontDecor = {
   float: Float;
   size: number;
   rotate: number;
-  /** 본문 틀 기준 위치. 숫자는 px */
-  position: { top: number; left?: number | string; right?: number };
+  /** 부모 상자 기준 위치. 숫자는 px, 문자열은 %·calc */
+  position: {
+    top: number | string;
+    left?: number | string;
+    right?: number | string;
+  };
 };
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
@@ -93,19 +97,23 @@ const floatStyle = ({ duration, delay, distance }: Float) =>
 const DECK = shuffled(DECOR_IMAGES);
 const BACK_IMAGES = DECK.slice(0, 9);
 const TITLE_IMAGES = DECK.slice(9, 12);
-const LOGIN_TITLE_IMAGES = DECK.slice(12, 15);
-/** 큰 그림 후보에서 빼는 그림 */
-const HERO_EXCLUDED_IMAGES = new Set([
+/** 로그인 화면 그림(제목·소개 패널 장식, 큰 그림)에서 빼는 그림 */
+const LOGIN_EXCLUDED_IMAGES = new Set([
   "/images/christmas/antler-headband.webp",
 ]);
+const LOGIN_IMAGES = DECK.slice(12).filter(
+  (src) => !LOGIN_EXCLUDED_IMAGES.has(src),
+);
+const LOGIN_TITLE_IMAGES = LOGIN_IMAGES.slice(0, 3);
 
 /**
- * 로그인 PC 소개 패널의 큰 그림. 앞 장식들이 쓰지 않은 다음 그림 가운데 후보에서 빼지 않은 첫 그림을 쓴다.
+ * 로그인 PC 소개 패널의 큰 그림. 로그인 장식 세 장 다음 그림을 쓴다.
  * 512px 원본은 noprecache에 둬서 서비스 워커가 25장을 미리 받지 않고, 열 때 뽑힌 한 장만 받는다.
  */
-const LOGIN_HERO_IMAGE = DECK.slice(15)
-  .find((src) => !HERO_EXCLUDED_IMAGES.has(src))!
-  .replace("/images/christmas/", "/noprecache/christmas-hero/");
+const LOGIN_HERO_IMAGE = LOGIN_IMAGES[3]!.replace(
+  "/images/christmas/",
+  "/noprecache/christmas-hero/",
+);
 
 /** 화면을 3×3 칸으로 나누고 칸마다 하나씩 아무 데나 놓는다. 한쪽에 몰리지 않게 하려는 것이다 */
 function makeBackDecors(): BackDecor[] {
@@ -169,7 +177,7 @@ function makeFrontDecors(): FrontDecor[] {
 }
 
 /**
- * 로그인 화면 제목("사내 복지를, 더 똑똑하게") 둘레의 세 자리: 위 왼쪽 위, 첫 줄 오른쪽 끝, 둘째 줄 오른쪽 끝.
+ * 로그인 화면 제목("ACG 복지를, 더 똑똑하게") 둘레의 세 자리: 위 왼쪽 위, 첫 줄 오른쪽 끝, 둘째 줄 오른쪽 끝.
  * 제목을 감싼 inline-block 상자 기준이라, 오른쪽 두 자리는 글자 끝 바깥(100% + px)에 놓여 글자를 덮지 않는다.
  */
 function makeLoginTitleDecors(): FrontDecor[] {
@@ -208,6 +216,40 @@ function makeLoginTitleDecors(): FrontDecor[] {
   ];
 }
 
+/**
+ * 로그인 PC 소개 패널의 큰 그림 둘레에 띄우는 세 장식: 왼쪽 위, 오른쪽 가운데, 왼쪽 아래.
+ * 패널(큰 그림 + 아래 문구) 상자 기준이다. 큰 그림 상자의 빈 모서리 쪽에 걸치게 두고, 아래 문구(패널 아래쪽 약 25%)는 덮지 않는다.
+ * 제목 둘레 장식과 같은 그림 세 장을 더 크게 쓰고, 더 느리고 크게 떠다니게 한다. PC에서는 제목 둘레 장식을 숨긴다.
+ */
+function makeLoginPanelDecors(): FrontDecor[] {
+  const [first, second, third] = shuffled(LOGIN_TITLE_IMAGES);
+  const percent = (min: number, max: number) =>
+    `${Math.round(random(min, max))}%`;
+  return [
+    {
+      src: first!,
+      float: makeFloat(4.5, 6.5, 14),
+      size: Math.round(random(80, 88)),
+      rotate: random(-18, -6),
+      position: { top: percent(-4, 4), left: percent(-2, 4) },
+    },
+    {
+      src: second!,
+      float: makeFloat(4.5, 6.5, 14),
+      size: Math.round(random(76, 84)),
+      rotate: random(6, 18),
+      position: { top: percent(28, 38), right: percent(-6, 0) },
+    },
+    {
+      src: third!,
+      float: makeFloat(4.5, 6.5, 14),
+      size: Math.round(random(76, 84)),
+      rotate: random(-14, 14),
+      position: { top: percent(50, 56), left: percent(-4, 2) },
+    },
+  ];
+}
+
 const fadeIn = {
   initial: { opacity: 0 },
   animate: { opacity: 1 },
@@ -217,9 +259,12 @@ const fadeIn = {
 function FrontDecorLayer({
   decors,
   className,
+  shadow = "drop-shadow(0 4px 6px rgba(25, 28, 31, 0.15))",
 }: {
   decors: FrontDecor[];
   className: string;
+  /** 그림이 클수록 그림자를 멀고 크게 줘야 떠 있어 보인다 */
+  shadow?: string;
 }) {
   return (
     <motion.div
@@ -241,7 +286,7 @@ function FrontDecorLayer({
             ...floatStyle(decor.float),
             ...decor.position,
             transform: `rotate(${decor.rotate}deg)`,
-            filter: "drop-shadow(0 4px 6px rgba(25, 28, 31, 0.15))",
+            filter: shadow,
           }}
         />
       ))}
@@ -301,6 +346,18 @@ export function ChristmasBackDecor({
 export function ChristmasLoginTitleDecor() {
   const [decors] = useState(makeLoginTitleDecors);
   return <FrontDecorLayer decors={decors} className="absolute inset-0" />;
+}
+
+/** 로그인 PC 소개 패널의 큰 그림 둘레 장식. 패널(relative) 안에서 큰 그림보다 나중에 그려 큰 그림 위에 뜬다 */
+export function ChristmasLoginPanelDecor() {
+  const [decors] = useState(makeLoginPanelDecors);
+  return (
+    <FrontDecorLayer
+      decors={decors}
+      className="absolute inset-0"
+      shadow="drop-shadow(0 12px 14px rgba(25, 28, 31, 0.18))"
+    />
+  );
 }
 
 /** 로그인 PC 소개 패널의 큰 그림. 부모가 크기를 정하고, 그림은 그 상자를 채우며 둥실 떠서 좌우로 살짝 흔들린다(xmas-hero-float) */

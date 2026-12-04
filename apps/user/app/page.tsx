@@ -23,6 +23,10 @@ const ChristmasLoginTitleDecor = dynamic(
   () => import("@/components/ChristmasDecor").then((mod) => mod.ChristmasLoginTitleDecor),
   { ssr: false },
 );
+const ChristmasLoginPanelDecor = dynamic(
+  () => import("@/components/ChristmasDecor").then((mod) => mod.ChristmasLoginPanelDecor),
+  { ssr: false },
+);
 const ChristmasLoginHeroImage = dynamic(
   () => import("@/components/ChristmasDecor").then((mod) => mod.ChristmasLoginHeroImage),
   { ssr: false },
@@ -165,7 +169,7 @@ export default function HomePage() {
               흰 유리 카드. PC(1024px 이상)는 왼쪽 로그인 폼과 오른쪽 소개 패널을 함께 감싸고, 그보다 좁으면 폼만 담는다.
               카드는 위치만 움직이고 투명도 변화는 안쪽 내용에만 준다.
               조상 요소의 opacity가 1보다 작으면 backdrop-filter가 뒤 장식을 보지 못해 흐림이 사라진다.
-              맨 위 제목 장식과 오른쪽 큰 그림이 카드 위로 튀어나오도록 overflow-hidden은 주지 않는다.
+              맨 위 제목 장식이 카드 위로 살짝 걸치도록 overflow-hidden은 주지 않는다.
               안쪽 여백은 화면 너비에 따라 32~48px. 반응형 클래스(sm:p-*)는 @repo/ui 스타일에 덮여서 clamp 하나로 정한다.
             */}
             <motion.div
@@ -186,7 +190,10 @@ export default function HomePage() {
                       ACG 복지를,
                       <br />더 똑똑하게
                     </h1>
-                    <ChristmasLoginTitleDecor />
+                    {/* PC에서는 이 장식을 숨기고 오른쪽 소개 패널로 옮겨 크게 띄운다(아래 style) */}
+                    <div className="login-title-decor">
+                      <ChristmasLoginTitleDecor />
+                    </div>
                   </div>
                 </div>
 
@@ -282,21 +289,14 @@ export default function HomePage() {
                   delay: 0.12,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="landing-hero-panel min-h-[360px] flex-col items-center justify-center text-center"
+                className="landing-hero-panel relative min-h-[360px] flex-col items-center justify-center text-center"
               >
-                {/*
-                  크리스마스 그림 하나를 열 때마다 무작위로 크게 보여 준다.
-                  그림은 340px 자리보다 크게(최대 480px) 그려 아래쪽을 자리에 맞추고, 남는 만큼 카드 위로 튀어나오게 해서 입체감을 낸다.
-                  자리 크기는 그대로라 카드 높이는 변하지 않는다. 그림이 늦게 떠도 자리가 흔들리지 않는다.
-                  그림 크기 상한은 두 가지다.
-                  화면 너비의 48%: 1024px 근처에서 왼쪽 폼을 덮지 않게 한다.
-                  화면 높이의 50% + 60px: 낮은 화면에서도 튀어나온 그림이 헤더에 닿지 않게 한다. 카드는 세로 가운데라, 화면이 낮을수록 카드 위 여백이 줄어든다.
-                */}
-                <div className="relative h-[340px] w-[340px]">
-                  <div className="absolute bottom-0 left-1/2 size-[min(480px,48vw,calc(50dvh_+_60px))] -translate-x-1/2">
-                    <ChristmasLoginHeroImage />
-                  </div>
+                {/* 크리스마스 그림 하나를 열 때마다 무작위로 보여 준다. 그림이 늦게 떠도 자리가 흔들리지 않게 크기(240px)를 먼저 잡아 둔다 */}
+                <div className="h-60 w-60">
+                  <ChristmasLoginHeroImage />
                 </div>
+
+                <ChristmasLoginPanelDecor />
 
                 <p className="mt-8 max-w-sm text-balance break-keep font-display text-3xl font-medium leading-tight text-[var(--ink-black)]">
                   복지포인트부터 음료취합까지 빠르게.
@@ -307,7 +307,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* 유틸리티(hidden·lg:flex)는 @repo/ui 스타일에 덮여서 소개 패널 표시 여부는 여기서 정한다 */}
+      {/* 유틸리티(hidden·lg:flex)는 @repo/ui 스타일에 덮여서 소개 패널과 제목 장식의 표시 여부는 여기서 정한다 */}
       <style>{`
         @media (max-width: 1023px) {
           .landing-hero-panel {
@@ -318,6 +318,10 @@ export default function HomePage() {
         @media (min-width: 1024px) {
           .landing-hero-panel {
             display: flex !important;
+          }
+
+          .login-title-decor {
+            display: none !important;
           }
         }
       `}</style>

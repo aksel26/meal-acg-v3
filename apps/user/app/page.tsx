@@ -156,21 +156,21 @@ export default function HomePage() {
             </p>
           </header>
 
-          {/* PC(1024px 이상)는 왼쪽 로그인 카드 + 오른쪽 소개 패널, 그보다 좁으면 카드만 가운데 둔다 */}
-          <main className="grid flex-1 items-center gap-12 py-10 lg:grid-cols-2 lg:gap-20">
+          <main className="flex flex-1 items-center justify-center py-10">
             {/*
-              흰 유리 카드. 카드는 위치만 움직이고 투명도 변화는 안쪽 내용에만 준다.
+              흰 유리 카드. PC(1024px 이상)는 왼쪽 로그인 폼과 오른쪽 소개 패널을 함께 감싸고, 그보다 좁으면 폼만 담는다.
+              카드는 위치만 움직이고 투명도 변화는 안쪽 내용에만 준다.
               조상 요소의 opacity가 1보다 작으면 backdrop-filter가 뒤 장식을 보지 못해 흐림이 사라진다.
               맨 위 제목 장식이 카드 위로 살짝 걸치도록 overflow-hidden은 주지 않는다.
               안쪽 여백은 화면 너비에 따라 32~48px. 반응형 클래스(sm:p-*)는 @repo/ui 스타일에 덮여서 clamp 하나로 정한다.
             */}
-            <motion.section
+            <motion.div
               initial={{ y: 28 }}
               animate={{ y: 0 }}
               transition={ENTRANCE_TRANSITION}
-              className="mx-auto w-full max-w-[460px] rounded-[28px] border border-white/80 bg-white/55 p-[clamp(2rem,8vw,3rem)] shadow-[0_0_0_1px_rgba(25,28,31,0.04),0_24px_64px_rgba(25,28,31,0.1)] backdrop-blur-xl backdrop-saturate-150"
+              className="login-glass-card w-full max-w-[460px] rounded-[28px] p-[clamp(2rem,8vw,3rem)] lg:grid lg:max-w-[1040px] lg:grid-cols-2 lg:items-center lg:gap-16"
             >
-              <motion.div
+              <motion.section
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={ENTRANCE_TRANSITION}
@@ -179,7 +179,7 @@ export default function HomePage() {
                   {/* 장식이 글자 끝을 기준으로 놓이도록 제목 너비만큼만 감싼다 */}
                   <div className="relative inline-block">
                     <h1 className="font-display text-4xl font-medium leading-tight text-[var(--ink-black)]">
-                      사내 복지를,
+                      ACG 복지를,
                       <br />더 똑똑하게
                     </h1>
                     <ChristmasLoginTitleDecor />
@@ -268,33 +268,33 @@ export default function HomePage() {
                     )}
                   </Button>
                 </form>
-              </motion.div>
-            </motion.section>
+              </motion.section>
 
-            <motion.section
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.12,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="landing-hero-panel min-h-[360px] flex-col items-center justify-center text-center"
-            >
-              <div className="relative h-56 w-56 overflow-hidden bg-[var(--whisper-cream)] sm:h-64 sm:w-64">
-                <Image
-                  src="/images/coffee-tea-2.png"
-                  alt=""
-                  fill
-                  priority
-                  className="object-cover"
-                />
-              </div>
+              <motion.section
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.55,
+                  delay: 0.12,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="landing-hero-panel min-h-[360px] flex-col items-center justify-center text-center"
+              >
+                <div className="relative h-56 w-56 overflow-hidden bg-[var(--whisper-cream)] sm:h-64 sm:w-64">
+                  <Image
+                    src="/images/coffee-tea-2.png"
+                    alt=""
+                    fill
+                    priority
+                    className="object-cover"
+                  />
+                </div>
 
-              <p className="mt-8 max-w-sm text-balance break-keep font-display text-3xl font-medium leading-tight text-[var(--ink-black)]">
-                복지포인트부터 음료취합까지 빠르게.
-              </p>
-            </motion.section>
+                <p className="mt-8 max-w-sm text-balance break-keep font-display text-3xl font-medium leading-tight text-[var(--ink-black)]">
+                  복지포인트부터 음료취합까지 빠르게.
+                </p>
+              </motion.section>
+            </motion.div>
           </main>
         </div>
       </div>

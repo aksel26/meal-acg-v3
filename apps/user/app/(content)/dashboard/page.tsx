@@ -242,8 +242,9 @@ export default function DashboardPage() {
         </div>
       ) : (
         <div className="flex flex-col gap-3 text-[15px]">
+          {/* 인사 카드는 옆 알림 버튼(최소 64px)과 같은 높이로 늘린다 */}
           <div className="flex min-w-0 items-stretch gap-2">
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 [&>*]:h-full">
               <GreetingSection userName={displayUserName} />
             </div>
             <div className="w-16 shrink-0">

@@ -23,7 +23,8 @@ export default function GreetingSection({ userName }: GreetingSectionProps) {
         delay: 0.05,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="rounded-[20px] bg-white px-4 py-3 sm:px-5 lg:flex lg:items-center lg:px-3 lg:py-2"
+      // 부모가 높이를 정하면(옆 알림 버튼과 같은 높이) 그 안에서 글자를 세로 가운데에 둔다
+      className="flex items-center rounded-[20px] bg-white px-4 py-3 sm:px-5 lg:px-3 lg:py-2"
     >
       <div className="min-w-0">
         <h1 className="break-keep font-display text-lg font-medium leading-tight text-[var(--ink-black)]">

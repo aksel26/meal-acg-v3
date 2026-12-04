@@ -151,14 +151,14 @@ export default function HomePage() {
     <>
       <PWAInstallPrompt />
 
-      {/* isolate: 흐린 장식(-z-10)이 body 배경에 가려지지 않고 이 흰 배경 위에 그려지게 한다 */}
-      <div className="relative isolate min-h-dvh bg-white">
+      {/* isolate: 흐린 장식(-z-10)이 body 배경에 가려지지 않고 이 빨간 배경 위에 그려지게 한다 */}
+      <div className="relative isolate min-h-dvh bg-[var(--xmas-login-bg)]">
         <ChristmasBackDecor showOnMobile />
         <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 py-6 sm:px-8 lg:px-10">
           <header className="flex items-center justify-between">
-            {/* 크리스마스 로고: 초록 글자 + 산타 모자. 모자 높이만큼 커져서 글자 크기를 전과 비슷하게 두려고 h-10으로 둔다 */}
+            {/* 크리스마스 로고: 흰 글자 + 산타 모자(빨간 배경용). 모자 높이만큼 커져서 글자 크기를 전과 비슷하게 두려고 h-10으로 둔다 */}
             <Image
-              src="/images/acg-logo-xmas.svg"
+              src="/images/acg-logo-xmas-white.svg"
               alt="ACG"
               width={91}
               height={40}
@@ -166,7 +166,7 @@ export default function HomePage() {
               unoptimized
               className="h-10 w-auto"
             />
-            <p className="text-xs font-medium text-[var(--slate-gray)]">
+            <p className="text-xs font-medium text-[rgba(255,255,255,0.85)]">
               ACG 복지관리
             </p>
           </header>

@@ -333,7 +333,7 @@ export function ChristmasBackDecor({
             left: `${decor.x}%`,
             top: `${decor.y}%`,
             transform: `translate(-50%, -50%) rotate(${decor.rotate}deg)`,
-            filter: "blur(6px)",
+            filter: "blur(4px)",
             opacity: 0.55,
           }}
         />

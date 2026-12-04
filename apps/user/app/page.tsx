@@ -4,8 +4,14 @@ import { Alert, AlertDescription } from "@repo/ui/src/alert";
 import { Button } from "@repo/ui/src/button";
 import { Checkbox } from "@repo/ui/src/checkbox";
 import { Input } from "@repo/ui/src/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@repo/ui/src/input-group";
 import { Label } from "@repo/ui/src/label";
-import { Loader2 } from "@repo/ui/icons";
+import { Eye, EyeOff, Loader2 } from "@repo/ui/icons";
 import { motion } from "motion/react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -46,6 +52,7 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [rememberCredentials, setRememberCredentials] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     id: "",
     password: "",
@@ -197,12 +204,10 @@ export default function HomePage() {
                   </div>
                 </div>
 
+                {/* 입력칸 이름은 화면에서 빼고(안내 문구로 충분하다) 화면 읽기 프로그램용으로만 남긴다 */}
                 <form onSubmit={handleLogin} className="space-y-5">
                   <div className="space-y-2">
-                    <Label
-                      className="text-xs font-medium text-[var(--granite)]"
-                      htmlFor="id"
-                    >
+                    <Label className="sr-only" htmlFor="id">
                       아이디
                     </Label>
                     <Input
@@ -218,22 +223,33 @@ export default function HomePage() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label
-                      className="text-xs font-medium text-[var(--granite)]"
-                      htmlFor="password"
-                    >
+                    <Label className="sr-only" htmlFor="password">
                       비밀번호
                     </Label>
-                    <Input
-                      className="input-premium text-sm"
-                      id="password"
-                      name="password"
-                      type="password"
-                      value={formData.password}
-                      onChange={handleInputChange}
-                      placeholder="비밀번호를 입력하세요"
-                      required
-                    />
+                    {/* 오른쪽 눈 버튼으로 비밀번호를 보이거나 가린다. 겉모양은 .input-premium-group(globals.css) */}
+                    <InputGroup className="input-premium-group">
+                      <InputGroupInput
+                        className="text-sm"
+                        id="password"
+                        name="password"
+                        type={showPassword ? "text" : "password"}
+                        value={formData.password}
+                        onChange={handleInputChange}
+                        placeholder="비밀번호를 입력하세요"
+                        required
+                      />
+                      <InputGroupAddon align="inline-end">
+                        <InputGroupButton
+                          size="icon-sm"
+                          className="rounded-full text-[var(--slate-gray)] hover:bg-[rgba(25,28,31,0.06)] hover:text-[var(--ink-black)]"
+                          aria-label="비밀번호 보기"
+                          aria-pressed={showPassword}
+                          onClick={() => setShowPassword((prev) => !prev)}
+                        >
+                          {showPassword ? <EyeOff /> : <Eye />}
+                        </InputGroupButton>
+                      </InputGroupAddon>
+                    </InputGroup>
                   </div>
 
                   <div className="flex items-center gap-2.5">

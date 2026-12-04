@@ -446,6 +446,11 @@ h1:not([class*="leading-"]) {
   -webkit-text-fill-color: var(--ink-black);
 }
 
+/* 비밀번호 칸은 안쪽 input만 흰색으로 덮이므로, 자동 완성 중에는 바깥 상자도 흰색으로 맞춰 눈 버튼 자리와 이음매가 생기지 않게 한다 */
+.input-premium-group:has(> input:-webkit-autofill) {
+  background: var(--white);
+}
+
 .input-premium:-webkit-autofill:focus {
   box-shadow:
     0 0 0 100px var(--white) inset,

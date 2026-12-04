@@ -365,8 +365,41 @@ h1:not([class*="leading-"]) {
   }
 }
 
+/*
+ * 로그인 PC 소개 패널의 큰 그림: 위아래로 둥실 뜨면서, 아래쪽을 축으로 좌우로 살짝 흔들린다.
+ * 뜨기(3.6초)와 흔들기(5.4초)의 주기를 다르게 둬서 같은 움직임이 바로 되풀이되지 않게 한다.
+ * translate와 rotate는 서로 다른 속성이라 두 애니메이션이 서로 덮지 않고 함께 적용된다.
+ */
+.xmas-hero-float {
+  transform-origin: 50% 90%;
+  animation:
+    xmas-hero-bob 3.6s ease-in-out infinite,
+    xmas-hero-sway 5.4s ease-in-out infinite;
+}
+
+@keyframes xmas-hero-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+@keyframes xmas-hero-sway {
+  0%,
+  100% {
+    rotate: -2.5deg;
+  }
+  50% {
+    rotate: 2.5deg;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .xmas-float {
+  .xmas-float,
+  .xmas-hero-float {
     animation: none;
   }
 }

@@ -94,6 +94,18 @@ const DECK = shuffled(DECOR_IMAGES);
 const BACK_IMAGES = DECK.slice(0, 9);
 const TITLE_IMAGES = DECK.slice(9, 12);
 const LOGIN_TITLE_IMAGES = DECK.slice(12, 15);
+/** 큰 그림 후보에서 빼는 그림 */
+const HERO_EXCLUDED_IMAGES = new Set([
+  "/images/christmas/antler-headband.webp",
+]);
+
+/**
+ * 로그인 PC 소개 패널의 큰 그림. 앞 장식들이 쓰지 않은 다음 그림 가운데 후보에서 빼지 않은 첫 그림을 쓴다.
+ * 512px 원본은 noprecache에 둬서 서비스 워커가 25장을 미리 받지 않고, 열 때 뽑힌 한 장만 받는다.
+ */
+const LOGIN_HERO_IMAGE = DECK.slice(15)
+  .find((src) => !HERO_EXCLUDED_IMAGES.has(src))!
+  .replace("/images/christmas/", "/noprecache/christmas-hero/");
 
 /** 화면을 3×3 칸으로 나누고 칸마다 하나씩 아무 데나 놓는다. 한쪽에 몰리지 않게 하려는 것이다 */
 function makeBackDecors(): BackDecor[] {
@@ -289,6 +301,32 @@ export function ChristmasBackDecor({
 export function ChristmasLoginTitleDecor() {
   const [decors] = useState(makeLoginTitleDecors);
   return <FrontDecorLayer decors={decors} className="absolute inset-0" />;
+}
+
+/** 로그인 PC 소개 패널의 큰 그림. 부모가 크기를 정하고, 그림은 그 상자를 채우며 둥실 떠서 좌우로 살짝 흔들린다(xmas-hero-float) */
+export function ChristmasLoginHeroImage() {
+  return (
+    <motion.div
+      aria-hidden="true"
+      {...fadeIn}
+      transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+      className="h-full w-full"
+    >
+      {/* PC에서만 보이는 패널이라 lazy로 둬서, 패널이 숨겨진 모바일에서는 받지 않게 한다 */}
+      <Image
+        src={LOGIN_HERO_IMAGE}
+        alt=""
+        width={512}
+        height={512}
+        unoptimized
+        loading="lazy"
+        className="xmas-hero-float h-full w-full object-contain"
+        style={{
+          filter: "drop-shadow(0 28px 36px rgba(25, 28, 31, 0.24))",
+        }}
+      />
+    </motion.div>
+  );
 }
 
 /** 로그인 뒤 화면(레이아웃)용: 뒤 흐린 장식 + 제목 카드 둘레의 앞 장식 */

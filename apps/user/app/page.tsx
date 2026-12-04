@@ -24,6 +24,13 @@ const ChristmasLoginTitleDecor = dynamic(
   { ssr: false },
 );
 
+// 로그인 카드가 아래에서 올라오며 나타나는 움직임
+const ENTRANCE_TRANSITION = {
+  duration: 0.55,
+  delay: 0.05,
+  ease: [0.16, 1, 0.3, 1],
+} as const;
+
 const REMEMBER_LOGIN_KEY = "acg:user:remember-login";
 const REMEMBERED_CREDENTIALS_KEY = "acg:user:remembered-credentials";
 
@@ -131,34 +138,43 @@ export default function HomePage() {
 
       {/* isolate: 흐린 장식(-z-10)이 body 배경에 가려지지 않고 이 흰 배경 위에 그려지게 한다 */}
       <div className="relative isolate min-h-dvh bg-white">
-        <ChristmasBackDecor />
+        <ChristmasBackDecor showOnMobile />
         <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 py-6 sm:px-8 lg:px-10">
           <header className="flex items-center justify-between">
+            {/* 크리스마스 로고: 초록 글자 + 산타 모자. 모자 높이만큼 커져서 글자 크기를 전과 비슷하게 두려고 h-10으로 둔다 */}
             <Image
-              src="/images/ACG_LOGO_GRAY.png"
+              src="/images/acg-logo-xmas.svg"
               alt="ACG"
-              width={88}
-              height={28}
+              width={91}
+              height={40}
               priority
-              className="h-7 w-auto"
+              unoptimized
+              className="h-10 w-auto"
             />
             <p className="text-xs font-medium text-[var(--slate-gray)]">
               ACG 복지관리
             </p>
           </header>
 
-          <main className="grid flex-1 items-center gap-12 py-10 md:grid-cols-2 lg:gap-20">
+          {/* PC(1024px 이상)는 왼쪽 로그인 카드 + 오른쪽 소개 패널, 그보다 좁으면 카드만 가운데 둔다 */}
+          <main className="grid flex-1 items-center gap-12 py-10 lg:grid-cols-2 lg:gap-20">
+            {/*
+              흰 유리 카드. 카드는 위치만 움직이고 투명도 변화는 안쪽 내용에만 준다.
+              조상 요소의 opacity가 1보다 작으면 backdrop-filter가 뒤 장식을 보지 못해 흐림이 사라진다.
+              맨 위 제목 장식이 카드 위로 살짝 걸치도록 overflow-hidden은 주지 않는다.
+              안쪽 여백은 화면 너비에 따라 32~48px. 반응형 클래스(sm:p-*)는 @repo/ui 스타일에 덮여서 clamp 하나로 정한다.
+            */}
             <motion.section
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.05,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="order-2 md:order-1"
+              initial={{ y: 28 }}
+              animate={{ y: 0 }}
+              transition={ENTRANCE_TRANSITION}
+              className="mx-auto w-full max-w-[460px] rounded-[28px] border border-white/80 bg-white/55 p-[clamp(2rem,8vw,3rem)] shadow-[0_0_0_1px_rgba(25,28,31,0.04),0_24px_64px_rgba(25,28,31,0.1)] backdrop-blur-xl backdrop-saturate-150"
             >
-              <div className="mx-auto w-full max-w-sm md:mx-0">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={ENTRANCE_TRANSITION}
+              >
                 <div className="mb-10 space-y-3">
                   {/* 장식이 글자 끝을 기준으로 놓이도록 제목 너비만큼만 감싼다 */}
                   <div className="relative inline-block">
@@ -252,7 +268,7 @@ export default function HomePage() {
                     )}
                   </Button>
                 </form>
-              </div>
+              </motion.div>
             </motion.section>
 
             <motion.section
@@ -263,7 +279,7 @@ export default function HomePage() {
                 delay: 0.12,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="landing-hero-panel order-1 min-h-[360px] flex-col items-center justify-center text-center md:order-2"
+              className="landing-hero-panel min-h-[360px] flex-col items-center justify-center text-center"
             >
               <div className="relative h-56 w-56 overflow-hidden bg-[var(--whisper-cream)] sm:h-64 sm:w-64">
                 <Image
@@ -283,14 +299,15 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* 유틸리티(hidden·lg:flex)는 @repo/ui 스타일에 덮여서 소개 패널 표시 여부는 여기서 정한다 */}
       <style>{`
-        @media (max-width: 767px) {
+        @media (max-width: 1023px) {
           .landing-hero-panel {
             display: none !important;
           }
         }
 
-        @media (min-width: 768px) {
+        @media (min-width: 1024px) {
           .landing-hero-panel {
             display: flex !important;
           }

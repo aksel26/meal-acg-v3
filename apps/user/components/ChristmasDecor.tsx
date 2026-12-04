@@ -246,7 +246,12 @@ function FrontDecorLayer({
  * 카드(z-10) 뒤에 흐리게 흩뿌리는 장식. 태블릿·데스크톱만 보인다.
  * 부모가 isolate여야 body 배경에 가려지지 않는다.
  */
-export function ChristmasBackDecor() {
+export function ChristmasBackDecor({
+  showOnMobile = false,
+}: {
+  /** 모바일에서도 보일지. 로그인 화면은 유리 카드 뒤로 비쳐 보이도록 켠다 */
+  showOnMobile?: boolean;
+}) {
   const [backDecors] = useState(makeBackDecors);
 
   return (
@@ -254,8 +259,8 @@ export function ChristmasBackDecor() {
       aria-hidden="true"
       {...fadeIn}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      // 모바일(767px 이하)은 배경이 흰색이라 흐린 장식이 카드 가장자리에 얼룩처럼 비친다. 그래서 숨긴다
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden max-md:hidden"
+      // 모바일(767px 이하) 본문 화면은 배경이 흰색이라 흐린 장식이 카드 가장자리에 얼룩처럼 비친다. 그래서 기본은 숨긴다
+      className={`pointer-events-none fixed inset-0 -z-10 overflow-hidden ${showOnMobile ? "" : "max-md:hidden"}`}
     >
       {backDecors.map((decor, index) => (
         <Image

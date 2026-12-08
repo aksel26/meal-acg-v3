@@ -108,12 +108,14 @@ interface XmasTreeSceneProps {
   /** 내가 단 장식을 골랐을 때 그 장식. 장식 위에 삭제 버튼을 띄운다 */
   removable: { id: string; label: string } | null;
   onRemove: (id: string) => void;
-  /** 지금 사용자 이름. 자기가 단 장식만 오래 눌러 키우거나 끌어 옮길 수 있다 */
-  myName: string;
+  /** 지금 사용자(members.id). 자기가 단 장식만 오래 눌러 키우거나 끌어 옮길 수 있다 */
+  myMemberId: string | null;
   /** 오래 눌러 키운 장식의 새 배율을 알린다 */
   onResize: (id: string, scale: number) => void;
   /** 끌어 옮기는 장식의 새 자리를 알린다. 끄는 동안 계속 부른다 */
   onMove: (id: string, hit: PlaceHit) => void;
+  /** 끌기를 마쳤을 때 한 번 알린다. 브라우저가 누름을 가져가 처음 자리로 돌린 경우도 포함한다 */
+  onMoveEnd: (id: string) => void;
   /** 스티커가 처음 그려질 때 알린다. 그림을 받는 동안에는 아직 보이지 않는다 */
   onOrnamentShown: (id: string) => void;
 }
@@ -282,6 +284,7 @@ interface StickerProps {
   canEdit: boolean;
   onResize: (id: string, scale: number) => void;
   onMove: (id: string, hit: PlaceHit) => void;
+  onMoveEnd: (id: string) => void;
   /** 화면 좌표에 장식을 놓을 자리. allowTree가 거짓이면 잎에는 두지 않는다 */
   placeAt: (
     clientX: number,
@@ -321,6 +324,7 @@ function Sticker({
   canEdit,
   onResize,
   onMove,
+  onMoveEnd,
   placeAt,
   texture,
   aspect,
@@ -650,6 +654,7 @@ function Sticker({
       // 끌었다가 처음 자리 근처에서 놓아도 고르기로 치지 않는다
       if (wasDragging) {
         skipNextClick.current = true;
+        onMoveEnd(ornament.id);
         invalidate();
         return;
       }
@@ -671,7 +676,10 @@ function Sticker({
       stop();
       press.current = null;
       scaleSpring.current.target = from;
-      if (wasDragging) onMove(ornament.id, startHit);
+      if (wasDragging) {
+        onMove(ornament.id, startHit);
+        onMoveEnd(ornament.id);
+      }
       invalidate();
     };
     const stop = () => {
@@ -801,9 +809,10 @@ function Tree({
   onSpotClick,
   onSelect,
   onOrnamentShown,
-  myName,
+  myMemberId,
   onResize,
   onMove,
+  onMoveEnd,
   onReady,
   emptyClickRef,
   removeButtonRef,
@@ -989,9 +998,10 @@ function Tree({
       removeButtonRef: ornament.id === selectedId ? removeButtonRef : undefined,
       onSelect,
       onShown: onOrnamentShown,
-      canEdit: ornament.userName === myName,
+      canEdit: myMemberId !== null && ornament.memberId === myMemberId,
       onResize,
       onMove,
+      onMoveEnd,
       placeAt,
     };
     const art = ornament.sticker;
@@ -1140,6 +1150,10 @@ export default function XmasTreeScene(props: XmasTreeSceneProps) {
               }}
               src={sticker.url}
               alt={sticker.title}
+              // 다른 사람이 단 GIPHY 그림을 받지 못하면 깨진 그림 대신 아무것도 보이지 않게 한다
+              onError={(event) => {
+                event.currentTarget.style.display = "none";
+              }}
               draggable={false}
               className="absolute left-0 top-0 max-w-none select-none object-contain"
               style={{ visibility: "hidden" }}

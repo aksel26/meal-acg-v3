@@ -9,13 +9,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@repo/ui/src/tabs";
 import ClickSpark, {
   type ClickSparkHandle,
 } from "@/components/ClickSpark/ClickSpark";
+import { useXmasTree } from "@/hooks/use-xmas-tree";
 import { useUserStore } from "@/stores/userStore";
 import {
   XMAS_TREE_STICKERS,
   xmasOrnamentLabel,
   xmasStickerSrc,
   type XmasGiphySticker,
-  type XmasOrnament,
   type XmasOrnamentArt,
 } from "@/lib/xmas-tree";
 import GiphyStickerPicker, { isGiphyEnabled } from "./GiphyStickerPicker";
@@ -57,9 +57,10 @@ interface PendingPlace {
 /** 열린 음료취합이 없을 때 보여 주는 트리 꾸미기 */
 export default function XmasTreeEmptyState() {
   const storedUserName = useUserStore((state) => state.userName);
-  const userName = storedUserName ?? "나";
-  // TODO(2단계): 지금은 화면 안에서만 들고 있다. DB에 저장해 모두가 같은 트리를 보게 바꾼다
-  const [ornaments, setOrnaments] = useState<XmasOrnament[]>([]);
+  // 로그인 때 받은 members.id. 장식을 단 사람을 이 값으로 가린다
+  const memberId = useUserStore((state) => state.userId);
+  const { ornaments, isError, add, moveLocal, commitMove, resize, remove } =
+    useXmasTree(memberId);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pending, setPending] = useState<PendingPlace | null>(null);
   const areaRef = useRef<HTMLDivElement>(null);
@@ -73,7 +74,7 @@ export default function XmasTreeEmptyState() {
   const selected = ornaments.find((item) => item.id === selectedId) ?? null;
   // 내가 단 장식만 지울 수 있다
   const removable =
-    selected && selected.userName === userName
+    selected && memberId && selected.memberId === memberId
       ? { id: selected.id, label: xmasOrnamentLabel(selected.sticker) }
       : null;
 
@@ -100,10 +101,19 @@ export default function XmasTreeEmptyState() {
     setPending((prev) => (prev?.id === id ? null : prev));
 
   const handlePick = (place: PendingPlace, sticker: XmasOrnamentArt) => {
-    setOrnaments((prev) => [
-      ...prev,
-      { id: place.id, sticker, userName, scale: 1, ...place.hit },
-    ]);
+    if (!memberId) {
+      closePending(place.id);
+      toast.error("로그인 정보를 찾지 못했어요. 다시 로그인해 주세요.");
+      return;
+    }
+    void add({
+      id: place.id,
+      sticker,
+      memberId,
+      userName: storedUserName ?? "",
+      scale: 1,
+      ...place.hit,
+    });
     sparkSpotsRef.current.set(place.id, { x: place.x, y: place.y });
     // GIPHY 그림을 받는 사이 새로 연 목록은 닫지 않는다
     closePending(place.id);
@@ -142,19 +152,8 @@ export default function XmasTreeEmptyState() {
     sparkRef.current?.spark(spot.x, spot.y);
   }, []);
 
-  const handleResize = (id: string, scale: number) =>
-    setOrnaments((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, scale } : item)),
-    );
-
-  // 끄는 동안 계속 불린다. 2단계에서 DB에 저장할 때는 놓을 때 한 번만 저장한다
-  const handleMove = (id: string, hit: PlaceHit) =>
-    setOrnaments((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, ...hit } : item)),
-    );
-
   const handleRemove = (id: string) => {
-    setOrnaments((prev) => prev.filter((item) => item.id !== id));
+    void remove(id);
     setSelectedId(null);
   };
 
@@ -225,9 +224,10 @@ export default function XmasTreeEmptyState() {
           onSelect={setSelectedId}
           removable={removable}
           onRemove={handleRemove}
-          myName={userName}
-          onResize={handleResize}
-          onMove={handleMove}
+          myMemberId={memberId}
+          onResize={resize}
+          onMove={moveLocal}
+          onMoveEnd={commitMove}
           onOrnamentShown={handleOrnamentShown}
         />
 
@@ -303,7 +303,11 @@ export default function XmasTreeEmptyState() {
         className="flex min-h-9 items-center justify-center gap-2 px-5 pb-4 text-xs text-[var(--slate-gray)]"
         aria-live="polite"
       >
-        <span>장식 {ornaments.length}개 · 끌면 트리가 돌아가요</span>
+        <span>
+          {isError
+            ? "장식을 불러오지 못했어요"
+            : `장식 ${ornaments.length}개 · 끌면 트리가 돌아가요`}
+        </span>
       </div>
     </div>
   );

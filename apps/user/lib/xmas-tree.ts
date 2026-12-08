@@ -63,8 +63,8 @@ export const xmasStickerSrc = (key: XmasTreeSticker) =>
   `/images/christmas/${key}.webp`;
 
 /**
- * GIPHY에서 고른 스티커. GIPHY 약관이 API 응답과 그림 주소를 저장하거나 캐시하지 못하게 해서
- * 화면 안에서만 들고 있다. 2단계에서 DB에 저장할 때도 이 값은 넣지 않는다
+ * GIPHY에서 고른 스티커. 모두가 같은 트리를 보도록 DB에 그대로 저장한다(2026-12-09 사용자 결정).
+ * GIPHY 약관의 저장·캐시 제한 조항이 이 사용에 걸리는지는 확인 필요
  */
 export interface XmasGiphySticker {
   id: string;
@@ -103,5 +103,17 @@ export interface XmasOrnament {
   anchor: "tree" | "screen";
   /** 크기 배율. 처음은 1이고, 단 사람이 오래 눌러 키운다(최대 XMAS_TREE_MAX_SCALE) */
   scale: number;
+  /** 단 사람(members.id). 이 사람만 옮기고 키우고 지울 수 있다 */
+  memberId: string;
   userName: string;
 }
+
+/** 장식이 바뀌면 서버가 이 채널로 신호를 보내고, 트리를 보고 있는 화면은 장식을 다시 불러온다 */
+export const XMAS_TREE_CHANNEL = "xmas-tree";
+export const XMAS_TREE_CHANGED_EVENT = "changed";
+
+/**
+ * 서버가 받는 좌표 범위(트리 그룹 기준, 각 축 절댓값). 엉뚱한 값만 거른다.
+ * 공중 장식은 화면 폭만큼 옆으로 갈 수 있어 넉넉히 둔다
+ */
+export const XMAS_TREE_COORD_LIMIT = 10;

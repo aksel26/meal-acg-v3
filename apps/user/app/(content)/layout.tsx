@@ -60,7 +60,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
           <PixelSnow
             color="#c3ecff"
             variant="snowflake"
-            density={0.5}
+            density={0.6}
             speed={1}
             wind={0.25}
             flakeSize={0.25}

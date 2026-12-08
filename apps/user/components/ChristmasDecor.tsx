@@ -116,8 +116,22 @@ const LOGIN_HERO_IMAGE = LOGIN_IMAGES[3]!.replace(
   "/noprecache/christmas-hero/",
 );
 
+/**
+ * 흐린 뒤 장식 크기 단계(px). 작은 것부터 아주 큰 것까지 한 화면에 고루 섞이게,
+ * 단계를 하나씩 나눠 주고 순서만 섞는다. 단계마다 ±10% 흔들어 같은 크기가 되풀이되지 않게 한다.
+ */
+const BACK_SIZE_STEPS = [56, 72, 90, 110, 130, 150, 175, 200, 230];
+
+function makeBackSizes(count: number) {
+  const steps = shuffled(BACK_SIZE_STEPS);
+  return Array.from({ length: count }, (_, index) =>
+    Math.round(steps[index % steps.length]! * random(0.9, 1.1)),
+  );
+}
+
 /** 화면을 3×3 칸으로 나누고 칸마다 하나씩 아무 데나 놓는다. 한쪽에 몰리지 않게 하려는 것이다 */
 function makeBackDecors(): BackDecor[] {
+  const sizes = makeBackSizes(BACK_IMAGES.length);
   return BACK_IMAGES.map((src, index) => {
     const column = index % 3;
     const row = Math.floor(index / 3);
@@ -127,8 +141,7 @@ function makeBackDecors(): BackDecor[] {
       float: makeFloat(6, 9, 12),
       x: random(column * 33 + 4, column * 33 + 29),
       y: random(row * 33 + 4, row * 33 + 29),
-      // 카드에 대부분 가려지므로 크게 두어 가장자리 밖으로 비치게 한다
-      size: Math.round(random(80, 150)),
+      size: sizes[index]!,
       rotate: random(-25, 25),
     };
   });
@@ -137,13 +150,14 @@ function makeBackDecors(): BackDecor[] {
 /**
  * 로그인 뒤 화면용. 가운데는 본문 카드가 덮으므로 양옆 가장자리 띠에 나눠 놓는다.
  * 왼쪽과 오른쪽에 번갈아 넣고, 쪽마다 위에서 아래로 칸을 나눠 칸마다 하나씩 놓아 고르게 퍼지게 한다.
- * 가로 위치는 화면 밖으로 조금 나가도 되게 잡아(-2~9%, 91~102%) 가장자리에 걸친 느낌을 낸다.
+ * 가로 위치는 화면 끝에서 조금 안쪽(4~15%, 85~96%)에 둔다. 화면 끝에 붙이면 너무 바깥에 몰려 보인다.
  */
 function makeEdgeBackDecors(): BackDecor[] {
   const counts = [
     Math.ceil(BACK_IMAGES.length / 2),
     Math.floor(BACK_IMAGES.length / 2),
   ];
+  const sizes = makeBackSizes(BACK_IMAGES.length);
   return BACK_IMAGES.map((src, index) => {
     const side = index % 2;
     const row = Math.floor(index / 2);
@@ -151,9 +165,9 @@ function makeEdgeBackDecors(): BackDecor[] {
     return {
       src,
       float: makeFloat(6, 9, 12),
-      x: side === 0 ? random(-2, 9) : random(91, 102),
+      x: side === 0 ? random(4, 15) : random(85, 96),
       y: random(row * rowHeight + 4, (row + 1) * rowHeight - 4),
-      size: Math.round(random(90, 160)),
+      size: sizes[index]!,
       rotate: random(-25, 25),
     };
   });

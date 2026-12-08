@@ -73,15 +73,15 @@ const AIR_PLANE_RADIUS = 1.7;
 const FLOOR_MAX_RADIUS = 3.2;
 /** 이보다 오래 누르면 장식을 키우기 시작한다. 짧게 누르면 그냥 고르기다 */
 const HOLD_DELAY_MS = 200;
-/** 누르고 있는 동안 1초에 늘어나는 배율 */
-const HOLD_GROW_PER_SEC = 0.9;
+/** 누르고 있는 동안 1초에 늘어나는 배율. 키우기 시작하고 약 0.75초면 가장 커진다 */
+const HOLD_GROW_PER_SEC = 2;
 /** 크기 스프링. 감쇠비가 약 0.4라 한두 번 살짝 출렁이고 멈춘다 */
 const SCALE_SPRING_STIFFNESS = 300;
 const SCALE_SPRING_DAMPING = 14;
 /** 손을 뗄 때 실어 주는 속도(지금 배율 대비, 1초당). 약 7% 넘쳤다가 돌아온다 */
 const SCALE_RELEASE_BOUNCE = 2;
-/** 키우는 동안 배율이 이만큼 늘 때마다 짧게 진동한다. 1초에 0.9배씩 크니 약 0.22초 간격이다 */
-const HOLD_HAPTIC_STEP = 0.2;
+/** 키우는 동안 배율이 이만큼 늘 때마다 짧게 진동한다. 1초에 2배씩 크니 0.15초 간격이다 */
+const HOLD_HAPTIC_STEP = 0.3;
 /** 키우는 동안 한 번씩 주는 짧은 진동(ms) */
 const HOLD_HAPTIC_TICK_MS = 15;
 /** 가장 커졌을 때 주는 조금 긴 진동(ms) */

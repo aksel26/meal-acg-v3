@@ -8,6 +8,7 @@ import {
   XMAS_TREE_CHANGED_EVENT,
   XMAS_TREE_CHANNEL,
   XMAS_TREE_COORD_LIMIT,
+  XMAS_IMAGE_MAX_BYTES,
   XMAS_TREE_MAX_SCALE,
   XMAS_TREE_STICKERS,
   type Vec3,
@@ -22,13 +23,26 @@ type UntypedClient = SupabaseClient;
 
 const TABLE = "xmas_tree_ornaments";
 const SELECT_COLUMNS =
-  "id, member_id, sticker_key, giphy, position, normal, anchor, scale, member:members(full_name)";
+  "id, member_id, sticker_key, giphy, image, position, normal, anchor, scale, member:members(full_name)";
+/** 직원이 올린 이미지를 두는 공개 버킷(20261209_xmas_tree_images.sql) */
+const IMAGE_BUCKET = "xmas-tree-images";
+
+/** 이미지 요청 본문 최대 크기. 이미지 파일에 장식 JSON·multipart 경계 문자열 여유를 더한다 */
+const MAX_IMAGE_REQUEST_BYTES = XMAS_IMAGE_MAX_BYTES + 64 * 1024;
+
+/** DB에 남기는 이미지 정보. 주소는 저장하지 않고 응답할 때 path로 만든다 */
+interface ImageColumn {
+  path: string;
+  width: number;
+  height: number;
+}
 
 interface OrnamentRow {
   id: string;
   member_id: string;
   sticker_key: string | null;
   giphy: XmasGiphySticker | null;
+  image: ImageColumn | null;
   position: number[];
   normal: number[];
   anchor: "tree" | "screen";
@@ -46,9 +60,24 @@ const fail = (status: number, error: string) =>
 const getClient = () =>
   createServiceClient() as unknown as UntypedClient | null;
 
-const toOrnament = (row: OrnamentRow): XmasOrnament => ({
+const toArt = (supabase: UntypedClient, row: OrnamentRow): XmasOrnamentArt =>
+  row.image
+    ? {
+        kind: "image",
+        title: "이미지",
+        url: supabase.storage.from(IMAGE_BUCKET).getPublicUrl(row.image.path)
+          .data.publicUrl,
+        width: row.image.width,
+        height: row.image.height,
+      }
+    : ((row.giphy ?? row.sticker_key) as XmasOrnamentArt);
+
+const toOrnament = (
+  supabase: UntypedClient,
+  row: OrnamentRow,
+): XmasOrnament => ({
   id: row.id,
-  sticker: (row.giphy ?? row.sticker_key) as XmasOrnamentArt,
+  sticker: toArt(supabase, row),
   position: row.position as Vec3,
   normal: row.normal as Vec3,
   anchor: row.anchor,
@@ -110,6 +139,85 @@ function parseSticker(
   };
 }
 
+/** 파일 앞부분 바이트로 그림 종류를 가린다. 브라우저가 보낸 type은 믿지 않는다 */
+function detectImageType(
+  bytes: Uint8Array,
+): { ext: string; contentType: string } | null {
+  const ascii = (start: number, end: number) =>
+    String.fromCharCode(...bytes.subarray(start, end));
+  if (ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP") {
+    return { ext: "webp", contentType: "image/webp" };
+  }
+  if (
+    [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a].every(
+      (byte, index) => bytes[index] === byte,
+    )
+  ) {
+    return { ext: "png", contentType: "image/png" };
+  }
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return { ext: "jpg", contentType: "image/jpeg" };
+  }
+  return null;
+}
+
+/**
+ * 올린 이미지 파일과 장식 정보의 크기(sticker.width·height)를 확인한다.
+ * 크기는 화면에서 가로세로 비율로만 쓰여 범위만 본다
+ */
+async function parseImage(
+  file: Blob,
+  sticker: unknown,
+): Promise<{
+  bytes: Uint8Array;
+  ext: string;
+  contentType: string;
+  width: number;
+  height: number;
+} | null> {
+  if (file.size === 0 || file.size > XMAS_IMAGE_MAX_BYTES) return null;
+  const { width, height } = (sticker ?? {}) as Record<string, unknown>;
+  const w = Number(width);
+  const h = Number(height);
+  if (!(w > 0 && w <= 4096 && h > 0 && h <= 4096)) return null;
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const type = detectImageType(bytes);
+  return type ? { bytes, ...type, width: w, height: h } : null;
+}
+
+/**
+ * 장식 달기 요청을 읽는다. 이미지는 multipart로 ornament(JSON 글자)와 image(파일)를 같이 보낸다
+ */
+async function readPostBody(
+  request: NextRequest,
+): Promise<{ body: Record<string, unknown>; imageFile: Blob | null } | null> {
+  if (!request.headers.get("content-type")?.includes("multipart/form-data")) {
+    const body = (await request.json().catch(() => null)) as Record<
+      string,
+      unknown
+    > | null;
+    return body ? { body, imageFile: null } : null;
+  }
+  // formData()는 본문을 끝까지 메모리에 읽으므로 크기부터 본다.
+  // 브라우저 fetch(FormData)는 Content-Length를 붙이고, 길이를 밝히지 않은(chunked) 요청은 받지 않는다
+  const length = Number(request.headers.get("content-length"));
+  if (!(length > 0 && length <= MAX_IMAGE_REQUEST_BYTES)) return null;
+  const form = await request.formData().catch(() => null);
+  const ornament = form?.get("ornament");
+  const image = form?.get("image");
+  if (typeof ornament !== "string" || !image || typeof image === "string") {
+    return null;
+  }
+  try {
+    return {
+      body: JSON.parse(ornament) as Record<string, unknown>,
+      imageFile: image,
+    };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * 트리를 보고 있는 화면에 장식이 바뀌었다고 알린다. 화면은 신호를 받으면 목록을 다시 불러온다.
  * 신호가 실패해도 저장은 이미 끝났으니 응답은 그대로 성공으로 둔다
@@ -151,20 +259,27 @@ export async function GET() {
 
   return NextResponse.json({
     success: true,
-    data: ((data ?? []) as unknown as OrnamentRow[]).map(toOrnament),
+    data: ((data ?? []) as unknown as OrnamentRow[]).map((row) =>
+      toOrnament(supabase, row),
+    ),
   });
 }
 
 // POST /api/xmas-tree { id, memberId, sticker, position, normal, anchor } → 장식 달기
+// 이미지는 multipart: ornament(위 JSON, sticker에는 width·height) + image(파일)
 export async function POST(request: NextRequest) {
-  const body = (await request.json().catch(() => null)) as Record<
-    string,
-    unknown
-  > | null;
-  if (!body) return fail(400, "요청 본문이 올바르지 않습니다.");
+  const parsed = await readPostBody(request);
+  if (!parsed) return fail(400, "요청 본문이 올바르지 않습니다.");
+  const { body, imageFile } = parsed;
 
   const { id, memberId, anchor } = body;
-  const art = parseSticker(body.sticker);
+  const image = imageFile ? await parseImage(imageFile, body.sticker) : null;
+  if (imageFile && !image) {
+    return fail(400, "1MB 이하의 webp·png·jpg 이미지만 올릴 수 있습니다.");
+  }
+  const art = image
+    ? { sticker_key: null, giphy: null }
+    : parseSticker(body.sticker);
   const position = parseVec3(body.position, XMAS_TREE_COORD_LIMIT);
   const normal = parseNormal(body.normal);
   if (
@@ -190,12 +305,37 @@ export async function POST(request: NextRequest) {
     .maybeSingle();
   if (!member) return fail(403, "사용자 정보를 찾을 수 없습니다.");
 
+  // 이미지는 파일을 먼저 올리고, 장식 저장이 실패하면 올린 파일을 지운다
+  const imagePath = image ? `${id}.${image.ext}` : null;
+  if (image && imagePath) {
+    const { error: uploadError } = await supabase.storage
+      .from(IMAGE_BUCKET)
+      .upload(imagePath, image.bytes, {
+        contentType: image.contentType,
+        cacheControl: "31536000",
+        upsert: false,
+      });
+    if (uploadError) {
+      console.error("[xmas-tree] image upload error", uploadError);
+      return fail(500, "이미지를 올리지 못했습니다.");
+    }
+  }
+
   const { data, error } = await supabase
     .from(TABLE)
     .insert({
       id,
       member_id: memberId,
       ...art,
+      ...(image && imagePath
+        ? {
+            image: {
+              path: imagePath,
+              width: image.width,
+              height: image.height,
+            },
+          }
+        : {}),
       position,
       normal,
       anchor,
@@ -206,6 +346,9 @@ export async function POST(request: NextRequest) {
 
   if (error) {
     console.error("[xmas-tree] POST error", error);
+    if (imagePath) {
+      await supabase.storage.from(IMAGE_BUCKET).remove([imagePath]);
+    }
     return error.code === "23505"
       ? fail(409, "이미 있는 장식입니다.")
       : fail(500, error.message);
@@ -214,7 +357,7 @@ export async function POST(request: NextRequest) {
   await notifyChanged(supabase);
   return NextResponse.json({
     success: true,
-    data: toOrnament(data as unknown as OrnamentRow),
+    data: toOrnament(supabase, data as unknown as OrnamentRow),
   });
 }
 
@@ -293,13 +436,24 @@ export async function DELETE(request: NextRequest) {
     .delete()
     .eq("id", body.id)
     .eq("member_id", body.memberId)
-    .select("id");
+    .select("id, image");
 
   if (error) {
     console.error("[xmas-tree] DELETE error", error);
     return fail(500, error.message);
   }
   if (!data?.length) return fail(404, "내가 단 장식만 지울 수 있습니다.");
+
+  // 이미지 장식이면 파일도 지운다. 실패해도 장식은 이미 지웠으니 기록만 남긴다
+  const imagePath = (data[0] as { image: ImageColumn | null }).image?.path;
+  if (imagePath) {
+    const { error: removeError } = await supabase.storage
+      .from(IMAGE_BUCKET)
+      .remove([imagePath]);
+    if (removeError) {
+      console.error("[xmas-tree] image remove error", removeError);
+    }
+  }
 
   await notifyChanged(supabase);
   return NextResponse.json({ success: true });

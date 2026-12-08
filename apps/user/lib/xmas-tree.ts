@@ -75,14 +75,39 @@ export interface XmasGiphySticker {
   height: number;
 }
 
-/** 문자열이면 기본 장식, 객체면 GIPHY 스티커 */
-export type XmasOrnamentArt = XmasTreeSticker | XmasGiphySticker;
+/**
+ * 직원이 올린 이미지. 서버가 Storage(xmas-tree-images 버킷)에 올리고 주소를 정한다.
+ * 기본 장식처럼 3D 카드에 입혀 트리 위에도 단다. 화면에 먼저 그릴 때는 브라우저가 만든 blob: 주소를 쓴다
+ */
+export interface XmasImageSticker {
+  kind: "image";
+  title: string;
+  url: string;
+  width: number;
+  height: number;
+}
+
+/** 이미지의 긴 변을 이 길이(px)로 줄여 올린다 */
+export const XMAS_IMAGE_MAX_SIDE = 512;
+/** 서버가 받는 이미지 파일 최대 크기. Storage 버킷 제한(마이그레이션)과 같게 둔다 */
+export const XMAS_IMAGE_MAX_BYTES = 1024 * 1024;
+
+/** 문자열이면 기본 장식, 객체면 GIPHY 스티커나 올린 이미지 */
+export type XmasOrnamentArt =
+  | XmasTreeSticker
+  | XmasGiphySticker
+  | XmasImageSticker;
+
+/** 올린 이미지만 kind가 있다. DB의 GIPHY 정보에는 kind가 없다 */
+export const isUploadedImage = (
+  art: XmasOrnamentArt,
+): art is XmasImageSticker => typeof art !== "string" && "kind" in art;
 
 export const isGiphySticker = (art: XmasOrnamentArt): art is XmasGiphySticker =>
-  typeof art !== "string";
+  typeof art !== "string" && !("kind" in art);
 
 export const xmasOrnamentLabel = (art: XmasOrnamentArt) =>
-  isGiphySticker(art)
+  typeof art !== "string"
     ? art.title || "GIPHY 스티커"
     : (XMAS_TREE_STICKERS.find((item) => item.key === art)?.label ?? "장식");
 

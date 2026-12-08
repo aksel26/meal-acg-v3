@@ -7,6 +7,7 @@ import { getRealtimeClient } from "@/lib/supabase/realtime";
 import {
   XMAS_TREE_CHANGED_EVENT,
   XMAS_TREE_CHANNEL,
+  isUploadedImage,
   type XmasOrnament,
 } from "@/lib/xmas-tree";
 import type { PlaceHit } from "@/components/xmas-tree/XmasTreeScene";
@@ -18,10 +19,13 @@ const REFETCH_DEBOUNCE_MS = 400;
 const CHANNEL_CLOSE_DELAY_MS = 3000;
 
 async function callApi<T>(method: string, body?: unknown): Promise<T> {
+  // 이미지는 FormData로 보낸다. Content-Type(경계 문자열 포함)은 브라우저가 붙인다
+  const isForm = body instanceof FormData;
   const response = await fetch("/api/xmas-tree", {
     method,
-    headers: body ? { "Content-Type": "application/json" } : undefined,
-    body: body ? JSON.stringify(body) : undefined,
+    headers:
+      body && !isForm ? { "Content-Type": "application/json" } : undefined,
+    body: isForm ? body : body ? JSON.stringify(body) : undefined,
   });
   const json = (await response.json().catch(() => null)) as {
     success?: boolean;
@@ -97,7 +101,17 @@ export function useXmasTree(memberId: string | null) {
   const queryClient = useQueryClient();
   const query = useQuery({
     queryKey: KEY,
-    queryFn: () => callApi<XmasOrnament[]>("GET"),
+    queryFn: async () => {
+      const fresh = await callApi<XmasOrnament[]>("GET");
+      const prev = queryClient.getQueryData<XmasOrnament[]>(KEY);
+      // 이 화면에서 올린 이미지는 blob: 주소를 계속 쓴다. 서버 주소로 바꾸면 그림을 다시 받는 동안 장식이 사라졌다 나타난다
+      return fresh.map((item) => {
+        const local = prev?.find((p) => p.id === item.id)?.sticker;
+        return local && isUploadedImage(local) && local.url.startsWith("blob:")
+          ? { ...item, sticker: local }
+          : item;
+      });
+    },
     // 화면을 다시 열면 늘 새로 불러온다. 보고 있는 동안은 신호로만 다시 불러온다
     staleTime: 0,
     refetchOnWindowFocus: false,
@@ -173,20 +187,25 @@ export function useXmasTree(memberId: string | null) {
   const find = (id: string) =>
     queryClient.getQueryData<XmasOrnament[]>(KEY)?.find((item) => item.id === id);
 
-  const add = async (ornament: XmasOrnament) => {
+  /** image가 있으면 올린 이미지 장식이다. 화면에는 blob: 주소로 먼저 그리고, 파일은 서버가 Storage에 올린다 */
+  const add = async (ornament: XmasOrnament, image?: Blob) => {
     await updateLocal((prev) => [...prev, ornament]);
-    save(
-      "POST",
-      {
-        id: ornament.id,
-        memberId,
-        sticker: ornament.sticker,
-        position: ornament.position,
-        normal: ornament.normal,
-        anchor: ornament.anchor,
-      },
-      "장식을 달지 못했어요. 다시 달아 주세요.",
-    );
+    const fields = {
+      id: ornament.id,
+      memberId,
+      sticker: ornament.sticker,
+      position: ornament.position,
+      normal: ornament.normal,
+      anchor: ornament.anchor,
+    };
+    if (!image) {
+      save("POST", fields, "장식을 달지 못했어요. 다시 달아 주세요.");
+      return;
+    }
+    const form = new FormData();
+    form.append("ornament", JSON.stringify(fields));
+    form.append("image", image);
+    save("POST", form, "이미지를 달지 못했어요. 다시 달아 주세요.");
   };
 
   /** 끄는 동안 계속 불린다. 화면만 옮기고 저장은 끌기를 마칠 때 한 번 한다 */

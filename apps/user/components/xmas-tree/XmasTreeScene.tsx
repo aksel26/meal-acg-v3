@@ -34,10 +34,10 @@ import {
   XMAS_TREE_MAX_SCALE,
   XMAS_TREE_STAR_Y,
   isGiphySticker,
+  isUploadedImage,
   xmasStickerSrc,
   type Vec3,
   type XmasOrnament,
-  type XmasTreeSticker,
 } from "@/lib/xmas-tree";
 
 /** 사전 캐시(PWA)에서 빠지도록 noprecache 아래에 둔다. 이 화면을 열 때만 받는다 */
@@ -293,12 +293,13 @@ interface StickerProps {
   ) => PlaceHit | null;
 }
 
-/** 기본 장식. 그림을 받아 카드에 입힌다 */
+/** 기본 장식과 직원이 올린 이미지. 그림을 받아 카드에 입힌다 */
 function TexturedSticker({
-  sticker,
+  src,
+  aspect,
   ...props
-}: StickerProps & { sticker: XmasTreeSticker }) {
-  const texture = useLoader(THREE.TextureLoader, xmasStickerSrc(sticker));
+}: StickerProps & { src: string; aspect: number }) {
+  const texture = useLoader(THREE.TextureLoader, src);
 
   useLayoutEffect(() => {
     if (texture.colorSpace === THREE.SRGBColorSpace) return;
@@ -306,7 +307,7 @@ function TexturedSticker({
     texture.needsUpdate = true;
   }, [texture]);
 
-  return <Sticker {...props} texture={texture} aspect={1} />;
+  return <Sticker {...props} texture={texture} aspect={aspect} />;
 }
 
 /**
@@ -1005,17 +1006,33 @@ function Tree({
       placeAt,
     };
     const art = ornament.sticker;
-    return isGiphySticker(art) ? (
-      <Sticker
-        key={ornament.id}
-        {...props}
-        texture={null}
-        aspect={art.width / art.height}
-        overlays={overlaysRef}
-      />
-    ) : (
+    if (isGiphySticker(art)) {
+      return (
+        <Sticker
+          key={ornament.id}
+          {...props}
+          texture={null}
+          aspect={art.width / art.height}
+          overlays={overlaysRef}
+        />
+      );
+    }
+    if (isUploadedImage(art)) {
+      return (
+        <ImageErrorBoundary key={ornament.id}>
+          <Suspense fallback={null}>
+            <TexturedSticker
+              {...props}
+              src={art.url}
+              aspect={art.width / art.height}
+            />
+          </Suspense>
+        </ImageErrorBoundary>
+      );
+    }
+    return (
       <Suspense key={ornament.id} fallback={null}>
-        <TexturedSticker {...props} sticker={art} />
+        <TexturedSticker {...props} src={xmasStickerSrc(art)} aspect={1} />
       </Suspense>
     );
   };
@@ -1057,6 +1074,29 @@ function Tree({
       {ornaments.map(renderSticker)}
     </group>
   );
+}
+
+/**
+ * 다른 사람이 올린 이미지를 받지 못하면(지워진 파일, 네트워크 오류) 그 장식만 빼고 그린다.
+ * 받지 않으면 SceneErrorBoundary까지 올라가 트리 전체가 오류 화면이 된다
+ */
+class ImageErrorBoundary extends Component<
+  { children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    console.error("[xmas-tree] image load failed", error);
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
 }
 
 const SCENE_MESSAGE_CLASS =

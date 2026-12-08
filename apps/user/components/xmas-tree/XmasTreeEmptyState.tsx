@@ -1,6 +1,12 @@
 "use client";
 
-import { type UIEvent, useCallback, useRef, useState } from "react";
+import {
+  type ChangeEvent,
+  type UIEvent,
+  useCallback,
+  useRef,
+  useState,
+} from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Popover, PopoverAnchor, PopoverContent } from "@repo/ui/src/popover";
@@ -12,6 +18,7 @@ import ClickSpark, {
 import { useXmasTree } from "@/hooks/use-xmas-tree";
 import { useUserStore } from "@/stores/userStore";
 import {
+  XMAS_IMAGE_MAX_SIDE,
   XMAS_TREE_STICKERS,
   xmasOrnamentLabel,
   xmasStickerSrc,
@@ -45,6 +52,45 @@ function recordDecoration(userName: string | null) {
   }).catch((error) => console.error("[xmas-tree] record failed", error));
 }
 
+/** Safari 일부는 webp로 만들지 못하고 png를 준다. png는 이미지가 커서 1MB 제한에 걸릴 수 있다 */
+function canEncodeWebp() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1;
+  canvas.height = 1;
+  return canvas.toDataURL("image/webp").startsWith("data:image/webp");
+}
+
+/**
+ * 고른 이미지의 긴 변을 XMAS_IMAGE_MAX_SIDE로 줄인다.
+ * webp로 만들고, 그러지 못하는 브라우저는 jpeg로 만든다. 서버는 둘 다 받는다
+ */
+async function shrinkImage(file: File) {
+  const bitmap = await createImageBitmap(file);
+  const ratio = Math.min(
+    1,
+    XMAS_IMAGE_MAX_SIDE / Math.max(bitmap.width, bitmap.height),
+  );
+  const width = Math.max(1, Math.round(bitmap.width * ratio));
+  const height = Math.max(1, Math.round(bitmap.height * ratio));
+  const type = canEncodeWebp() ? "image/webp" : "image/jpeg";
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (context && type === "image/jpeg") {
+    // jpeg는 투명한 곳이 검게 나와 흰 바탕을 먼저 깐다
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, width, height);
+  }
+  context?.drawImage(bitmap, 0, 0, width, height);
+  bitmap.close();
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, type, 0.85),
+  );
+  if (!blob) throw new Error("이미지를 줄이지 못했습니다.");
+  return { blob, width, height };
+}
+
 /** 트리에서 누른 자리. 장식 목록에서 고르면 여기에 단다 */
 interface PendingPlace {
   id: string;
@@ -70,6 +116,9 @@ export default function XmasTreeEmptyState() {
   const dismissOnlyRef = useRef(false);
   // 고른 장식이 처음 그려질 때 불꽃을 터뜨릴 자리. 그림을 받는 동안 불꽃이 먼저 끝나지 않게 미뤄 둔다
   const sparkSpotsRef = useRef(new Map<string, { x: number; y: number }>());
+  // 이미지 파일 선택 창은 목록(팝오버) 밖에 둔다. 선택 창이 열린 사이 목록이 닫혀도 고른 파일을 받는다
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const imagePlaceRef = useRef<PendingPlace | null>(null);
 
   const selected = ornaments.find((item) => item.id === selectedId) ?? null;
   // 내가 단 장식만 지울 수 있다
@@ -100,20 +149,27 @@ export default function XmasTreeEmptyState() {
   const closePending = (id: string) =>
     setPending((prev) => (prev?.id === id ? null : prev));
 
-  const handlePick = (place: PendingPlace, sticker: XmasOrnamentArt) => {
+  const handlePick = (
+    place: PendingPlace,
+    sticker: XmasOrnamentArt,
+    image?: Blob,
+  ) => {
     if (!memberId) {
       closePending(place.id);
       toast.error("로그인 정보를 찾지 못했어요. 다시 로그인해 주세요.");
       return;
     }
-    void add({
-      id: place.id,
-      sticker,
-      memberId,
-      userName: storedUserName ?? "",
-      scale: 1,
-      ...place.hit,
-    });
+    void add(
+      {
+        id: place.id,
+        sticker,
+        memberId,
+        userName: storedUserName ?? "",
+        scale: 1,
+        ...place.hit,
+      },
+      image,
+    );
     sparkSpotsRef.current.set(place.id, { x: place.x, y: place.y });
     // GIPHY 그림을 받는 사이 새로 연 목록은 닫지 않는다
     closePending(place.id);
@@ -132,6 +188,43 @@ export default function XmasTreeEmptyState() {
     );
   };
 
+  const openImagePicker = (place: PendingPlace) => {
+    imagePlaceRef.current = place;
+    fileInputRef.current?.click();
+  };
+
+  const handleImageFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    // 같은 이미지를 다시 골라도 change가 오게 비운다
+    input.value = "";
+    const place = imagePlaceRef.current;
+    imagePlaceRef.current = null;
+    if (!file || !place) return;
+    closePending(place.id);
+    if (!file.type.startsWith("image/")) {
+      toast.error("이미지 파일만 올릴 수 있어요.");
+      return;
+    }
+    try {
+      const { blob, width, height } = await shrinkImage(file);
+      handlePick(
+        place,
+        {
+          kind: "image",
+          title: "이미지",
+          url: URL.createObjectURL(blob),
+          width,
+          height,
+        },
+        blob,
+      );
+    } catch (error) {
+      console.error("[xmas-tree] image read failed", error);
+      toast.error("이 이미지는 열 수 없어요. 다른 이미지를 골라 주세요.");
+    }
+  };
+
   // 스크롤하는 동안만 막대를 보이고, 멈추고 잠시 뒤 다시 숨긴다
   const handleListScroll = (event: UIEvent<HTMLElement>) => {
     const list = event.currentTarget;
@@ -142,7 +235,7 @@ export default function XmasTreeEmptyState() {
     }, 800);
   };
 
-  // 트리 밖 빈 곳을 눌렀을 때만 GIPHY 스티커를 고를 수 있다
+  // 트리 밖 빈 곳을 눌렀을 때만 GIPHY 스티커를 고를 수 있다. 올린 이미지는 트리 위에도 단다
   const hasGiphyTab = isGiphyEnabled && pending?.hit.anchor === "screen";
 
   const handleOrnamentShown = useCallback((id: string) => {
@@ -264,40 +357,72 @@ export default function XmasTreeEmptyState() {
               aria-label="달 장식 고르기"
               className={hasGiphyTab ? "w-60 p-1.5" : "w-56 p-1.5"}
             >
-              {hasGiphyTab ? (
-                <Tabs defaultValue="stickers" className="gap-1.5">
-                  {/* 목록을 열면 첫 탭에 초점이 간다. 목록 항목처럼 초점 그림자는 빼고 흰 배경으로 고른 탭을 보인다 */}
-                  <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger
-                      value="stickers"
-                      className="text-xs focus-visible:shadow-none! focus-visible:ring-0 data-[state=active]:bg-white data-[state=active]:text-[var(--ink-black)]"
-                    >
-                      장식
-                    </TabsTrigger>
+              <Tabs defaultValue="stickers" className="gap-1.5">
+                {/* 목록을 열면 첫 탭에 초점이 간다. 목록 항목처럼 초점 그림자는 빼고 흰 배경으로 고른 탭을 보인다 */}
+                <TabsList
+                  className={`grid w-full ${hasGiphyTab ? "grid-cols-3" : "grid-cols-2"}`}
+                >
+                  <TabsTrigger
+                    value="stickers"
+                    className="text-xs focus-visible:shadow-none! focus-visible:ring-0 data-[state=active]:bg-white data-[state=active]:text-[var(--ink-black)]"
+                  >
+                    장식
+                  </TabsTrigger>
+                  {hasGiphyTab && (
                     <TabsTrigger
                       value="giphy"
                       className="text-xs focus-visible:shadow-none! focus-visible:ring-0 data-[state=active]:bg-white data-[state=active]:text-[var(--ink-black)]"
                     >
                       GIPHY
                     </TabsTrigger>
-                  </TabsList>
-                  <TabsContent value="stickers">
-                    {renderStickerList(pending)}
-                  </TabsContent>
+                  )}
+                  <TabsTrigger
+                    value="image"
+                    className="text-xs focus-visible:shadow-none! focus-visible:ring-0 data-[state=active]:bg-white data-[state=active]:text-[var(--ink-black)]"
+                  >
+                    이미지
+                  </TabsTrigger>
+                </TabsList>
+                <TabsContent value="stickers">
+                  {renderStickerList(pending)}
+                </TabsContent>
+                {hasGiphyTab && (
                   <TabsContent value="giphy">
                     <GiphyStickerPicker
                       onPick={(sticker) => handlePickGiphy(pending, sticker)}
                       onListScroll={handleListScroll}
                     />
                   </TabsContent>
-                </Tabs>
-              ) : (
-                renderStickerList(pending)
-              )}
+                )}
+                <TabsContent value="image">
+                  <div className="flex flex-col items-center gap-2 px-2 py-5 text-center">
+                    <button
+                      type="button"
+                      onClick={() => openImagePicker(pending)}
+                      className="h-8 rounded-[8px] bg-[var(--xmas-green)] px-3 text-xs font-medium text-white"
+                    >
+                      이미지 고르기
+                    </button>
+                    <p className="text-xs leading-relaxed text-[var(--slate-gray)]">
+                      올린 이미지는 모든 직원이 함께 봐요.
+                    </p>
+                  </div>
+                </TabsContent>
+              </Tabs>
             </PopoverContent>
           </Popover>
         )}
       </div>
+
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        aria-hidden="true"
+        tabIndex={-1}
+        onChange={(event) => void handleImageFile(event)}
+      />
 
       <div
         className="flex min-h-9 items-center justify-center gap-2 px-5 pb-4 text-xs text-[var(--slate-gray)]"

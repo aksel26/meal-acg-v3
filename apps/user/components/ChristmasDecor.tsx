@@ -174,49 +174,6 @@ function makeEdgeBackDecors(): BackDecor[] {
 }
 
 /**
- * 세 장식을 화면 맨 위 제목 카드 둘레에 놓는다: 왼쪽 위 모서리, 위 가장자리, 오른쪽 아래 모서리.
- * 제목 카드는 본문 틀 위에서 약 16~24px 아래에서 시작하고 높이는 약 56px이다.
- * 어느 그림이 어느 자리에 갈지와 위치·기울기는 조금씩 무작위로 정한다.
- */
-function makeFrontDecors(): FrontDecor[] {
-  const [first, second, third] = shuffled(TITLE_IMAGES);
-  const cornerSize = Math.round(random(42, 48));
-  return [
-    {
-      // 제목 글자는 본문 틀 왼쪽에서 약 32px부터 시작한다. 오른쪽 끝이 30px을 넘지 않게 해서 글자를 덮지 않는다
-      src: first!,
-      float: makeFloat(3.6, 5, 6),
-      size: cornerSize,
-      rotate: random(-22, -8),
-      position: {
-        top: Math.round(random(-8, -2)),
-        left: Math.round(30 - cornerSize - random(0, 6)),
-      },
-    },
-    {
-      src: second!,
-      float: makeFloat(3.6, 5, 6),
-      size: Math.round(random(36, 42)),
-      rotate: random(-12, 12),
-      position: {
-        top: Math.round(random(-6, 0)),
-        left: `${Math.round(random(58, 72))}%`,
-      },
-    },
-    {
-      src: third!,
-      float: makeFloat(3.6, 5, 6),
-      size: Math.round(random(46, 54)),
-      rotate: random(8, 22),
-      position: {
-        top: Math.round(random(42, 50)),
-        right: Math.round(random(-14, -8)),
-      },
-    },
-  ];
-}
-
-/**
  * 로그인 화면 제목("ACG 복지를, 더 똑똑하게") 둘레의 세 자리: 위 왼쪽 위, 첫 줄 오른쪽 끝, 둘째 줄 오른쪽 끝.
  * 제목을 감싼 inline-block 상자 기준이라, 오른쪽 두 자리는 글자 끝 바깥(100% + px)에 놓여 글자를 덮지 않는다.
  */
@@ -436,18 +393,49 @@ export function ChristmasLoginHeroImage() {
   );
 }
 
-/** 로그인 뒤 화면(레이아웃)용: 뒤 흐린 장식 + 제목 카드 둘레의 앞 장식 */
-export default function ChristmasDecor() {
-  const [frontDecors] = useState(makeFrontDecors);
+/**
+ * 로그인 뒤 화면 제목(대시보드 인사 문구, 다른 화면 제목) 바로 뒤에 세 장식을 나란히 놓는다.
+ * 앱을 열 때 고른 세 장(TITLE_IMAGES)을 모든 화면이 같이 쓰고, 기울기와 떠다니는 박자만 장마다 다르게 준다.
+ */
+function makeTitleRowDecors() {
+  return TITLE_IMAGES.map((src) => ({
+    src,
+    float: makeFloat(3.6, 5, 3),
+    rotate: random(-12, 12),
+  }));
+}
 
+/** 제목 글자 뒤에 붙이는 장식 줄. 줄바꿈되어도 세 장이 함께 다니게 한 덩어리로 둔다 */
+export function ChristmasTitleDecor({ size = 26 }: { size?: number }) {
+  const [decors] = useState(makeTitleRowDecors);
   return (
-    <>
-      <ChristmasBackDecor placement="edges" />
-      {/* 본문 틀(레이아웃 바깥 div) 맨 위에 붙는다. 페이지와 같이 스크롤되고, 제목 카드(헤더 z-40) 위에 걸친다 */}
-      <FrontDecorLayer
-        decors={frontDecors}
-        className="absolute inset-x-0 top-0 z-[45]"
-      />
-    </>
+    <motion.span
+      aria-hidden="true"
+      {...fadeIn}
+      transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+      className="pointer-events-none inline-flex shrink-0 items-center gap-1 align-middle"
+    >
+      {decors.map((decor) => (
+        <Image
+          key={decor.src}
+          src={decor.src}
+          alt=""
+          width={size}
+          height={size}
+          unoptimized
+          className="xmas-float"
+          style={{
+            ...floatStyle(decor.float),
+            transform: `rotate(${decor.rotate}deg)`,
+            filter: "drop-shadow(0 2px 3px rgba(25, 28, 31, 0.15))",
+          }}
+        />
+      ))}
+    </motion.span>
   );
+}
+
+/** 로그인 뒤 화면(레이아웃)용: 뒤 흐린 장식. 제목 옆 장식은 제목 컴포넌트가 ChristmasTitleDecor로 그린다 */
+export default function ChristmasDecor() {
+  return <ChristmasBackDecor placement="edges" />;
 }

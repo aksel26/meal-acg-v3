@@ -55,9 +55,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // 모바일 상단 상태 표시줄 색. 크리스마스 배경 빨강(globals.css --xmas-login-bg)과 맞춘다. 테마를 걷을 때 #191c1f로 되돌린다
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#191c1f" },
-    { media: "(prefers-color-scheme: dark)", color: "#191c1f" },
+    { media: "(prefers-color-scheme: light)", color: "#be2931" },
+    { media: "(prefers-color-scheme: dark)", color: "#be2931" },
   ],
   width: "device-width",
   initialScale: 1,

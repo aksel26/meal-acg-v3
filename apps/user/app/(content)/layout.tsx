@@ -52,7 +52,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         {/* body의 자체 배경이 음수 z-index 레이어를 덮지 않도록 바깥 틀에 isolate를 준다 */}
         <div className="fixed inset-0 gradient-mesh -z-20" />
 
-        {/* 크리스마스 장식: 카드 뒤(-z-10)에는 흐리게, 제목 카드 둘레에는 위에(z-[45]) 살짝 걸치게 */}
+        {/* 크리스마스 장식: 카드 뒤(-z-10)에 흐리게. 제목 옆 장식은 Header·GreetingSection이 그린다 */}
         <ChristmasDecor />
 
         {/* 전 화면 눈 효과: 카드(z-10) 앞, 헤더(z-40)·하단 메뉴·Dialog(z-50) 뒤. 클릭은 통과한다 */}

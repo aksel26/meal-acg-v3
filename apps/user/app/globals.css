@@ -133,8 +133,9 @@ html {
     system-ui,
     sans-serif;
   overflow-x: hidden;
-  background:
-    linear-gradient(180deg, #ffffff 0%, var(--canvas-cream) 100%);
+  /* iOS Safari 26은 상단 상태 표시줄 색을 theme-color 대신 html·body 배경에서 가져온다. 크리스마스 빨강에 맞춘다.
+     테마를 걷을 때 linear-gradient(180deg, #ffffff 0%, var(--canvas-cream) 100%)로 되돌린다 */
+  background: var(--xmas-login-bg);
   word-break: keep-all;
   line-break: strict;
 }
@@ -143,8 +144,8 @@ body {
   min-height: 100dvh;
   margin: 0;
   color: var(--ink-black);
-  background:
-    linear-gradient(180deg, #ffffff 0%, var(--canvas-cream) 100%);
+  /* 크리스마스 테마. 테마를 걷을 때 linear-gradient(180deg, #ffffff 0%, var(--canvas-cream) 100%)로 되돌린다 */
+  background: var(--xmas-login-bg);
   font-family:
     var(--font-body),
     "SUIT Variable",

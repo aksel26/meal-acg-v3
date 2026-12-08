@@ -80,6 +80,12 @@ const SCALE_SPRING_STIFFNESS = 300;
 const SCALE_SPRING_DAMPING = 14;
 /** 손을 뗄 때 실어 주는 속도(지금 배율 대비, 1초당). 약 7% 넘쳤다가 돌아온다 */
 const SCALE_RELEASE_BOUNCE = 2;
+/** 키우는 동안 배율이 이만큼 늘 때마다 짧게 진동한다. 1초에 0.9배씩 크니 약 0.22초 간격이다 */
+const HOLD_HAPTIC_STEP = 0.2;
+/** 키우는 동안 한 번씩 주는 짧은 진동(ms) */
+const HOLD_HAPTIC_TICK_MS = 15;
+/** 가장 커졌을 때 주는 조금 긴 진동(ms) */
+const HOLD_HAPTIC_MAX_MS = 40;
 /**
  * 끌어 옮길 때 장식이 달리는 점을 캔버스 가장자리에서 이만큼(px) 안쪽으로 붙잡아 둔다.
  * 회전 컨트롤이 포인터를 잡고 있어 캔버스 밖에서도 움직임이 오는데, 그대로 두면 장식이 화면 밖에 떨어져 다시 잡을 수 없다
@@ -140,6 +146,14 @@ function treeNormal(
         .transformDirection(object.matrixWorld)
         .transformDirection(group.matrixWorld.clone().invert());
 }
+
+/**
+ * 휴대폰 진동. 안드로이드 Chrome만 울린다.
+ * iOS Safari는 Vibration API가 없고, 데스크톱은 진동 장치가 없어 아무 일도 없다
+ */
+const vibrate = (ms: number) => {
+  if ("vibrate" in navigator) navigator.vibrate(ms);
+};
 
 const easeOutBack = (x: number) =>
   1 + 2.70158 * (x - 1) ** 3 + 1.70158 * (x - 1) ** 2;
@@ -357,8 +371,13 @@ function Sticker({
     velocity: 0,
     target: ornament.scale,
   });
-  /** 오래 누르는 중이면 누르기 시작한 때와 그때 배율 */
-  const press = useRef<{ startedAt: number; from: number } | null>(null);
+  /** 오래 누르는 중이면 누르기 시작한 때와 그때 배율, 지금까지 울린 진동 횟수 */
+  const press = useRef<{
+    startedAt: number;
+    from: number;
+    haptics: number;
+    reachedMax: boolean;
+  } | null>(null);
   /** 오래 눌러 키운 뒤 따라오는 클릭은 고르기로 치지 않는다 */
   const skipNextClick = useRef(false);
   const stopPressListening = useRef<(() => void) | null>(null);
@@ -436,6 +455,24 @@ function Sticker({
         heldSec > 0 && grown < XMAS_TREE_MAX_SCALE ? HOLD_GROW_PER_SEC : 0;
       spring.value = grown;
       spring.target = grown;
+
+      // 커지는 동안 일정 크기마다 두두둑 울리고, 가장 커지면 한 번 길게 울린다
+      if (grown > pressing.from) {
+        if (grown >= XMAS_TREE_MAX_SCALE) {
+          if (!pressing.reachedMax) {
+            pressing.reachedMax = true;
+            vibrate(HOLD_HAPTIC_MAX_MS);
+          }
+        } else {
+          const haptics = Math.floor(
+            (grown - pressing.from) / HOLD_HAPTIC_STEP,
+          );
+          if (haptics > pressing.haptics) {
+            pressing.haptics = haptics;
+            vibrate(HOLD_HAPTIC_TICK_MS);
+          }
+        }
+      }
     } else if (reduceMotion) {
       spring.value = spring.target;
       spring.velocity = 0;
@@ -553,7 +590,12 @@ function Sticker({
     const allowTree = !isGiphySticker(ornament.sticker);
     // 누른 곳과 장식이 달린 점의 화면 거리. 옮길 때 빼서 장식이 손가락 쪽으로 튀지 않게 한다
     const grabOffset = { x: 0, y: 0 };
-    press.current = { startedAt: performance.now(), from };
+    press.current = {
+      startedAt: performance.now(),
+      from,
+      haptics: 0,
+      reachedMax: false,
+    };
 
     const startDrag = () => {
       // 키우던 중이었으면 키우기는 그만두고 원래 크기로 돌린다

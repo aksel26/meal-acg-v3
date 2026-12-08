@@ -92,11 +92,11 @@ export default function PWAInstallPrompt() {
         <div className="overflow-hidden rounded-[18px] bg-white/95 shadow-[0_8px_24px_rgba(25,28,31,0.12)] backdrop-blur-md">
           <div className="flex items-start justify-between gap-3 px-4 py-3">
             <div className="min-w-0">
-              <h3 className="text-sm font-medium leading-5 text-[var(--ink-black)]">
+              <h3 className="text-sm font-medium leading-snug text-[var(--ink-black)]">
                 ACG 복지관리 앱으로 빠르게 실행하세요
               </h3>
               {(isIOS || !deferredPrompt) && (
-                <p className="mt-1 text-xs leading-4 text-[var(--granite)]">
+                <p className="mt-1 text-xs leading-snug text-[var(--granite)]">
                   {"Safari 공유 메뉴에서 '홈 화면에 추가'를 선택하면 앱처럼 실행할 수 있습니다."}
                 </p>
               )}

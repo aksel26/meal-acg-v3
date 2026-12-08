@@ -91,10 +91,10 @@ export default function PushNotificationPrompt() {
             {iosSafariWarning ? (
               <div className="flex items-start justify-between gap-3 px-4 py-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-medium leading-5 text-[var(--ink-black)]">
+                  <p className="text-sm font-medium leading-snug text-[var(--ink-black)]">
                     알림을 받으려면 홈 화면에 추가해주세요
                   </p>
-                  <p className="mt-1 text-xs leading-4 text-[var(--granite)]">
+                  <p className="mt-1 text-xs leading-snug text-[var(--granite)]">
                     Safari의 공유 메뉴에서 &quot;홈 화면에 추가&quot;를 선택하면 푸시 알림을 받을 수 있습니다.
                   </p>
                 </div>
@@ -115,7 +115,7 @@ export default function PushNotificationPrompt() {
                     animate={{ opacity: 1, scale: 1 }}
                     className="px-4 py-3"
                   >
-                    <p className="text-sm font-medium leading-5 text-[var(--ink-black)]">
+                    <p className="text-sm font-medium leading-snug text-[var(--ink-black)]">
                       알림이 설정되었습니다
                     </p>
                   </motion.div>
@@ -127,10 +127,10 @@ export default function PushNotificationPrompt() {
                     className="flex items-start justify-between gap-3 px-4 py-3"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-medium leading-5 text-[var(--ink-black)]">
+                      <p className="text-sm font-medium leading-snug text-[var(--ink-black)]">
                         복지 알림을 받으시겠어요?
                       </p>
-                      <p className="mt-1 text-xs leading-4 text-[var(--granite)]">
+                      <p className="mt-1 text-xs leading-snug text-[var(--granite)]">
                         입력 마감 리마인더와 정산 결과를 푸시 알림으로 받을 수 있습니다.
                       </p>
                       <div className="mt-2 flex gap-2">

@@ -327,13 +327,13 @@ function AllUsageRecordsInline({
               {tickerItems.map((record, index) => (
                 <div
                   key={`${record.id}-${index}`}
-                  className="flex h-9 items-center justify-between gap-3 rounded-[12px] bg-[rgba(244,244,244,0.42)] px-3 text-xs"
+                  className="flex min-h-9 items-center justify-between gap-3 rounded-[12px] bg-[rgba(244,244,244,0.42)] px-3 py-2 text-xs"
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <span className="max-w-[4.75rem] truncate text-[var(--ink-black)]">
                       {record.member_name}
                     </span>
-                    <span className="min-w-0 truncate text-[var(--granite)]">
+                    <span className="min-w-0 text-[var(--granite)]">
                       {record.description}
                     </span>
                   </div>
@@ -727,7 +727,7 @@ export default function Points() {
                   {/* Header */}
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <h1 className="text-base text-[var(--ink-black)]">
+                      <h1 className="text-lg text-[var(--ink-black)]">
                         복지포인트{isManager ? " · 활동비" : ""}
                       </h1>
                       <span onClick={(e) => e.stopPropagation()}>
@@ -973,10 +973,10 @@ export default function Points() {
                       onClick={() => handleEditPoint(record)}
                     >
                       <div className="flex items-start justify-between gap-4">
-                        <p className="text-[15px] font-medium text-[var(--ink-black)] flex-1 min-w-0 truncate">
+                        <p className="text-sm font-medium text-[var(--ink-black)] flex-1 min-w-0">
                           {record.description}
                         </p>
-                        <p className="text-[15px] font-semibold text-[var(--ink-black)] tabular-nums shrink-0">
+                        <p className="text-sm font-semibold text-[var(--ink-black)] tabular-nums shrink-0">
                           {record.amount.toLocaleString()}원
                         </p>
                       </div>

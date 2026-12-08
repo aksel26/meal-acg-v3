@@ -132,7 +132,7 @@ export function MealCompanionsDropdown({
         } rounded-[20px] border-0 p-3`}
       >
         {isLoading ? (
-          <Message>불러오는 중...</Message>
+          <Message>불러오는 중…</Message>
         ) : isError ? (
           <Message>동료 식대 내역을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</Message>
         ) : (
@@ -172,7 +172,7 @@ export function MealCompanionsDropdown({
                 {activeDay.people.length === 0 ? (
                   <Message>{activeDay.emptyMessage}</Message>
                 ) : (
-                  <ul className="max-h-[min(16rem,calc(var(--radix-popover-content-available-height)-8rem))] space-y-1.5 overflow-y-auto">
+                  <ul className="max-h-[min(16rem,calc(var(--radix-popover-content-available-height)-8rem))] space-y-1.5 overflow-y-auto overscroll-contain">
                     {activeDay.people.map(({ name, meal }) => (
                       <li
                         key={name}

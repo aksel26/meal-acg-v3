@@ -23,7 +23,7 @@ export default function NotFound() {
         <p className="text-6xl font-extrabold text-[var(--slate-gray)] mb-2">404</p>
 
         <h1 className="text-lg text-[var(--ink-black)] mb-2">
-          앗, 여긴 어디지...?
+          앗, 여긴 어디지…?
         </h1>
         <p className="text-sm text-[var(--slate-gray)] leading-relaxed mb-8">
           찾으시는 페이지가 밥 먹으러 간 것 같아요.

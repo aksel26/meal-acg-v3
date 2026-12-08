@@ -194,7 +194,7 @@ const ScratchLottery: React.FC<ScratchLotteryProps> = ({
             (isAssignedView
               ? "이번 주 내 조입니다."
               : "그림을 눌러 점심조를 배정하세요.")}
-          {phase === "shaking" && "과연.."}
+          {phase === "shaking" && "과연…"}
           {phase === "revealed" && "배정되었습니다!"}
           {phase === "error" && errorMessage}
         </p>
@@ -230,7 +230,7 @@ const ScratchLottery: React.FC<ScratchLotteryProps> = ({
                 </div>
               ) : (
                 <p className="text-xs text-[var(--slate-gray)]">
-                  인원 정보를 불러오는 중...
+                  인원 정보를 불러오는 중…
                 </p>
               )}
             </div>

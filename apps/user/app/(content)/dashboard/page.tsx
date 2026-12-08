@@ -204,7 +204,7 @@ export default function DashboardPage() {
   return (
     <React.Fragment>
       {isDesktop ? (
-        <div className="grid h-[calc(100dvh-3rem)] grid-cols-10 grid-rows-12 gap-3 overflow-hidden text-[15px]">
+        <div className="grid h-[calc(100dvh-3rem)] grid-cols-10 grid-rows-12 gap-3 overflow-hidden">
           <div className="col-span-9 row-span-1 min-h-0 [&>*]:h-full">
             <GreetingSection userName={displayUserName} />
           </div>
@@ -240,7 +240,7 @@ export default function DashboardPage() {
           </div>
         </div>
       ) : (
-        <div className="flex flex-col gap-3 text-[15px]">
+        <div className="flex flex-col gap-3">
           {/* 인사 카드는 옆 알림 버튼(최소 64px)과 같은 높이로 늘린다 */}
           <div className="flex min-w-0 items-stretch gap-2">
             <div className="min-w-0 flex-1 [&>*]:h-full">

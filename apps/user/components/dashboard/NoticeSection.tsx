@@ -59,7 +59,7 @@ export default function NoticeSection({ variant = "card" }: NoticeSectionProps) 
             <h2 className="text-base font-medium text-[var(--ink-black)]">
               식대앱 업데이트 안내
             </h2>
-            <p className="mt-1 text-sm leading-6 text-[var(--granite)]">
+            <p className="mt-1 text-sm leading-relaxed text-[var(--granite)]">
               최신 변경사항과 운영 공지를 확인하세요.
             </p>
           </div>

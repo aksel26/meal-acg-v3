@@ -175,7 +175,7 @@ const Lunch = () => {
                           </h4>
                         </div>
 
-                        <div className="max-h-52 overflow-y-auto px-3 pb-3">
+                        <div className="max-h-52 overflow-y-auto overscroll-contain px-3 pb-3">
                           {usersLoading ? (
                             <div className="grid grid-cols-2 gap-2">
                               {Array.from({ length: 4 }, (_, i) => (
@@ -221,7 +221,7 @@ const Lunch = () => {
             className="lg:row-start-3"
           >
             <div className="card-premium px-5 py-4">
-              <h2 className="text-sm font-medium text-[var(--ink-black)]">
+              <h2 className="text-base font-medium text-[var(--ink-black)]">
                 점심조 뽑기
               </h2>
 
@@ -244,7 +244,7 @@ const Lunch = () => {
           >
             <div className="mb-3 flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-medium text-[var(--ink-black)]">
+                <h2 className="text-base font-medium text-[var(--ink-black)]">
                   고정 점심 정보
                 </h2>
               </div>

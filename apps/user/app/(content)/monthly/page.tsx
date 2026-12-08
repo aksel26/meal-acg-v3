@@ -675,7 +675,7 @@ function DrinkSelectionView({
       <div className="flex min-h-0 flex-1 flex-col px-5 py-4 lg:py-5">
         <div className="mb-4 flex shrink-0 items-start justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="truncate text-lg text-[var(--ink-black)]">
+            <h2 className="text-base text-[var(--ink-black)]">
               {collection.title}
             </h2>
             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--slate-gray)]">
@@ -770,7 +770,7 @@ function DrinkSelectionView({
                 value={customDrink}
                 onChange={(e) => setCustomDrink(e.target.value)}
                 placeholder="예: 카페라떼"
-                className="w-full px-4 py-3 rounded-xl border border-[rgba(25,28,31,0.08)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ink-black)] focus:border-transparent"
+                className="w-full px-4 py-3 rounded-xl border border-[rgba(25,28,31,0.08)] text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ink-black)] focus:border-transparent"
                 autoFocus
               />
             </div>
@@ -794,7 +794,7 @@ function DrinkSelectionView({
               }
               className="h-11 sm:flex-1 bg-[var(--xmas-red)] hover:bg-[var(--xmas-red-hover)] text-white font-semibold rounded-full disabled:opacity-40"
             >
-              {isAssigning ? "저장 중..." : "이 음료로 신청"}
+              {isAssigning ? "저장 중…" : "이 음료로 신청"}
             </Button>
           </div>
         </DialogContent>

@@ -211,7 +211,7 @@ export default function HomePage() {
                       아이디
                     </Label>
                     <Input
-                      className="input-premium text-sm"
+                      className="input-premium"
                       id="id"
                       name="id"
                       type="text"
@@ -229,7 +229,6 @@ export default function HomePage() {
                     {/* 오른쪽 눈 버튼으로 비밀번호를 보이거나 가린다. 겉모양은 .input-premium-group(globals.css) */}
                     <InputGroup className="input-premium-group">
                       <InputGroupInput
-                        className="text-sm"
                         id="password"
                         name="password"
                         type={showPassword ? "text" : "password"}
@@ -263,7 +262,7 @@ export default function HomePage() {
                     />
                     <label
                       htmlFor="rememberCredentials"
-                      className="cursor-pointer select-none text-sm font-medium text-[var(--granite)]"
+                      className="cursor-pointer text-sm font-medium text-[var(--granite)]"
                     >
                       아이디/비밀번호 기억하기
                     </label>
@@ -288,7 +287,7 @@ export default function HomePage() {
                     {loading ? (
                       <span className="flex items-center justify-center gap-2">
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        로그인 중...
+                        로그인 중…
                       </span>
                     ) : (
                       "로그인"

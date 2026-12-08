@@ -349,7 +349,7 @@ function CalculationResult({
       <div className="flex items-center justify-center py-8">
         <div className="flex items-center gap-2 text-[var(--slate-gray)]">
           <Loader2 className="h-4 w-4 animate-spin text-[var(--slate-gray)]" />
-          <span className="text-sm">불러오는 중...</span>
+          <span className="text-sm">불러오는 중…</span>
         </div>
       </div>
     );
@@ -402,7 +402,7 @@ function CalculationResult({
                 )}
                 <NumberTicker
                   value={Math.abs(data.balance)}
-                  className={`font-display text-[2.35rem] font-medium lg:text-[1.75rem] ${
+                  className={`font-display text-4xl font-medium lg:text-2xl ${
                     isOverBudget
                       ? "text-[var(--danger-text)]"
                       : isLowBalance
@@ -432,7 +432,7 @@ function CalculationResult({
           </div>
 
           <div className="mt-8 rounded-[18px] px-4 py-4 text-right max-sm:hidden lg:px-3 lg:py-3">
-            <p className="mt-2 font-display text-[1.65rem] tabular-nums text-[var(--ink-black)] lg:text-xl">
+            <p className="mt-2 font-display text-2xl tabular-nums text-[var(--ink-black)] lg:text-xl">
               {usagePercent}%
             </p>
             <p className="mt-1 text-xs text-[var(--granite)]">
@@ -465,7 +465,7 @@ function CalculationResult({
           <p className="text-xs text-[var(--slate-gray)]">
             지급 총액
           </p>
-          <p className="mt-2 whitespace-nowrap font-display text-[1.35rem] tabular-nums text-[var(--ink-black)] sm:text-[1.6rem] lg:text-[1.35rem]">
+          <p className="mt-2 whitespace-nowrap font-display text-xl tabular-nums text-[var(--ink-black)] sm:text-2xl lg:text-xl">
             {formatCurrency(data.allowanceAmount)}
             <span className="ml-1 text-sm text-[var(--slate-gray)] lg:text-xs">
               원
@@ -476,7 +476,7 @@ function CalculationResult({
           <p className="text-xs text-[var(--slate-gray)]">
             사용금액
           </p>
-          <p className="mt-2 whitespace-nowrap font-display text-[1.35rem] tabular-nums text-[var(--ink-black)] sm:text-[1.6rem] lg:text-[1.35rem]">
+          <p className="mt-2 whitespace-nowrap font-display text-xl tabular-nums text-[var(--ink-black)] sm:text-2xl lg:text-xl">
             {formatCurrency(data.totalUsed)}
             <span className="ml-1 text-sm text-[var(--slate-gray)] lg:text-xs">
               원

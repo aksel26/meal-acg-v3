@@ -49,7 +49,7 @@ export function PointsEntryGuideDialog() {
           </DialogTitle>
         </DialogHeader>
 
-        <div className="py-3 space-y-3 overflow-y-auto flex-1 min-h-0">
+        <div className="py-3 space-y-3 overflow-y-auto overscroll-contain flex-1 min-h-0">
           {guideItems.map((item, index) => (
             <div key={index} className="p-3 bg-[var(--whisper-cream)] rounded-[18px]">
               <h4 className="mb-2 text-base font-medium text-[var(--ink-black)]">{item.title}</h4>

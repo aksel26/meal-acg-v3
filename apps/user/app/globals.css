@@ -138,6 +138,8 @@ html {
   background: var(--xmas-login-bg);
   word-break: keep-all;
   line-break: strict;
+  /* keep-all은 띄어쓰기 없는 긴 글자(URL, 붙여 쓴 메모)를 끊지 못한다. 칸을 넘칠 때만 아무 데서나 끊는다 */
+  overflow-wrap: break-word;
 }
 
 body {
@@ -159,11 +161,6 @@ body {
   letter-spacing: var(--tracking-body);
   line-height: var(--leading-body);
   font-kerning: normal;
-  font-feature-settings:
-    "kern" 1,
-    "liga" 1,
-    "calt" 1,
-    "tnum" 1;
   font-variant-numeric: tabular-nums;
   overflow-x: hidden;
   position: relative;

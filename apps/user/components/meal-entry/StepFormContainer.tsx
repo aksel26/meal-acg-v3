@@ -284,7 +284,7 @@ export function StepFormContainer({
                 {isSubmitting ? (
                   <div className="flex items-center justify-center gap-2">
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    저장 중...
+                    저장 중…
                   </div>
                 ) : (
                   "저장"

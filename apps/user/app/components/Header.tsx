@@ -57,7 +57,7 @@ const Header = () => {
     >
       <div className="glass-card-elevated flex items-center justify-between gap-4 px-5 py-4">
         <div className="flex min-w-0 items-center gap-2">
-          <p className="truncate font-display text-[1.375rem] leading-none tracking-normal text-[var(--ink-black)]">
+          <p className="truncate font-display text-xl leading-none tracking-normal text-[var(--ink-black)]">
             {currentLabel}
           </p>
           <ChristmasTitleDecor size={28} />

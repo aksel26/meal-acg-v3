@@ -72,7 +72,7 @@ export function ReceiptScanner({ onScanComplete, className = "" }: ReceiptScanne
       {status === "processing" && (
         <div className="flex items-center justify-center gap-2 p-3 bg-[var(--whisper-cream)] rounded-lg">
           <Loader2 className="h-4 w-4 animate-spin text-[var(--slate-gray)]" />
-          <span className="text-xs text-[var(--granite)]">영수증 분석 중...</span>
+          <span className="text-xs text-[var(--granite)]">영수증 분석 중…</span>
         </div>
       )}
 

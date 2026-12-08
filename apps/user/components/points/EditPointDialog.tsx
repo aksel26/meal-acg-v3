@@ -712,7 +712,7 @@ export function EditPointDialog({
                     type="number"
                     value={editingPoint.amount || ""}
                     onChange={handleAmountChange}
-                    className="pr-8 text-sm border-[rgba(25,28,31,0.12)] h-12 py-2"
+                    className="pr-8 border-[rgba(25,28,31,0.12)] h-12 py-2"
                     placeholder="금액 입력"
                     min="0"
                     onKeyDown={(e) => {
@@ -744,7 +744,7 @@ export function EditPointDialog({
                   onChange={(e) =>
                     updatePoint({ delay_reason: e.target.value })
                   }
-                  className="flex w-full rounded-[16px] border border-[rgba(255,209,26,0.4)] bg-[rgba(255,209,26,0.08)] px-3 py-2.5 text-sm placeholder:text-[var(--slate-gray)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#ffd11a] min-h-[72px] resize-none"
+                  className="flex w-full rounded-[16px] border border-[rgba(255,209,26,0.4)] bg-[rgba(255,209,26,0.08)] px-3 py-2.5 text-base md:text-sm placeholder:text-[var(--slate-gray)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#ffd11a] min-h-[72px] resize-none"
                   placeholder="지연 사유를 입력해주세요"
                 />
               </div>
@@ -763,7 +763,7 @@ export function EditPointDialog({
               {isSaving ? (
                 <div className="flex items-center justify-center gap-2">
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  저장 중...
+                  저장 중…
                 </div>
               ) : (
                 "저장"
@@ -935,7 +935,7 @@ export function EditPointDialog({
                   {isSaving ? (
                     <div className="flex items-center justify-center gap-2">
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      저장 중...
+                      저장 중…
                     </div>
                   ) : (
                     "저장"

@@ -107,11 +107,11 @@ export const CalendarDayCell = React.memo(function CalendarDayCell({
       {isToday && (
         <span className="absolute left-2 top-1 h-1.5 w-1.5 rounded-full bg-[var(--xmas-green)]" />
       )}
-      <div className="flex min-h-[clamp(3rem,12.5vw,3.5rem)] min-w-0 flex-col items-center justify-center sm:min-h-[52px] lg:h-full lg:min-h-0">
+      <div className="flex min-h-[clamp(3rem,12.5vw,3.5rem)] w-full min-w-0 flex-col items-center justify-center sm:min-h-[52px] lg:h-full lg:min-h-0">
         <div className="flex h-[18px] min-w-0 items-center justify-center sm:h-5 lg:h-[18px]">
           <span
             className={`
-              text-[15px] sm:text-lg lg:text-base font-normal transition-colors duration-150 leading-none
+              max-sm:text-sm sm:text-lg lg:text-base font-normal transition-colors duration-150 leading-none
               ${isToday ? "text-[var(--xmas-green-text)]" : ""}
               ${isSelected && !isToday ? "text-[var(--ink-black)]" : ""}
               ${isSunday ? "text-[var(--danger-text)]" : ""}
@@ -126,7 +126,7 @@ export const CalendarDayCell = React.memo(function CalendarDayCell({
         <div className="flex h-1.5 w-full items-center justify-center sm:h-2 lg:h-1.5">
           {holiday && (
             <span className="max-w-full truncate px-0.5 text-[10px] font-normal leading-none text-[var(--danger-text)] lg:max-w-[3.5rem]">
-              {holiday.length > 5 ? `${holiday.slice(0, 5)}..` : holiday}
+              {holiday}
             </span>
           )}
         </div>

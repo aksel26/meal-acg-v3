@@ -153,8 +153,8 @@ const LunchGroupList: React.FC<LunchGroupListProps> = ({
               delay: index * 0.05,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className={`card-premium overflow-hidden ${
-              isMyTeamHighlight ? "ring-1 ring-[var(--xmas-green)]" : ""
+            className={`card-premium overflow-hidden border ${
+              isMyTeamHighlight ? "border-[var(--xmas-green)]" : "border-transparent"
             } ${onTeamClick ? "cursor-pointer" : ""}`}
             onClick={() =>
               onTeamClick?.(

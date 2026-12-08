@@ -62,7 +62,7 @@ export function DeleteConfirmDialog({ selectedDate, mealType, isDeleting, onConf
             {isDeleting ? (
               <div className="flex items-center gap-2">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                삭제 중...
+                삭제 중…
               </div>
             ) : (
               "기록 삭제"

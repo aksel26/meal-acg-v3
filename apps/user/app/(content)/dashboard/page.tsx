@@ -16,7 +16,6 @@ import dayjs from "dayjs";
 import timezone from "dayjs/plugin/timezone";
 import utc from "dayjs/plugin/utc";
 import React, { lazy, Suspense, useEffect, useState } from "react";
-import { UpdateNotificationDialog } from "@/components/UpdateNotificationDialog";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "@repo/ui/icons";
 dayjs.extend(utc);
@@ -280,9 +279,6 @@ export default function DashboardPage() {
       </Suspense>
 
       <Footer variant="compact" className="mt-4 mb-24 lg:hidden" />
-
-      {/* 업데이트 알림 Dialog */}
-      <UpdateNotificationDialog />
     </React.Fragment>
   );
 }

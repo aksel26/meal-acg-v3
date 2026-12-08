@@ -26,6 +26,7 @@ import React, { useState, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { AutoCompleteInput } from "@repo/ui/src/autocomplete-input";
 import { ReceiptScanner } from "../ReceiptScanner";
+import { PointsEntryGuideDialog } from "./PointsEntryGuideDialog";
 import { ReceiptScanResult } from "@/lib/types/receipt-types";
 import { useUsers } from "@/hooks/useUsers";
 import { useUserStore } from "@/stores/userStore";
@@ -803,11 +804,12 @@ export function EditPointDialog({
               </AnimatePresence>
             </div>
 
-            {/* Center: Title */}
-            <div className="flex-1 text-center">
+            {/* Center: Title (추가일 때는 오른쪽에 입력 안내 물음표) */}
+            <div className="flex flex-1 items-center justify-center gap-1">
               <DialogTitle className="text-lg font-medium text-[var(--ink-black)]">
                 {isNewPoint ? "사용 내역 추가" : "사용 내역 수정"}
               </DialogTitle>
+              {isNewPoint && <PointsEntryGuideDialog />}
             </div>
 
             {/* Right: Delete or Close */}

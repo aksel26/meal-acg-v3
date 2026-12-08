@@ -853,7 +853,7 @@ const MonthlyDrink = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="card-premium col-span-full min-h-0 overflow-hidden rounded-t-none rounded-bl-none"
+          className="card-premium col-span-full min-h-0 overflow-hidden rounded-bl-none"
         >
           {collectionsError ? (
             <StateBlock

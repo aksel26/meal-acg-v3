@@ -30,6 +30,21 @@ const XmasTreeScene = dynamic(() => import("./XmasTreeScene"), {
 /** 장식을 달 때 터지는 불꽃 색. 캔버스에 그려서 CSS 변수가 아니라 색 값을 쓴다 */
 const SPARK_COLORS = ["#f2c14e", "#d3172f", "#ffffff"];
 
+/** 장식 하나를 달 때 이스터에그 기록에 남기는 값 */
+const DECORATE_DELTA = 10;
+
+/**
+ * 누가 장식을 달았는지 이스터에그 기록(easter_egg_clicks)에 숭이 클릭과 같은 방식으로 남긴다.
+ * 기록이 실패해도 장식 달기는 그대로 둔다
+ */
+function recordDecoration(userName: string | null) {
+  void fetch("/api/easter-egg", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ delta: DECORATE_DELTA, userName }),
+  }).catch((error) => console.error("[xmas-tree] record failed", error));
+}
+
 /** 트리에서 누른 자리. 장식 목록에서 고르면 여기에 단다 */
 interface PendingPlace {
   id: string;
@@ -41,7 +56,8 @@ interface PendingPlace {
 
 /** 열린 음료취합이 없을 때 보여 주는 트리 꾸미기 */
 export default function XmasTreeEmptyState() {
-  const userName = useUserStore((state) => state.userName) ?? "나";
+  const storedUserName = useUserStore((state) => state.userName);
+  const userName = storedUserName ?? "나";
   // TODO(2단계): 지금은 화면 안에서만 들고 있다. DB에 저장해 모두가 같은 트리를 보게 바꾼다
   const [ornaments, setOrnaments] = useState<XmasOrnament[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -91,6 +107,8 @@ export default function XmasTreeEmptyState() {
     sparkSpotsRef.current.set(place.id, { x: place.x, y: place.y });
     // GIPHY 그림을 받는 사이 새로 연 목록은 닫지 않는다
     closePending(place.id);
+    // 대신 쓰는 이름 "나"는 기록하지 않는다
+    recordDecoration(storedUserName);
   };
 
   // GIPHY 그림은 받는 데 시간이 걸린다. 다 받은 뒤에 달아야 튀어나오는 모습과 불꽃이 그림과 같이 보인다
@@ -140,9 +158,10 @@ export default function XmasTreeEmptyState() {
     setSelectedId(null);
   };
 
+  // 이름 없이 그림만 격자로 보인다. 이름은 화면 읽기 프로그램과 마우스 풍선 도움말로만 남긴다
   const renderStickerList = (place: PendingPlace) => (
     <ul
-      className="scrollbar-on-scroll max-h-64 overflow-y-auto overscroll-contain"
+      className="scrollbar-on-scroll grid max-h-64 grid-cols-5 gap-1 overflow-y-auto overscroll-contain"
       onScroll={handleListScroll}
     >
       {XMAS_TREE_STICKERS.map(({ key, label }) => (
@@ -150,17 +169,18 @@ export default function XmasTreeEmptyState() {
           <button
             type="button"
             onClick={() => handlePick(place, key)}
-            className="flex w-full items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-left text-sm text-[var(--granite)] transition-colors hover:bg-[var(--xmas-green-light)] focus-visible:bg-[var(--xmas-green-light)] focus-visible:shadow-none! focus-visible:outline-none"
+            aria-label={label}
+            title={label}
+            className="flex aspect-square w-full items-center justify-center rounded-[10px] p-1 transition-colors hover:bg-[var(--xmas-green-light)] focus-visible:bg-[var(--xmas-green-light)] focus-visible:shadow-none! focus-visible:outline-none"
           >
             <Image
               src={xmasStickerSrc(key)}
               alt=""
-              width={28}
-              height={28}
-              className="pointer-events-none h-7 w-7 shrink-0 select-none"
+              width={40}
+              height={40}
+              className="pointer-events-none size-full select-none object-contain"
               draggable={false}
             />
-            {label}
           </button>
         </li>
       ))}
@@ -168,7 +188,16 @@ export default function XmasTreeEmptyState() {
   );
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    // 모바일에서 장식을 꾹 눌러 키울 때 브라우저가 글자 선택(영역 전체 파란 블록)이나 길게 누르기 메뉴를 띄우지 않게 막는다
+    // 장식 목록은 포털로 body에 붙어 이 글자 선택 막기를 물려받지 않는다. 길게 누르기 메뉴도 DOM으로 걸러 목록 안(GIPHY 검색칸)은 그대로 둔다
+    <div
+      className="flex h-full min-h-0 select-none flex-col [-webkit-touch-callout:none]"
+      onContextMenu={(event) => {
+        if (event.currentTarget.contains(event.target as Node)) {
+          event.preventDefault();
+        }
+      }}
+    >
       <div className="px-5 pt-5 text-center">
         <p className="text-sm font-medium text-[var(--ink-black)]">
           지금 열린 취합이 없어요
@@ -233,7 +262,7 @@ export default function XmasTreeEmptyState() {
               sideOffset={10}
               collisionPadding={12}
               aria-label="달 장식 고르기"
-              className={hasGiphyTab ? "w-60 p-1.5" : "w-52 p-1.5"}
+              className={hasGiphyTab ? "w-60 p-1.5" : "w-56 p-1.5"}
             >
               {hasGiphyTab ? (
                 <Tabs defaultValue="stickers" className="gap-1.5">

@@ -30,6 +30,7 @@ import { toast } from "@repo/ui/src/sonner";
 import Image from "next/image";
 import ClickSpark, { type ClickSparkHandle } from "@/components/ClickSpark/ClickSpark";
 import StateBlock from "@/components/StateBlock";
+import XmasTreeEmptyState from "@/components/xmas-tree/XmasTreeEmptyState";
 
 // 3일 이내 생성된 취합 건은 NEW 표시
 function isNewCollection(createdAt: string) {
@@ -441,6 +442,13 @@ function EmptyCollectionsState() {
   );
 }
 
+// 크리스마스 기간에는 숭이 대신 트리 꾸미기를 보여 준다. 테마를 걷을 때 false로 되돌린다
+const XMAS_TREE_ENABLED = true;
+
+function NoCollectionsState() {
+  return XMAS_TREE_ENABLED ? <XmasTreeEmptyState /> : <EmptyCollectionsState />;
+}
+
 // ─── 취합 건 리스트 (1단계) ───────────────────────────────────
 function CollectionListView({
   collections,
@@ -468,7 +476,7 @@ function CollectionListView({
             ))}
           </div>
         ) : collections.length === 0 ? (
-          <EmptyCollectionsState />
+          <NoCollectionsState />
         ) : (
           <div className="space-y-2">
             {collections.map((col, index) => (
@@ -852,7 +860,7 @@ const MonthlyDrink = () => {
               className="h-full"
             />
           ) : (
-            <EmptyCollectionsState />
+            <NoCollectionsState />
           )}
         </motion.div>
 

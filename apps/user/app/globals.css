@@ -296,6 +296,27 @@ h1:not([class*="leading-"]) {
   box-shadow: 0 0 0 0.125rem rgba(73, 79, 223, 0.22);
 }
 
+/*
+ * 스크롤하는 동안(data-scrolling)만 스크롤 막대를 보인다. 막대 자리는 늘 비워 둬서 나타날 때 내용이 밀리지 않는다.
+ * Chrome·Firefox는 scrollbar-color를, 이를 모르는 Safari는 ::-webkit-scrollbar-thumb를 쓴다
+ */
+.scrollbar-on-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.scrollbar-on-scroll[data-scrolling] {
+  scrollbar-color: rgba(80, 90, 99, 0.34) transparent;
+}
+
+.scrollbar-on-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.scrollbar-on-scroll[data-scrolling]::-webkit-scrollbar-thumb {
+  background: rgba(80, 90, 99, 0.34);
+}
+
 /* 버튼·입력 클래스는 shadcn Button/Input 기본 클래스를 덮어써야 해서 레이어 밖에 둔다 */
 .btn-primary,
 .btn-secondary {

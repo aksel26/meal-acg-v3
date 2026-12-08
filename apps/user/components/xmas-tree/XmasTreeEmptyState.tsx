@@ -1,19 +1,24 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { type UIEvent, useCallback, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Popover, PopoverAnchor, PopoverContent } from "@repo/ui/src/popover";
+import { toast } from "@repo/ui/src/sonner";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@repo/ui/src/tabs";
 import ClickSpark, {
   type ClickSparkHandle,
 } from "@/components/ClickSpark/ClickSpark";
 import { useUserStore } from "@/stores/userStore";
 import {
   XMAS_TREE_STICKERS,
+  xmasOrnamentLabel,
   xmasStickerSrc,
+  type XmasGiphySticker,
   type XmasOrnament,
-  type XmasTreeSticker,
+  type XmasOrnamentArt,
 } from "@/lib/xmas-tree";
+import GiphyStickerPicker, { isGiphyEnabled } from "./GiphyStickerPicker";
 import type { PlaceHit } from "./XmasTreeScene";
 
 // three.js는 이 화면에서만 쓰므로 따로 불러온다. WebGL은 브라우저에서만 돌아서 서버 렌더링을 끈다
@@ -43,19 +48,27 @@ export default function XmasTreeEmptyState() {
   const [pending, setPending] = useState<PendingPlace | null>(null);
   const areaRef = useRef<HTMLDivElement>(null);
   const sparkRef = useRef<ClickSparkHandle>(null);
+  const scrollEndTimerRef = useRef<number | undefined>(undefined);
+  // 목록이 열렸거나 장식을 고른 채로 누르기 시작한 클릭은 그것만 닫고 새 목록은 열지 않는다
+  const dismissOnlyRef = useRef(false);
   // 고른 장식이 처음 그려질 때 불꽃을 터뜨릴 자리. 그림을 받는 동안 불꽃이 먼저 끝나지 않게 미뤄 둔다
   const sparkSpotsRef = useRef(new Map<string, { x: number; y: number }>());
 
   const selected = ornaments.find((item) => item.id === selectedId) ?? null;
-  const selectedLabel = selected
-    ? XMAS_TREE_STICKERS.find((item) => item.key === selected.sticker)?.label
-    : null;
+  // 내가 단 장식만 지울 수 있다
+  const removable =
+    selected && selected.userName === userName
+      ? { id: selected.id, label: xmasOrnamentLabel(selected.sticker) }
+      : null;
 
-  const handleTreeClick = useCallback(
+  const handleSpotClick = useCallback(
     (hit: PlaceHit, clientX: number, clientY: number) => {
+      if (dismissOnlyRef.current) {
+        setSelectedId(null);
+        return;
+      }
       const rect = areaRef.current?.getBoundingClientRect();
       if (!rect) return;
-      setSelectedId(null);
       setPending({
         id: crypto.randomUUID(),
         hit,
@@ -70,14 +83,39 @@ export default function XmasTreeEmptyState() {
   const closePending = (id: string) =>
     setPending((prev) => (prev?.id === id ? null : prev));
 
-  const handlePick = (place: PendingPlace, sticker: XmasTreeSticker) => {
+  const handlePick = (place: PendingPlace, sticker: XmasOrnamentArt) => {
     setOrnaments((prev) => [
       ...prev,
-      { id: place.id, sticker, userName, ...place.hit },
+      { id: place.id, sticker, userName, scale: 1, ...place.hit },
     ]);
     sparkSpotsRef.current.set(place.id, { x: place.x, y: place.y });
-    setPending(null);
+    // GIPHY 그림을 받는 사이 새로 연 목록은 닫지 않는다
+    closePending(place.id);
   };
+
+  // GIPHY 그림은 받는 데 시간이 걸린다. 다 받은 뒤에 달아야 튀어나오는 모습과 불꽃이 그림과 같이 보인다
+  const handlePickGiphy = (place: PendingPlace, sticker: XmasGiphySticker) => {
+    closePending(place.id);
+    const image = new window.Image();
+    image.src = sticker.url;
+    image.decode().then(
+      () => handlePick(place, sticker),
+      () => toast.error("스티커 그림을 받지 못했어요. 다시 골라 주세요."),
+    );
+  };
+
+  // 스크롤하는 동안만 막대를 보이고, 멈추고 잠시 뒤 다시 숨긴다
+  const handleListScroll = (event: UIEvent<HTMLElement>) => {
+    const list = event.currentTarget;
+    list.dataset.scrolling = "";
+    window.clearTimeout(scrollEndTimerRef.current);
+    scrollEndTimerRef.current = window.setTimeout(() => {
+      delete list.dataset.scrolling;
+    }, 800);
+  };
+
+  // 트리 밖 빈 곳을 눌렀을 때만 GIPHY 스티커를 고를 수 있다
+  const hasGiphyTab = isGiphyEnabled && pending?.hit.anchor === "screen";
 
   const handleOrnamentShown = useCallback((id: string) => {
     const spot = sparkSpotsRef.current.get(id);
@@ -86,10 +124,48 @@ export default function XmasTreeEmptyState() {
     sparkRef.current?.spark(spot.x, spot.y);
   }, []);
 
+  const handleResize = (id: string, scale: number) =>
+    setOrnaments((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, scale } : item)),
+    );
+
+  // 끄는 동안 계속 불린다. 2단계에서 DB에 저장할 때는 놓을 때 한 번만 저장한다
+  const handleMove = (id: string, hit: PlaceHit) =>
+    setOrnaments((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, ...hit } : item)),
+    );
+
   const handleRemove = (id: string) => {
     setOrnaments((prev) => prev.filter((item) => item.id !== id));
     setSelectedId(null);
   };
+
+  const renderStickerList = (place: PendingPlace) => (
+    <ul
+      className="scrollbar-on-scroll max-h-64 overflow-y-auto overscroll-contain"
+      onScroll={handleListScroll}
+    >
+      {XMAS_TREE_STICKERS.map(({ key, label }) => (
+        <li key={key}>
+          <button
+            type="button"
+            onClick={() => handlePick(place, key)}
+            className="flex w-full items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-left text-sm text-[var(--granite)] transition-colors hover:bg-[var(--xmas-green-light)] focus-visible:bg-[var(--xmas-green-light)] focus-visible:shadow-none! focus-visible:outline-none"
+          >
+            <Image
+              src={xmasStickerSrc(key)}
+              alt=""
+              width={28}
+              height={28}
+              className="pointer-events-none h-7 w-7 shrink-0 select-none"
+              draggable={false}
+            />
+            {label}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -98,7 +174,7 @@ export default function XmasTreeEmptyState() {
           지금 열린 취합이 없어요
         </p>
         <p className="mt-1 text-xs text-[var(--slate-gray)]">
-          그동안 트리를 눌러 장식을 달아 보세요.
+          그동안 트리나 빈 곳을 눌러 장식을 달아 보세요.
         </p>
       </div>
 
@@ -108,16 +184,21 @@ export default function XmasTreeEmptyState() {
         // 트리를 다시 누르거나 돌리기 시작하면 열린 목록을 닫는다.
         // 목록은 포털로 body에 붙어서 DOM으로 걸러야 목록 안을 누른 것까지 닫지 않는다
         onPointerDown={(event) => {
-          if (pending && areaRef.current?.contains(event.target as Node)) {
-            setPending(null);
-          }
+          if (!areaRef.current?.contains(event.target as Node)) return;
+          dismissOnlyRef.current = pending !== null || selectedId !== null;
+          if (pending) setPending(null);
         }}
       >
         <XmasTreeScene
           ornaments={ornaments}
           selectedId={selectedId}
-          onTreeClick={handleTreeClick}
+          onSpotClick={handleSpotClick}
           onSelect={setSelectedId}
+          removable={removable}
+          onRemove={handleRemove}
+          myName={userName}
+          onResize={handleResize}
+          onMove={handleMove}
           onOrnamentShown={handleOrnamentShown}
         />
 
@@ -152,29 +233,38 @@ export default function XmasTreeEmptyState() {
               sideOffset={10}
               collisionPadding={12}
               aria-label="달 장식 고르기"
-              className="w-52 p-1.5"
+              className={hasGiphyTab ? "w-60 p-1.5" : "w-52 p-1.5"}
             >
-              <ul className="max-h-64 overflow-y-auto overscroll-contain">
-                {XMAS_TREE_STICKERS.map(({ key, label }) => (
-                  <li key={key}>
-                    <button
-                      type="button"
-                      onClick={() => handlePick(pending, key)}
-                      className="flex w-full items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-left text-sm text-[var(--granite)] transition-colors hover:bg-[var(--xmas-green-light)] focus-visible:bg-[var(--xmas-green-light)] focus-visible:outline-none"
+              {hasGiphyTab ? (
+                <Tabs defaultValue="stickers" className="gap-1.5">
+                  {/* 목록을 열면 첫 탭에 초점이 간다. 목록 항목처럼 초점 그림자는 빼고 흰 배경으로 고른 탭을 보인다 */}
+                  <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger
+                      value="stickers"
+                      className="text-xs focus-visible:shadow-none! focus-visible:ring-0 data-[state=active]:bg-white data-[state=active]:text-[var(--ink-black)]"
                     >
-                      <Image
-                        src={xmasStickerSrc(key)}
-                        alt=""
-                        width={28}
-                        height={28}
-                        className="pointer-events-none h-7 w-7 shrink-0 select-none"
-                        draggable={false}
-                      />
-                      {label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
+                      장식
+                    </TabsTrigger>
+                    <TabsTrigger
+                      value="giphy"
+                      className="text-xs focus-visible:shadow-none! focus-visible:ring-0 data-[state=active]:bg-white data-[state=active]:text-[var(--ink-black)]"
+                    >
+                      GIPHY
+                    </TabsTrigger>
+                  </TabsList>
+                  <TabsContent value="stickers">
+                    {renderStickerList(pending)}
+                  </TabsContent>
+                  <TabsContent value="giphy">
+                    <GiphyStickerPicker
+                      onPick={(sticker) => handlePickGiphy(pending, sticker)}
+                      onListScroll={handleListScroll}
+                    />
+                  </TabsContent>
+                </Tabs>
+              ) : (
+                renderStickerList(pending)
+              )}
             </PopoverContent>
           </Popover>
         )}
@@ -184,27 +274,7 @@ export default function XmasTreeEmptyState() {
         className="flex min-h-9 items-center justify-center gap-2 px-5 pb-4 text-xs text-[var(--slate-gray)]"
         aria-live="polite"
       >
-        {selected ? (
-          <>
-            <span>
-              <strong className="font-medium text-[var(--ink-black)]">
-                {selected.userName}
-              </strong>
-              님이 단 {selectedLabel}
-            </span>
-            {selected.userName === userName && (
-              <button
-                type="button"
-                onClick={() => handleRemove(selected.id)}
-                className="rounded-full bg-[var(--xmas-green-light)] px-3 py-1 font-medium text-[var(--xmas-green-text)] transition-colors hover:bg-[var(--xmas-green-light-hover)]"
-              >
-                떼기
-              </button>
-            )}
-          </>
-        ) : (
-          <span>장식 {ornaments.length}개 · 끌면 트리가 돌아가요</span>
-        )}
+        <span>장식 {ornaments.length}개 · 끌면 트리가 돌아가요</span>
       </div>
     </div>
   );

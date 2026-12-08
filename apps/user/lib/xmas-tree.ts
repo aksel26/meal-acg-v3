@@ -22,6 +22,9 @@ const modelY = (y: number) =>
 export const XMAS_TREE_FOLIAGE_MIN_Y = modelY(0.024);
 export const XMAS_TREE_FOLIAGE_MAX_Y = modelY(0.128);
 
+/** 장식을 오래 눌러 키울 수 있는 최대 배율(처음 크기 1 기준) */
+export const XMAS_TREE_MAX_SCALE = 2.5;
+
 /** 꼭대기 별의 가운데 높이(트리 그룹 기준) */
 export const XMAS_TREE_STAR_Y = modelY(0.139);
 
@@ -59,14 +62,46 @@ export type XmasTreeSticker = (typeof XMAS_TREE_STICKERS)[number]["key"];
 export const xmasStickerSrc = (key: XmasTreeSticker) =>
   `/images/christmas/${key}.webp`;
 
+/**
+ * GIPHY에서 고른 스티커. GIPHY 약관이 API 응답과 그림 주소를 저장하거나 캐시하지 못하게 해서
+ * 화면 안에서만 들고 있다. 2단계에서 DB에 저장할 때도 이 값은 넣지 않는다
+ */
+export interface XmasGiphySticker {
+  id: string;
+  title: string;
+  /** API가 준 webp 주소. 약관상 고치지 않고 그대로 쓴다 */
+  url: string;
+  width: number;
+  height: number;
+}
+
+/** 문자열이면 기본 장식, 객체면 GIPHY 스티커 */
+export type XmasOrnamentArt = XmasTreeSticker | XmasGiphySticker;
+
+export const isGiphySticker = (art: XmasOrnamentArt): art is XmasGiphySticker =>
+  typeof art !== "string";
+
+export const xmasOrnamentLabel = (art: XmasOrnamentArt) =>
+  isGiphySticker(art)
+    ? art.title || "GIPHY 스티커"
+    : (XMAS_TREE_STICKERS.find((item) => item.key === art)?.label ?? "장식");
+
 export type Vec3 = [number, number, number];
 
 export interface XmasOrnament {
   id: string;
-  sticker: XmasTreeSticker;
+  sticker: XmasOrnamentArt;
   /** 트리 그룹 기준 좌표 */
   position: Vec3;
   /** 장식을 띄우는 방향. 줄기에서 바깥쪽을 향한다(트리 그룹 기준) */
   normal: Vec3;
+  /**
+   * tree: 트리 잎에 붙어 트리와 같이 돈다.
+   * screen: 트리 밖 빈 곳(공중·바닥)에 달아 트리를 돌려도 화면 그 자리에 남는다.
+   * screen의 좌표와 방향은 카메라가 처음 자리(정면)에 있을 때 기준이다
+   */
+  anchor: "tree" | "screen";
+  /** 크기 배율. 처음은 1이고, 단 사람이 오래 눌러 키운다(최대 XMAS_TREE_MAX_SCALE) */
+  scale: number;
   userName: string;
 }

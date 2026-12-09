@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="124 315 667 293" role="img" aria-label="ACG">
+  <!--
+    크리스마스 기간 로그인 화면 헤더 로고. 앱 아이콘(public/icons/ios/1024.png)과 같은 글자·산타 모자 모양이다.
+    좌표는 그 아이콘 1024px의 픽셀 좌표이고, 빨간 배경과 눈 언덕은 빼고 글자만 테마 초록(xmas-green, #1F7A4D)으로 칠했다.
+    XML 주석 안에는 하이픈 두 개를 이어 쓸 수 없다.
+  -->
+  <defs>
+    <linearGradient id="hatBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#EC3249" />
+      <stop offset="0.55" stop-color="#DA213B" />
+      <stop offset="1" stop-color="#BD142A" />
+    </linearGradient>
+    <linearGradient id="furBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="0.6" stop-color="#F7F9FC" />
+      <stop offset="1" stop-color="#DCE7F2" />
+    </linearGradient>
+    <radialGradient id="pompom" cx="0.42" cy="0.38" r="0.62">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="0.7" stop-color="#F5F8FB" />
+      <stop offset="1" stop-color="#D5E1EE" />
+    </radialGradient>
+  </defs>
+  <g id="logo">
+    <g fill="#1F7A4D">
+      <path fill-rule="evenodd" d="M231 456 A43 43 0 0 1 274 413 H403 V597 A8 8 0 0 1 395 605 H374 V533 H260 V605 H231 Z M260 456 A14 14 0 0 1 274 442 H374 V505 H260 Z" />
+      <path d="M430 456 A43 43 0 0 1 473 413 H588 V442 H473 A14 14 0 0 0 459 456 V576 H588 V590 A15 15 0 0 1 573 605 H430 Z" />
+      <path d="M609 456 A43 43 0 0 1 652 413 H788 V442 H652 A14 14 0 0 0 638 456 V576 H759 V525 H700 V496 H788 V590 A15 15 0 0 1 773 605 H609 Z" />
+    </g>
+    <g transform="translate(3.82 85.6) scale(0.81)">
+      <path d="M247 425 L247 382 C247 362 236 348 222 352 C210 356 200 370 194 386 L182 380 C192 330 236 288 290 287 C344 286 380 328 396 384 L396 400 Z" fill="url(#hatBody)" stroke="#6C0C15" stroke-width="3" stroke-linejoin="round" />
+      <path d="M302 298 C338 304 364 334 376 370" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="9" stroke-linecap="round" />
+      <g transform="translate(316.25 413.75) rotate(-18.4)">
+        <rect x="-102" y="-19" width="204" height="38" rx="19" fill="url(#furBand)" />
+      </g>
+      <circle cx="178" cy="400.5" r="25.5" fill="url(#pompom)" />
+    </g>
+  </g>
+</svg>

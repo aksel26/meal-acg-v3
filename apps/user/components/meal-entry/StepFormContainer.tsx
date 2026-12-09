@@ -279,12 +279,12 @@ export function StepFormContainer({
                 type="button"
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="w-full py-4 px-4 rounded-full bg-[var(--ink-black)] text-white font-medium hover:bg-[var(--granite)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-4 px-4 rounded-full bg-[var(--xmas-red)] text-white font-medium hover:bg-[var(--xmas-red-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <div className="flex items-center justify-center gap-2">
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    저장 중...
+                    저장 중…
                   </div>
                 ) : (
                   "저장"

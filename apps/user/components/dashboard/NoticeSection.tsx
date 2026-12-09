@@ -31,7 +31,7 @@ export default function NoticeSection({ variant = "card" }: NoticeSectionProps) 
       >
         <span className="relative flex h-9 w-9 items-center justify-center rounded-[13px] bg-[var(--whisper-cream)] transition-colors duration-200 group-hover:bg-white">
           <Image src={Notice} alt="" width={20} height={20} aria-hidden="true" />
-          <span className="absolute -right-0.5 top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-[var(--ink-black)]" />
+          <span className="absolute -right-0.5 top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-[var(--xmas-red)]" />
         </span>
       </motion.button>
     );
@@ -52,14 +52,14 @@ export default function NoticeSection({ variant = "card" }: NoticeSectionProps) 
         <div className="flex items-start gap-4">
           <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-[var(--whisper-cream)]">
             <Image src={Notice} alt="notice" width={26} height={26} />
-            <span className="absolute -right-0.5 top-1 h-3 w-3 rounded-full border-2 border-white bg-[var(--ink-black)]" />
+            <span className="absolute -right-0.5 top-1 h-3 w-3 rounded-full border-2 border-white bg-[var(--xmas-red)]" />
           </div>
 
           <div className="min-w-0">
             <h2 className="text-base font-medium text-[var(--ink-black)]">
               식대앱 업데이트 안내
             </h2>
-            <p className="mt-1 text-sm leading-6 text-[var(--granite)]">
+            <p className="mt-1 text-sm leading-relaxed text-[var(--granite)]">
               최신 변경사항과 운영 공지를 확인하세요.
             </p>
           </div>
@@ -68,7 +68,7 @@ export default function NoticeSection({ variant = "card" }: NoticeSectionProps) 
         <motion.button
           type="button"
           onClick={checkNotice}
-          className="flex w-full items-center justify-between rounded-full bg-[var(--ink-black)] px-4 py-3 text-left text-sm font-medium text-white transition-opacity hover:opacity-85"
+          className="flex w-full items-center justify-between rounded-full bg-[var(--xmas-red)] px-4 py-3 text-left text-sm font-medium text-white transition-colors hover:bg-[var(--xmas-red-hover)]"
           whileTap={{ scale: 0.96 }}
         >
           공지 보기

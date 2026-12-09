@@ -102,7 +102,7 @@ export function MealCompanionsDropdown({
               size="icon"
               aria-label="동료 식대 내역"
               title="동료 식대 내역"
-              className="size-10 rounded-full bg-[var(--whisper-cream)] text-[var(--granite)] hover:bg-[rgba(244,244,244,0.7)] active:scale-[0.96]"
+              className="size-10 rounded-full bg-[var(--whisper-cream)] text-[var(--granite)] hover:bg-[var(--soft-bone)] active:scale-[0.96]"
             >
               <Users className="size-[18px]" />
             </Button>
@@ -113,7 +113,7 @@ export function MealCompanionsDropdown({
           <Button
             type="button"
             variant="secondary"
-            className="h-auto w-full justify-between rounded-[14px] bg-[var(--whisper-cream)] px-4 py-2.5 text-[var(--granite)] hover:bg-[rgba(244,244,244,0.7)] has-[>svg]:px-4"
+            className="h-auto w-full justify-between rounded-[14px] bg-[var(--whisper-cream)] px-4 py-2.5 text-[var(--granite)] hover:bg-[var(--soft-bone)] has-[>svg]:px-4"
           >
             동료 식대 내역
             <ChevronDown
@@ -132,7 +132,7 @@ export function MealCompanionsDropdown({
         } rounded-[20px] border-0 p-3`}
       >
         {isLoading ? (
-          <Message>불러오는 중...</Message>
+          <Message>불러오는 중…</Message>
         ) : isError ? (
           <Message>동료 식대 내역을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</Message>
         ) : (
@@ -148,7 +148,7 @@ export function MealCompanionsDropdown({
                     onClick={() => setActiveDate(day.date)}
                     className={`h-auto min-w-0 flex-1 flex-col gap-0 rounded-[10px] px-0 py-1 text-xs font-normal leading-tight ${
                       day.date === activeDate
-                        ? "bg-[var(--ink-black)] text-white hover:bg-[var(--ink-black)]"
+                        ? "bg-[var(--xmas-green)] text-white hover:bg-[var(--xmas-green)]"
                         : "bg-[var(--whisper-cream)] text-[var(--granite)] hover:bg-[var(--whisper-cream)]"
                     }`}
                   >
@@ -172,7 +172,7 @@ export function MealCompanionsDropdown({
                 {activeDay.people.length === 0 ? (
                   <Message>{activeDay.emptyMessage}</Message>
                 ) : (
-                  <ul className="max-h-[min(16rem,calc(var(--radix-popover-content-available-height)-8rem))] space-y-1.5 overflow-y-auto">
+                  <ul className="max-h-[min(16rem,calc(var(--radix-popover-content-available-height)-8rem))] space-y-1.5 overflow-y-auto overscroll-contain">
                     {activeDay.people.map(({ name, meal }) => (
                       <li
                         key={name}
@@ -227,7 +227,8 @@ export function MealCompanionsDropdown({
   );
 }
 
-// 새로 입력할 때 단계 제목 행 우측 끝에 놓는 아이콘 버튼. hint는 첫 단계에서만 켠다
+// 새로 입력할 때 단계 제목 행 우측 끝에 놓는 아이콘 버튼. hint는 첫 단계에서만 켠다.
+// 안내 툴팁도 hint 단계에서만 띄운다. 뒤 단계는 제목 줄이 낮아 툴팁이 바로 아래 입력칸을 가린다
 export function MealCompanionsTitleButton({ hint = false }: { hint?: boolean }) {
   const isEditMode = useMealDrawerStore((s) => s.isEditMode);
   const date = useMealCompanionsDate();
@@ -249,7 +250,7 @@ export function MealCompanionsTitleButton({ hint = false }: { hint?: boolean }) 
   return (
     <div ref={setTooltipContainer} className="shrink-0">
       {/* onOpenChange 없이 제어해 호버나 바깥 클릭으로 닫히지 않게 한다 */}
-      <Tooltip open={showGuide}>
+      <Tooltip open={showGuide && hint}>
         <TooltipTrigger asChild>
           <div className="size-10">
             <MealCompanionsDropdown
@@ -266,7 +267,7 @@ export function MealCompanionsTitleButton({ hint = false }: { hint?: boolean }) 
             side="bottom"
             align="end"
             sideOffset={8}
-            aria-label="점심조"
+            aria-label="동료 식대 안내"
             className="flex items-center gap-1 whitespace-nowrap py-1 pl-2.5 pr-1"
           >
             동료 식대
@@ -274,7 +275,7 @@ export function MealCompanionsTitleButton({ hint = false }: { hint?: boolean }) 
               type="button"
               variant="ghost"
               size="icon"
-              aria-label="점심조 안내 닫기"
+              aria-label="동료 식대 안내 닫기"
               onClick={closeGuide}
               className="relative size-4 rounded-full text-primary-foreground after:absolute after:-inset-3 after:content-[''] hover:bg-white/20 hover:text-primary-foreground"
             >

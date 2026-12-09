@@ -121,9 +121,6 @@ const WeeklySchedule = ({
                   <p className="text-xs font-medium text-[var(--ink-black)]">
                     {day.fullLabel}
                   </p>
-                  <span className="text-xs text-[var(--slate-gray)]">
-                    고정
-                  </span>
                 </div>
                 <ScheduleItems
                   members={dayData.members}

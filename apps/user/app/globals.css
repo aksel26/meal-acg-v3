@@ -30,6 +30,20 @@
   --yellow: #b09000;
   --grey-tone-20: #c9c9cd;
 
+  /* 크리스마스 색. 빨강은 주요 버튼, 초록은 선택·정상 상태에 쓴다.
+     흰 글자를 얹어도 대비가 충분하다(빨강 5.84:1, 초록 5.32:1). 빨강은 --danger보다 깊게 잡아 경고색과 구분한다 */
+  --xmas-red: #c41e3a;
+  --xmas-red-hover: #a3182f;
+  --xmas-green: #1f7a4d;
+  --xmas-green-soft: rgba(31, 122, 77, 0.1);
+  /* 초록을 글자에 쓸 때의 값. 베이지 선택 칸 위에서도 6.2:1 */
+  --xmas-green-text: #18603c;
+  /* 연한 초록 면(선택 안 된 메뉴 버튼). --xmas-green-text 글자를 얹는다 */
+  --xmas-green-light: #e6f1ea;
+  --xmas-green-light-hover: #d4e8db;
+  /* 로그인 화면 바탕 빨강. 이 위의 헤더 로고·글자는 흰색으로 둔다 */
+  --xmas-login-bg: #be2931;
+
   --color-primary-50: #ffffff;
   --color-primary-100: #f7f8fb;
   --color-primary-200: #eceef7;
@@ -119,18 +133,21 @@ html {
     system-ui,
     sans-serif;
   overflow-x: hidden;
-  background:
-    linear-gradient(180deg, #ffffff 0%, var(--canvas-cream) 100%);
+  /* iOS Safari 26은 상단 상태 표시줄 색을 theme-color 대신 html·body 배경에서 가져온다. 크리스마스 빨강에 맞춘다.
+     테마를 걷을 때 linear-gradient(180deg, #ffffff 0%, var(--canvas-cream) 100%)로 되돌린다 */
+  background: var(--xmas-login-bg);
   word-break: keep-all;
   line-break: strict;
+  /* keep-all은 띄어쓰기 없는 긴 글자(URL, 붙여 쓴 메모)를 끊지 못한다. 칸을 넘칠 때만 아무 데서나 끊는다 */
+  overflow-wrap: break-word;
 }
 
 body {
   min-height: 100dvh;
   margin: 0;
   color: var(--ink-black);
-  background:
-    linear-gradient(180deg, #ffffff 0%, var(--canvas-cream) 100%);
+  /* 크리스마스 테마. 테마를 걷을 때 linear-gradient(180deg, #ffffff 0%, var(--canvas-cream) 100%)로 되돌린다 */
+  background: var(--xmas-login-bg);
   font-family:
     var(--font-body),
     "SUIT Variable",
@@ -144,11 +161,6 @@ body {
   letter-spacing: var(--tracking-body);
   line-height: var(--leading-body);
   font-kerning: normal;
-  font-feature-settings:
-    "kern" 1,
-    "liga" 1,
-    "calt" 1,
-    "tnum" 1;
   font-variant-numeric: tabular-nums;
   overflow-x: hidden;
   position: relative;
@@ -282,6 +294,27 @@ h1:not([class*="leading-"]) {
   box-shadow: 0 0 0 0.125rem rgba(73, 79, 223, 0.22);
 }
 
+/*
+ * 스크롤하는 동안(data-scrolling)만 스크롤 막대를 보인다. 막대 자리는 늘 비워 둬서 나타날 때 내용이 밀리지 않는다.
+ * Chrome·Firefox는 scrollbar-color를, 이를 모르는 Safari는 ::-webkit-scrollbar-thumb를 쓴다
+ */
+.scrollbar-on-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.scrollbar-on-scroll[data-scrolling] {
+  scrollbar-color: rgba(80, 90, 99, 0.34) transparent;
+}
+
+.scrollbar-on-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.scrollbar-on-scroll[data-scrolling]::-webkit-scrollbar-thumb {
+  background: rgba(80, 90, 99, 0.34);
+}
+
 /* 버튼·입력 클래스는 shadcn Button/Input 기본 클래스를 덮어써야 해서 레이어 밖에 둔다 */
 .btn-primary,
 .btn-secondary {
@@ -298,14 +331,15 @@ h1:not([class*="leading-"]) {
 }
 
 .btn-primary {
-  background: var(--ink-black);
-  border: 1px solid var(--ink-black);
+  background: var(--xmas-red);
+  border: 1px solid var(--xmas-red);
   color: var(--white);
 }
 
 @media (hover: hover) {
   .btn-primary:hover {
-    opacity: 0.85;
+    background: var(--xmas-red-hover);
+    border-color: var(--xmas-red-hover);
   }
 
   .btn-secondary:hover {
@@ -316,6 +350,46 @@ h1:not([class*="leading-"]) {
 .btn-primary:not(:disabled):active,
 .btn-secondary:not(:disabled):active {
   transform: scale(0.96);
+}
+
+/* 초록 주요 버튼(로그인). .btn-primary와 같이 붙여 색만 바꾼다 */
+.btn-primary.btn-green {
+  background: var(--xmas-green);
+  border-color: var(--xmas-green);
+}
+
+@media (hover: hover) {
+  .btn-primary.btn-green:hover {
+    background: var(--xmas-green-text);
+    border-color: var(--xmas-green-text);
+  }
+}
+
+/*
+ * 크리스마스 장식이 제자리에서 천천히 오르내리며 살짝 흔들린다(ChristmasDecor).
+ * 기울기는 인라인 transform에 있으므로 translate·rotate 속성으로 따로 움직인다.
+ * 주기·시작점·거리(--float-distance)는 장식마다 인라인으로 준다.
+ */
+.xmas-float {
+  animation: xmas-float 4s ease-in-out infinite;
+}
+
+@keyframes xmas-float {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -1.5deg;
+  }
+  50% {
+    translate: 0 calc(var(--float-distance, 6px) * -1);
+    rotate: 1.5deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-float {
+    animation: none;
+  }
 }
 
 .btn-secondary {
@@ -344,6 +418,66 @@ h1:not([class*="leading-"]) {
   box-shadow: 0 0 0 0.125rem rgba(73, 79, 223, 0.18);
 }
 
+/*
+ * 입력칸 안에 버튼이 붙는 입력칸(@repo/ui InputGroup). 겉모양은 .input-premium과 같다.
+ * 테두리·배경·포커스 표시는 바깥 상자가 맡고, 안쪽 input은 글자 자리만 맡는다.
+ * 포커스 표시는 안쪽 input이나 버튼에 포커스가 있을 때(:focus-within) 바깥 상자에 그린다.
+ * InputGroup 유틸리티(h-9·rounded-md 등)는 레이어 안에 있어서, 레이어 밖인 이 규칙이 이긴다.
+ */
+.input-premium-group {
+  min-height: 3.5rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--grey-tone-20);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: none;
+  /* 안쪽 input은 네모라서, 자동 완성 배경을 덮는 흰 그림자가 둥근 모서리 밖으로 나와 테두리를 가린다. 상자 모양으로 자른다 */
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-premium-group:focus-within {
+  border-color: rgba(25, 28, 31, 0.32);
+  background: var(--white);
+  box-shadow: 0 0 0 0.125rem rgba(73, 79, 223, 0.18);
+}
+
+.input-premium-group > input {
+  height: auto;
+  padding: 0.95rem 0.5rem 0.95rem 1rem;
+  color: var(--ink-black);
+}
+
+.input-premium-group > input::placeholder {
+  color: var(--slate-gray);
+}
+
+/* 안쪽 input에는 전역 *:focus-visible 링을 그리지 않는다. 바깥 상자에 이미 그린다 */
+.input-premium-group > input:focus-visible {
+  box-shadow: none;
+}
+
+/*
+ * 브라우저 자동 완성 배경(Chrome은 연한 파랑)을 흰색으로 덮는다.
+ * 비밀번호 칸은 안쪽 input만 칠해져 둥근 상자 안에 네모가 생기므로 덮고, 아이디 칸도 같은 모양이 되도록 함께 덮는다.
+ * 자동 완성 배경은 브라우저가 !important로 칠해서 background로는 못 바꾸고, 안쪽 그림자로 가린다.
+ */
+.input-premium:-webkit-autofill,
+.input-premium-group > input:-webkit-autofill {
+  box-shadow: 0 0 0 100px var(--white) inset;
+  -webkit-text-fill-color: var(--ink-black);
+}
+
+/* 비밀번호 칸은 안쪽 input만 흰색으로 덮이므로, 자동 완성 중에는 바깥 상자도 흰색으로 맞춰 눈 버튼 자리와 이음매가 생기지 않게 한다 */
+.input-premium-group:has(> input:-webkit-autofill) {
+  background: var(--white);
+}
+
+.input-premium:-webkit-autofill:focus {
+  box-shadow:
+    0 0 0 100px var(--white) inset,
+    0 0 0 0.125rem rgba(73, 79, 223, 0.18);
+}
+
 /* 컴포넌트 클래스는 components 레이어에 둬서 같은 요소의 유틸리티 클래스가 이기게 한다 */
 @layer components {
   .glass-card,
@@ -364,6 +498,20 @@ h1:not([class*="leading-"]) {
 
   .glass-card {
     border-radius: 1.25rem;
+  }
+
+  /*
+   * 로그인 카드: 흰 유리.
+   * 뒤 장식이 흐리게 비치도록 반투명 흰색으로 둔다. 빨간 배경이 비쳐 분홍으로 보이지 않게 불투명도는 0.92~0.96으로 짙게 깐다.
+   * 테두리 선(border·1px 링·윗변 흰 선)은 두지 않고, 왼쪽 위 빛 반사와 그림자만 둔다.
+   */
+  .login-glass-card {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 45%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.92) 100%);
+    box-shadow: 0 24px 64px rgba(25, 28, 31, 0.1);
+    /* -webkit- 접두사를 같이 적으면 빌드(Lightning CSS)가 둘을 합치며 접두사 쪽만 남겨 Chrome에서 흐림이 빠진다. 접두사는 빌드가 붙인다 */
+    backdrop-filter: blur(32px) saturate(1.8);
   }
 
   .glass-card-elevated,
@@ -400,7 +548,8 @@ h1:not([class*="leading-"]) {
   }
 
   .gradient-mesh {
-    background: linear-gradient(180deg, #ffffff 0%, var(--canvas-cream) 100%);
+    /* 로그인 뒤 화면 배경. 로그인 화면과 같은 크리스마스 빨강을 모든 화면 폭에 쓴다 */
+    background: var(--xmas-login-bg);
   }
 
   .stat-card {
@@ -441,7 +590,7 @@ h1:not([class*="leading-"]) {
   }
 
   .nav-item-active {
-    background: var(--ink-black);
+    background: var(--xmas-green);
     color: var(--white);
   }
 
@@ -534,8 +683,9 @@ h1:not([class*="leading-"]) {
   }
 
   .badge-success {
-    background: rgba(0, 168, 126, 0.1);
-    color: var(--success-text);
+    /* 크리스마스 테마: 바로 옆 진행 막대(--xmas-green)와 같은 초록을 쓴다 */
+    background: var(--xmas-green-soft);
+    color: var(--xmas-green-text);
   }
 
   .badge-warning {
@@ -870,4 +1020,36 @@ h1:not([class*="leading-"]) {
   .empty-icon-waddle {
     animation: none;
   }
+}
+
+/*
+ * 스플래시 영상(app/components/SplashIntro.tsx).
+ * <head> 스크립트가 data-splash="on"으로 정한 경우에만 보인다. 첫 화면부터 가려야 해서 CSS로 숨긴다.
+ */
+html:not([data-splash="on"]) .splash-intro {
+  display: none;
+}
+
+/* 세로 영상: 세로 화면은 꽉 채우고(cover), 세로 영상보다 넓은 화면(3:4 이상)은 영상 전체를 보이게(contain) 한다 */
+@media (min-aspect-ratio: 3/4) {
+  .splash-intro-video {
+    object-fit: contain;
+  }
+}
+
+/*
+ * 가로 영상(data-splash-layout="wide", 가로가 세로보다 길거나 같은 화면): 꽉 채운다(cover).
+ * 서버가 그린 <video poster>는 세로용이라, src가 들어오기 전까지 영상을 가리고 가로 첫 프레임을 배경으로 깐다.
+ */
+html[data-splash-layout="wide"] .splash-intro {
+  background: var(--splash-poster-wide) center / cover no-repeat;
+}
+html[data-splash-layout="wide"] .splash-intro-backdrop {
+  display: none;
+}
+html[data-splash-layout="wide"] .splash-intro-video {
+  object-fit: cover;
+}
+html[data-splash-layout="wide"] .splash-intro-video:not([src]) {
+  visibility: hidden;
 }

@@ -122,7 +122,7 @@ const ScratchLottery: React.FC<ScratchLotteryProps> = ({
       >
         <div className="relative flex h-40 w-56 items-center justify-center overflow-visible bg-transparent">
           {isAssignedView && (
-            <span className="text-5xl font-black text-[var(--ink-black)] drop-shadow-[0_6px_0_rgba(236,126,0,0.16)]">
+            <span className="text-5xl font-black text-[var(--ink-black)] drop-shadow-[0_6px_0_var(--xmas-green-soft)]">
               {displayResult}조
             </span>
           )}
@@ -140,7 +140,7 @@ const ScratchLottery: React.FC<ScratchLotteryProps> = ({
               aria-label="점심조 뽑기"
             >
               <Image
-                src="/images/meal-sticker.webp"
+                src="/images/christmas/gingerbread.webp"
                 alt=""
                 width={112}
                 height={112}
@@ -164,15 +164,15 @@ const ScratchLottery: React.FC<ScratchLotteryProps> = ({
           {phase === "revealed" && (
             <>
               <Image
-                src="/images/meal-sticker.webp"
+                src="/images/christmas/gingerbread.webp"
                 alt=""
                 width={112}
                 height={112}
                 className="lunch-poof pointer-events-none absolute h-28 w-28 object-contain drop-shadow-[0_12px_24px_rgba(236,126,0,0.24)]"
                 draggable={false}
               />
-              <span className="lunch-ring pointer-events-none absolute left-1/2 top-1/2 h-16 w-16 rounded-full border-4 border-[rgba(236,126,0,0.45)]" />
-              <span className="lunch-burst absolute text-5xl font-black text-[var(--ink-black)] drop-shadow-[0_6px_0_rgba(236,126,0,0.16)]">
+              <span className="lunch-ring pointer-events-none absolute left-1/2 top-1/2 h-16 w-16 rounded-full border-4 border-[rgba(31,122,77,0.45)]" />
+              <span className="lunch-burst absolute text-5xl font-black text-[var(--ink-black)] drop-shadow-[0_6px_0_var(--xmas-green-soft)]">
                 {result}조
               </span>
             </>
@@ -184,7 +184,7 @@ const ScratchLottery: React.FC<ScratchLotteryProps> = ({
             phase === "idle"
               ? "text-[var(--granite)]"
               : phase === "shaking"
-                ? "animate-pulse text-[var(--signal-orange)]"
+                ? "animate-pulse text-[var(--xmas-red)]"
                 : phase === "revealed"
                   ? "text-[var(--ink-black)]"
                   : "text-[var(--danger-text)]"
@@ -193,8 +193,8 @@ const ScratchLottery: React.FC<ScratchLotteryProps> = ({
           {phase === "idle" &&
             (isAssignedView
               ? "이번 주 내 조입니다."
-              : "스티커를 클릭해 점심조를 배정하세요.")}
-          {phase === "shaking" && "과연.."}
+              : "그림을 눌러 점심조를 배정하세요.")}
+          {phase === "shaking" && "과연…"}
           {phase === "revealed" && "배정되었습니다!"}
           {phase === "error" && errorMessage}
         </p>
@@ -212,16 +212,16 @@ const ScratchLottery: React.FC<ScratchLotteryProps> = ({
           <div className="w-full max-w-[300px]">
             <div className="rounded-[18px] bg-[rgba(244,244,244,0.58)] p-3">
               <p className="mb-2 text-xs font-semibold text-[var(--granite)]">
-                {displayResult}조 멤버
+                {displayResult}조 인원
               </p>
               {groupMembers.length > 0 ? (
                 <div className="flex max-h-16 flex-wrap gap-1.5 overflow-y-auto">
                   {groupMembers.map((member, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-1 text-xs font-medium text-[var(--granite)]"
+                      className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-1 text-xs font-medium text-[var(--granite)]"
                     >
-                      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[rgba(236,126,0,0.12)] text-xs font-bold text-[#9a4f00]">
+                      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--whisper-cream)] text-xs font-bold text-[var(--granite)]">
                         {member.charAt(0)}
                       </span>
                       {member}
@@ -230,7 +230,7 @@ const ScratchLottery: React.FC<ScratchLotteryProps> = ({
                 </div>
               ) : (
                 <p className="text-xs text-[var(--slate-gray)]">
-                  멤버 정보를 불러오는 중...
+                  인원 정보를 불러오는 중…
                 </p>
               )}
             </div>

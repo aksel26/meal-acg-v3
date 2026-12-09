@@ -4,14 +4,46 @@ import { Alert, AlertDescription } from "@repo/ui/src/alert";
 import { Button } from "@repo/ui/src/button";
 import { Checkbox } from "@repo/ui/src/checkbox";
 import { Input } from "@repo/ui/src/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@repo/ui/src/input-group";
 import { Label } from "@repo/ui/src/label";
-import { Loader2 } from "@repo/ui/icons";
+import { Eye, EyeOff, Loader2 } from "@repo/ui/icons";
 import { motion } from "motion/react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import PWAInstallPrompt from "./components/PWAInstallPrompt";
 import { useUserStore } from "@/stores/userStore";
+
+// 크리스마스 장식은 위치가 무작위라 서버 렌더에서 뺀다
+const ChristmasBackDecor = dynamic(
+  () => import("@/components/ChristmasDecor").then((mod) => mod.ChristmasBackDecor),
+  { ssr: false },
+);
+const ChristmasLoginTitleDecor = dynamic(
+  () => import("@/components/ChristmasDecor").then((mod) => mod.ChristmasLoginTitleDecor),
+  { ssr: false },
+);
+const ChristmasLoginPanelDecor = dynamic(
+  () => import("@/components/ChristmasDecor").then((mod) => mod.ChristmasLoginPanelDecor),
+  { ssr: false },
+);
+const ChristmasLoginHeroImage = dynamic(
+  () => import("@/components/ChristmasDecor").then((mod) => mod.ChristmasLoginHeroImage),
+  { ssr: false },
+);
+
+// 로그인 카드가 아래에서 올라오며 나타나는 움직임
+const ENTRANCE_TRANSITION = {
+  duration: 0.55,
+  delay: 0.05,
+  ease: [0.16, 1, 0.3, 1],
+} as const;
 
 const REMEMBER_LOGIN_KEY = "acg:user:remember-login";
 const REMEMBERED_CREDENTIALS_KEY = "acg:user:remembered-credentials";
@@ -20,6 +52,7 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [rememberCredentials, setRememberCredentials] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     id: "",
     password: "",
@@ -118,55 +151,67 @@ export default function HomePage() {
     <>
       <PWAInstallPrompt />
 
-      <div className="min-h-dvh bg-white">
+      {/* isolate: 흐린 장식(-z-10)이 body 배경에 가려지지 않고 이 빨간 배경 위에 그려지게 한다 */}
+      <div className="relative isolate min-h-dvh bg-[var(--xmas-login-bg)]">
+        <ChristmasBackDecor showOnMobile />
         <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 py-6 sm:px-8 lg:px-10">
           <header className="flex items-center justify-between">
+            {/* 크리스마스 로고: 흰 글자 + 산타 모자(빨간 배경용). 모자 높이만큼 커져서 글자 크기를 전과 비슷하게 두려고 h-10으로 둔다 */}
             <Image
-              src="/images/ACG_LOGO_GRAY.png"
+              src="/images/acg-logo-xmas-white.svg"
               alt="ACG"
-              width={88}
-              height={28}
+              width={91}
+              height={40}
               priority
-              className="h-7 w-auto"
+              unoptimized
+              className="h-10 w-auto"
             />
-            <p className="text-xs font-medium text-[var(--slate-gray)]">
+            <p className="text-xs font-medium text-[rgba(255,255,255,0.85)]">
               ACG 복지관리
             </p>
           </header>
 
-          <main className="grid flex-1 items-center gap-12 py-10 md:grid-cols-2 lg:gap-20">
-            <motion.section
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.05,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="order-2 md:order-1"
+          <main className="flex flex-1 items-center justify-center py-10">
+            {/*
+              흰 유리 카드. PC(1024px 이상)는 왼쪽 로그인 폼과 오른쪽 소개 패널을 함께 감싸고, 그보다 좁으면 폼만 담는다.
+              카드는 위치만 움직이고 투명도 변화는 안쪽 내용에만 준다.
+              조상 요소의 opacity가 1보다 작으면 backdrop-filter가 뒤 장식을 보지 못해 흐림이 사라진다.
+              맨 위 제목 장식이 카드 위로 살짝 걸치도록 overflow-hidden은 주지 않는다.
+              안쪽 여백은 화면 너비에 따라 32~48px. 반응형 클래스(sm:p-*)는 @repo/ui 스타일에 덮여서 clamp 하나로 정한다.
+            */}
+            <motion.div
+              initial={{ y: 28 }}
+              animate={{ y: 0 }}
+              transition={ENTRANCE_TRANSITION}
+              className="login-glass-card w-full max-w-[460px] rounded-[28px] p-[clamp(2rem,8vw,3rem)] lg:grid lg:max-w-[1040px] lg:grid-cols-2 lg:items-center lg:gap-16"
             >
-              <div className="mx-auto w-full max-w-sm md:mx-0">
+              <motion.section
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={ENTRANCE_TRANSITION}
+              >
                 <div className="mb-10 space-y-3">
-                  <h1 className="font-display text-4xl font-medium leading-tight text-[var(--ink-black)]">
-                    사내 복지를,
-                    <br />더 똑똑하게
-                  </h1>
-                  <p className="text-sm leading-6 text-[var(--granite)]">
-                    복지포인트, 식대, Monthly커피, 점심조까지 한 곳에서
-                    확인하고 관리하세요.
-                  </p>
+                  {/* 장식이 글자 끝을 기준으로 놓이도록 제목 너비만큼만 감싼다 */}
+                  <div className="relative inline-block">
+                    <h1 className="font-display text-4xl font-medium leading-tight text-[var(--ink-black)]">
+                      ACG 복지를,
+                      <br />더 똑똑하게
+                    </h1>
+                    {/* PC에서는 이 장식을 숨기고 오른쪽 소개 패널로 옮겨 크게 띄운다(아래 style) */}
+                    <div className="login-title-decor">
+                      <ChristmasLoginTitleDecor />
+                    </div>
+                  </div>
                 </div>
 
+                {/* 입력칸 이름은 화면에서 빼고(안내 문구로 충분하다) 화면 읽기 프로그램용으로만 남긴다 */}
                 <form onSubmit={handleLogin} className="space-y-5">
                   <div className="space-y-2">
-                    <Label
-                      className="text-xs font-medium text-[var(--granite)]"
-                      htmlFor="id"
-                    >
+                    <Label className="sr-only" htmlFor="id">
                       아이디
                     </Label>
                     <Input
-                      className="input-premium text-sm"
+                      className="input-premium"
                       id="id"
                       name="id"
                       type="text"
@@ -178,22 +223,32 @@ export default function HomePage() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label
-                      className="text-xs font-medium text-[var(--granite)]"
-                      htmlFor="password"
-                    >
+                    <Label className="sr-only" htmlFor="password">
                       비밀번호
                     </Label>
-                    <Input
-                      className="input-premium text-sm"
-                      id="password"
-                      name="password"
-                      type="password"
-                      value={formData.password}
-                      onChange={handleInputChange}
-                      placeholder="비밀번호를 입력하세요"
-                      required
-                    />
+                    {/* 오른쪽 눈 버튼으로 비밀번호를 보이거나 가린다. 겉모양은 .input-premium-group(globals.css) */}
+                    <InputGroup className="input-premium-group">
+                      <InputGroupInput
+                        id="password"
+                        name="password"
+                        type={showPassword ? "text" : "password"}
+                        value={formData.password}
+                        onChange={handleInputChange}
+                        placeholder="비밀번호를 입력하세요"
+                        required
+                      />
+                      <InputGroupAddon align="inline-end">
+                        <InputGroupButton
+                          size="icon-sm"
+                          className="rounded-full text-[var(--slate-gray)] hover:bg-[rgba(25,28,31,0.06)] hover:text-[var(--ink-black)]"
+                          aria-label="비밀번호 보기"
+                          aria-pressed={showPassword}
+                          onClick={() => setShowPassword((prev) => !prev)}
+                        >
+                          {showPassword ? <EyeOff /> : <Eye />}
+                        </InputGroupButton>
+                      </InputGroupAddon>
+                    </InputGroup>
                   </div>
 
                   <div className="flex items-center gap-2.5">
@@ -203,11 +258,11 @@ export default function HomePage() {
                       onCheckedChange={(checked) =>
                         setRememberCredentials(checked === true)
                       }
-                      className="border-[rgba(25,28,31,0.18)] data-[state=checked]:border-[var(--ink-black)] data-[state=checked]:bg-[var(--ink-black)]"
+                      className="border-[rgba(25,28,31,0.18)] data-[state=checked]:border-[var(--xmas-green)] data-[state=checked]:bg-[var(--xmas-green)]"
                     />
                     <label
                       htmlFor="rememberCredentials"
-                      className="cursor-pointer select-none text-sm font-medium text-[var(--granite)]"
+                      className="cursor-pointer text-sm font-medium text-[var(--granite)]"
                     >
                       아이디/비밀번호 기억하기
                     </label>
@@ -226,64 +281,62 @@ export default function HomePage() {
 
                   <Button
                     type="submit"
-                    className="btn-primary h-[3.25rem] w-full"
+                    className="btn-primary btn-green h-[3.25rem] w-full"
                     disabled={loading}
                   >
                     {loading ? (
                       <span className="flex items-center justify-center gap-2">
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        로그인 중...
+                        로그인 중…
                       </span>
                     ) : (
                       "로그인"
                     )}
                   </Button>
                 </form>
-              </div>
-            </motion.section>
+              </motion.section>
 
-            <motion.section
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.12,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="landing-hero-panel order-1 min-h-[360px] flex-col items-center justify-center text-center md:order-2"
-            >
-              <div className="relative h-56 w-56 overflow-hidden bg-[var(--whisper-cream)] sm:h-64 sm:w-64">
-                <Image
-                  src="/images/coffee-tea-2.png"
-                  alt=""
-                  fill
-                  priority
-                  className="object-cover"
-                />
-              </div>
+              <motion.section
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.55,
+                  delay: 0.12,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="landing-hero-panel relative min-h-[360px] flex-col items-center justify-center text-center"
+              >
+                {/* 크리스마스 그림 하나를 열 때마다 무작위로 보여 준다. 그림이 늦게 떠도 자리가 흔들리지 않게 크기(240px)를 먼저 잡아 둔다 */}
+                <div className="h-60 w-60">
+                  <ChristmasLoginHeroImage />
+                </div>
 
-              <p className="mt-8 max-w-sm font-display text-3xl font-medium leading-tight text-[var(--ink-black)]">
-                포인트부터 Monthly커피까지 빠르게.
-              </p>
-              <p className="mt-3 max-w-sm text-sm leading-6 text-[var(--granite)]">
-                ACG 복지관리에서 식대 기록, 복지포인트, Monthly커피, 점심조
-                흐름까지 자연스럽게 이어집니다.
-              </p>
-            </motion.section>
+                <ChristmasLoginPanelDecor />
+
+                <p className="mt-8 max-w-sm text-balance break-keep font-display text-3xl font-medium leading-tight text-[var(--ink-black)]">
+                  복지포인트부터 음료취합까지 빠르게.
+                </p>
+              </motion.section>
+            </motion.div>
           </main>
         </div>
       </div>
 
+      {/* 유틸리티(hidden·lg:flex)는 @repo/ui 스타일에 덮여서 소개 패널과 제목 장식의 표시 여부는 여기서 정한다 */}
       <style>{`
-        @media (max-width: 767px) {
+        @media (max-width: 1023px) {
           .landing-hero-panel {
             display: none !important;
           }
         }
 
-        @media (min-width: 768px) {
+        @media (min-width: 1024px) {
           .landing-hero-panel {
             display: flex !important;
+          }
+
+          .login-title-decor {
+            display: none !important;
           }
         }
       `}</style>

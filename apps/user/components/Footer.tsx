@@ -23,7 +23,7 @@ export function Footer({ className = "", variant = "default" }: FooterProps) {
       <footer className={`w-full ${className}`}>
         <div className="card-premium flex flex-col gap-3 px-4 py-3 text-[var(--ink-black)] sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <SupportMessage className="text-sm leading-5 text-[var(--granite)]" />
+            <SupportMessage className="text-sm leading-snug text-[var(--granite)]" />
           </div>
         </div>
       </footer>

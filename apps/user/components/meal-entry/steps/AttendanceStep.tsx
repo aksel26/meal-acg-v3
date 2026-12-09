@@ -91,7 +91,7 @@ export function AttendanceStep({
               onClick={() => handleSelect(option.value)}
               className={`flex items-center gap-3 py-3.5 px-4 rounded-[16px] transition-colors duration-200 text-left ${
                 isSelected
-                  ? "bg-[var(--ink-black)] text-white"
+                  ? "bg-[var(--xmas-green)] text-white"
                   : "bg-[var(--whisper-cream)] text-[var(--granite)] hover:bg-[var(--soft-bone)]"
               }`}
             >
@@ -106,7 +106,7 @@ export function AttendanceStep({
       {showSaveButton && (
         <div className="space-y-3 pt-2">
           {isNoMealSupport && (
-            <div className="bg-[rgba(236,126,0,0.1)] rounded-[18px] p-4">
+            <div className="bg-[rgba(236,126,0,0.1)] rounded-[16px] p-4">
               <p className="text-sm text-[var(--warning-text)] font-medium">
                 {attendanceConfig[selectedValue]?.shortLabel} 시에는 식대가
                 지원되지 않습니다.
@@ -118,11 +118,8 @@ export function AttendanceStep({
           )}
 
           {isIndividualMeal && (
-            <div className="bg-[var(--whisper-cream)] rounded-[18px] p-4">
-              <p className="text-sm text-[var(--ink-black)] font-medium">
-                개별식사로 기록됩니다.
-              </p>
-              <p className="text-xs text-[var(--granite)] mt-1">
+            <div className="bg-[var(--whisper-cream)] rounded-[16px] p-4">
+              <p className="text-sm text-[var(--granite)]">
                 식대 입력 없이 저장됩니다.
               </p>
             </div>
@@ -132,12 +129,12 @@ export function AttendanceStep({
             type="button"
             onClick={handleSave}
             disabled={isSubmitting}
-            className="w-full py-4 px-4 rounded-full bg-[var(--ink-black)] text-white font-medium hover:bg-[var(--granite)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-4 px-4 rounded-full bg-[var(--xmas-red)] text-white font-medium hover:bg-[var(--xmas-red-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <div className="flex items-center justify-center gap-2">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                저장 중...
+                저장 중…
               </div>
             ) : (
               "저장"

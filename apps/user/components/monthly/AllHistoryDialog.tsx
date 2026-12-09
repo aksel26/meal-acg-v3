@@ -85,13 +85,13 @@ export const AllHistoryDialog = ({
                 initial={{ width: 0 }}
                 animate={{ width: `${completionRate}%` }}
                 transition={{ duration: 1, ease: EASE_OUT_EXPO, delay: 0.2 }}
-                className="h-full rounded-full bg-[var(--ink-black)]"
+                className="h-full rounded-full bg-[var(--xmas-green)]"
               />
             </div>
           )}
         </div>
 
-        <div className="max-h-[50vh] overflow-y-auto px-4 py-4">
+        <div className="max-h-[50vh] overflow-y-auto overscroll-contain px-4 py-4">
           <AnimatePresence mode="wait">
             {isLoading ? (
               <motion.div
@@ -154,7 +154,7 @@ export const AllHistoryDialog = ({
                       className="rounded-[18px] bg-[rgba(244,244,244,0.42)] p-3"
                     >
                       <div className="mb-3 flex items-center justify-between gap-3">
-                        <span className="min-w-0 truncate text-sm font-semibold text-[var(--ink-black)]">
+                        <span className="min-w-0 text-sm font-semibold text-[var(--ink-black)]">
                           {drink}
                         </span>
                         <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-xs font-medium tabular-nums text-[var(--slate-gray)]">
@@ -177,7 +177,7 @@ export const AllHistoryDialog = ({
                               {user.name}
                             </span>
                             {user.memo && (
-                              <span className="truncate text-xs text-[var(--slate-gray)]">
+                              <span className="text-xs text-[var(--slate-gray)]">
                                 ({user.memo})
                               </span>
                             )}

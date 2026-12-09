@@ -15,7 +15,6 @@ import { Tooltip, TooltipTrigger, TooltipContent } from "@repo/ui/src/tooltip";
 import { motion } from "motion/react";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
-import NoDataIcon from "@/public/none.png";
 import Image from "next/image";
 import StateBlock from "@/components/StateBlock";
 import QuickActionsSection from "@/components/dashboard/QuickActionsSection";
@@ -141,7 +140,7 @@ function BudgetRow({
                 ? "bg-[var(--danger)]"
                 : isLow
                   ? "bg-[var(--warning)]"
-                  : "bg-[var(--ink-black)]"
+                  : "bg-[var(--xmas-green)]"
             }`}
           />
         </div>
@@ -244,10 +243,7 @@ function AllUsageRecordsInline({
       <div className="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="break-keep text-base font-medium text-[var(--ink-black)]">
-            전체인원 사용내역
-          </p>
-          <p className="mt-0.5 text-xs text-[var(--slate-gray)]">
-            해당 월 조직 전체 내역
+            전체 사용 내역
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
@@ -331,13 +327,13 @@ function AllUsageRecordsInline({
               {tickerItems.map((record, index) => (
                 <div
                   key={`${record.id}-${index}`}
-                  className="flex h-9 items-center justify-between gap-3 rounded-[12px] bg-[rgba(244,244,244,0.42)] px-3 text-xs"
+                  className="flex min-h-9 items-center justify-between gap-3 rounded-[12px] bg-[rgba(244,244,244,0.42)] px-3 py-2 text-xs"
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <span className="max-w-[4.75rem] truncate text-[var(--ink-black)]">
                       {record.member_name}
                     </span>
-                    <span className="min-w-0 truncate text-[var(--granite)]">
+                    <span className="min-w-0 text-[var(--granite)]">
                       {record.description}
                     </span>
                   </div>
@@ -731,7 +727,7 @@ export default function Points() {
                   {/* Header */}
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <h1 className="text-base text-[var(--ink-black)]">
+                      <h1 className="text-lg text-[var(--ink-black)]">
                         복지포인트{isManager ? " · 활동비" : ""}
                       </h1>
                       <span onClick={(e) => e.stopPropagation()}>
@@ -739,7 +735,7 @@ export default function Points() {
                       </span>
                     </div>
                     <span className="flex items-center gap-0.5 text-sm text-[var(--ink-black)]">
-                      팀별 활동비 내역
+                      활동비 현황
                       <ChevronRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -856,10 +852,10 @@ export default function Points() {
               {isManager && (
                 <Popover>
                   <PopoverTrigger asChild>
-                    <button className="relative h-8.5 w-8.5 flex items-center justify-center rounded-[8px] bg-white border border-input">
+                    <button className="relative h-11 w-11 flex items-center justify-center rounded-md bg-white">
                       <ListFilter className="w-4 h-4 text-[var(--granite)]" />
                       {typeFilter !== "all" && (
-                        <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[var(--signal-orange)]" />
+                        <span className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[var(--xmas-green)]" />
                       )}
                     </button>
                   </PopoverTrigger>
@@ -876,7 +872,7 @@ export default function Points() {
                         onClick={() => setTypeFilter(option.value)}
                         className={`w-full text-left px-3 py-2 text-sm rounded-[8px] transition-colors ${
                           typeFilter === option.value
-                            ? "bg-[var(--whisper-cream)] font-medium text-[var(--ink-black)]"
+                            ? "bg-[var(--xmas-green-light)] font-medium text-[var(--xmas-green-text)]"
                             : "text-[var(--granite)] hover:bg-[var(--soft-bone)]"
                         }`}
                       >
@@ -892,7 +888,7 @@ export default function Points() {
           <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden">
             {/* Add New Point */}
             <button
-              className="w-full py-3 bg-white rounded-[24px] text-sm font-medium text-[var(--ink-black)] flex items-center justify-center gap-2 border border-dashed border-[rgba(25,28,31,0.2)] hover:border-[var(--ink-black)] hover:bg-[rgba(22,51,0,0.05)] active:bg-[rgba(22,51,0,0.08)] transition-colors"
+              className="w-full py-3 bg-white rounded-[24px] text-sm font-medium text-[var(--ink-black)] flex items-center justify-center gap-2 border border-dashed border-[rgba(25,28,31,0.2)] hover:border-[var(--ink-black)] hover:bg-[var(--whisper-cream)] active:bg-[var(--soft-bone)] transition-colors"
               onClick={handleAddNewPoint}
             >
               <Plus className="w-4 h-4" />새 내역 추가
@@ -926,7 +922,7 @@ export default function Points() {
               <div className="card-premium flex min-h-0 flex-1 flex-col items-center justify-center py-12 text-center">
                 <div className="empty-icon-waddle mx-auto mb-3 h-[54px] w-[54px] opacity-80">
                   <Image
-                    src={NoDataIcon}
+                    src="/images/christmas/snowman.webp"
                     alt="No Data"
                     width={54}
                     height={54}
@@ -977,10 +973,10 @@ export default function Points() {
                       onClick={() => handleEditPoint(record)}
                     >
                       <div className="flex items-start justify-between gap-4">
-                        <p className="text-[15px] font-medium text-[var(--ink-black)] flex-1 min-w-0 truncate">
+                        <p className="text-sm font-medium text-[var(--ink-black)] flex-1 min-w-0">
                           {record.description}
                         </p>
-                        <p className="text-[15px] font-semibold text-[var(--ink-black)] tabular-nums shrink-0">
+                        <p className="text-sm font-semibold text-[var(--ink-black)] tabular-nums shrink-0">
                           {record.amount.toLocaleString()}원
                         </p>
                       </div>

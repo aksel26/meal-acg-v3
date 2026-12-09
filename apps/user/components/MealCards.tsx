@@ -3,6 +3,7 @@ import dayjs from "dayjs";
 import "dayjs/locale/ko";
 import { motion } from "motion/react";
 import { EASE_OUT_EXPO } from "@/lib/motion";
+import { useHolidays } from "@/hooks/useHolidays";
 
 dayjs.locale("ko");
 
@@ -45,7 +46,7 @@ const mealStyles: Record<MealType, { dot: string }> = {
     dot: "bg-[#7c5cff]",
   },
   lunch: {
-    dot: "bg-[var(--ink-black)]",
+    dot: "bg-[var(--xmas-green)]",
   },
   dinner: {
     dot: "bg-[#3b82f6]",
@@ -68,6 +69,18 @@ export function MealCards({
     const dateString = dayjs(selectedDate).format("YYYY-MM-DD");
     return mealData.find((meal) => meal.date === dateString) || null;
   }, [selectedDate, mealData]);
+
+  // 달력 칸은 공휴일 이름을 잘라 보여 주므로, 고른 날의 이름 전체는 여기서 보여 준다.
+  // Calendar.tsx와 같은 인자로 불러 같은 캐시를 쓴다
+  const { data: holidayData = [] } = useHolidays(
+    selectedDate ? selectedDate.getMonth() + 1 : 0,
+    selectedDate ? selectedDate.getFullYear() : 0,
+  );
+  const holidayName = selectedDate
+    ? holidayData.find(
+        (holiday) => holiday.date === dayjs(selectedDate).format("YYYY-MM-DD"),
+      )?.name ?? null
+    : null;
 
   const formatDate = (date: Date) => dayjs(date).format("M월 D일 (ddd)");
 
@@ -149,6 +162,11 @@ export function MealCards({
           <span className="block text-base font-medium tracking-normal text-[var(--ink-black)]">
             {formatDate(selectedDate)}
           </span>
+          {holidayName && (
+            <span className="mt-0.5 block text-xs text-[var(--danger-text)]">
+              {holidayName}
+            </span>
+          )}
         </div>
         {currentMealData?.attendance &&
           !currentMealData.attendance.includes("근무") && (

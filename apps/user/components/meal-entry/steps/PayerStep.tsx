@@ -47,14 +47,11 @@ export function PayerStep() {
 
   return (
     <motion.div {...stepMotion} className="space-y-4">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-center justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <h3 className="text-lg font-medium text-[var(--ink-black)]">
             누가 결제했나요?
           </h3>
-          <p className="text-sm text-[var(--slate-gray)]">
-            결제자 이름을 입력하거나 선택해주세요
-          </p>
         </div>
         <MealCompanionsTitleButton />
       </div>
@@ -98,7 +95,7 @@ export function PayerStep() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
           onClick={() => completeStep("payer")}
-          className="w-full py-3.5 px-4 rounded-full bg-[var(--ink-black)] text-white font-medium hover:bg-[var(--granite)] transition-colors"
+          className="w-full py-4 px-4 rounded-full bg-[var(--xmas-red)] text-white font-medium hover:bg-[var(--xmas-red-hover)] transition-colors"
         >
           다음
         </motion.button>

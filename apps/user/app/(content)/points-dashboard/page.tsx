@@ -128,7 +128,7 @@ export default function PointsDashboard() {
             <p className="text-lg font-bold tabular-nums text-[var(--ink-black)]">{usageRate}%</p>
             <div className="mt-2 h-1.5 bg-[var(--whisper-cream)] rounded-full overflow-hidden">
               <div
-                className="h-full bg-[var(--ink-black)] rounded-full transition-[width] duration-300"
+                className="h-full bg-[var(--xmas-green)] rounded-full transition-[width] duration-300"
                 style={{ width: `${Math.min(usageRate, 100)}%` }}
               />
             </div>

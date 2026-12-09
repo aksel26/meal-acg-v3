@@ -14,7 +14,7 @@ const EMPTY_MEAL_DATA: MealData[] = [];
 
 const mealIndicatorStyles = {
   breakfast: "bg-[#7c5cff]",
-  lunch: "bg-[var(--ink-black)]",
+  lunch: "bg-[var(--xmas-green)]",
   dinner: "bg-[#3b82f6]",
   individualLunch: "border border-[var(--signal-orange)] bg-transparent",
 } as const;
@@ -219,7 +219,7 @@ export default function CalendarComponent({
     >
       <div className="mb-4 flex items-center justify-between gap-3 px-0.5 sm:px-1 lg:mb-3">
         <div className="flex min-w-0 items-baseline gap-2">
-          <span className="font-display text-[1.75rem] font-medium text-[var(--ink-black)] lg:text-[1.6rem]">
+          <span className="font-display text-2xl font-medium text-[var(--ink-black)]">
             {currentMonth}월
           </span>
           <span className="text-sm text-[var(--slate-gray)] lg:text-xs">{currentYear}</span>

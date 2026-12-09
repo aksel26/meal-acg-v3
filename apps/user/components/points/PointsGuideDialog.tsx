@@ -15,7 +15,7 @@ function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
       <span className="shrink-0 text-xs text-[var(--slate-gray)]">
         {label}
       </span>
-      <span className="text-right text-[13px] font-medium text-[var(--ink-black)]">
+      <span className="text-right text-sm font-medium text-[var(--ink-black)]">
         {value}
       </span>
     </div>
@@ -24,7 +24,7 @@ function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
 
 function GuideBullet({ children }: { children: React.ReactNode }) {
   return (
-    <li className="flex gap-2 text-[13px] leading-5 text-[var(--granite)]">
+    <li className="flex gap-2 text-sm leading-normal text-[var(--granite)]">
       <span className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--slate-gray)]/35" />
       <span>{children}</span>
     </li>
@@ -45,12 +45,9 @@ export function PointsGuideDialog() {
           <DialogTitle className="text-center text-lg font-medium text-[var(--ink-black)]">
             복지포인트 & 활동비 가이드
           </DialogTitle>
-          <p className="mt-1 text-center text-xs text-[var(--slate-gray)]">
-            지급 기준과 사용 범위를 빠르게 확인하세요
-          </p>
         </DialogHeader>
 
-        <div className="flex-1 space-y-4 overflow-y-auto px-5 pb-5">
+        <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 pb-5">
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-[18px] bg-[rgba(244,244,244,0.58)] p-3">
               <p className="text-xs text-[var(--granite)]">복지포인트</p>
@@ -71,7 +68,7 @@ export function PointsGuideDialog() {
           {/* 복지포인트 */}
           <section className="rounded-[18px] bg-[rgba(244,244,244,0.58)] p-4">
             <div className="flex items-center gap-2 mb-2.5">
-              <h3 className="text-[15px] font-medium text-[var(--ink-black)]">
+              <h3 className="text-base font-medium text-[var(--ink-black)]">
                 복지포인트
               </h3>
               <span className="rounded-full bg-white/70 px-2 py-0.5 text-xs text-[var(--granite)]">
@@ -96,7 +93,7 @@ export function PointsGuideDialog() {
           {/* 활동비 */}
           <section className="rounded-[18px] bg-[rgba(244,244,244,0.58)] p-4">
             <div className="flex items-center gap-2 mb-2.5">
-              <h3 className="text-[15px] font-medium text-[var(--ink-black)]">
+              <h3 className="text-base font-medium text-[var(--ink-black)]">
                 활동비
               </h3>
               <span className="rounded-full bg-white/70 px-2 py-0.5 text-xs text-[var(--granite)]">
@@ -104,7 +101,7 @@ export function PointsGuideDialog() {
               </span>
             </div>
             <div className="space-y-3">
-              <p className="text-[13px] leading-5 text-[var(--granite)]">
+              <p className="text-sm leading-normal text-[var(--granite)]">
                 팀원 사기 증진을 위한{" "}
                 <span className="font-medium text-[var(--ink-black)]">
                   회식 · 식대 · 음료
@@ -113,7 +110,7 @@ export function PointsGuideDialog() {
               </p>
               <div className="space-y-2 rounded-[16px] bg-white/65 p-3">
                 <InfoRow label="팀장" value="본인 포함 1인당 15만원" />
-                <div className="rounded-[12px] bg-[rgba(244,244,244,0.75)] px-3 py-2 text-xs leading-5 text-[var(--granite)]">
+                <div className="rounded-[12px] bg-[rgba(244,244,244,0.75)] px-3 py-2 text-xs leading-relaxed text-[var(--granite)]">
                   <span className="font-medium text-[var(--ink-black)]">
                     P&C팀 팀장
                   </span>
@@ -129,7 +126,7 @@ export function PointsGuideDialog() {
           {/* 공통 안내 */}
           <section className="rounded-[18px] bg-[rgba(244,244,244,0.58)] p-4">
             <div className="flex items-center gap-2 mb-2.5">
-              <h3 className="text-[15px] font-medium text-[var(--ink-black)]">
+              <h3 className="text-base font-medium text-[var(--ink-black)]">
                 공통 안내
               </h3>
             </div>

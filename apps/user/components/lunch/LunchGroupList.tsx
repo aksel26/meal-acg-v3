@@ -153,8 +153,8 @@ const LunchGroupList: React.FC<LunchGroupListProps> = ({
               delay: index * 0.05,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className={`card-premium overflow-hidden ${
-              isMyTeamHighlight ? "ring-1 ring-[rgba(25,28,31,0.24)]" : ""
+            className={`card-premium overflow-hidden border ${
+              isMyTeamHighlight ? "border-[var(--xmas-green)]" : "border-transparent"
             } ${onTeamClick ? "cursor-pointer" : ""}`}
             onClick={() =>
               onTeamClick?.(
@@ -170,7 +170,7 @@ const LunchGroupList: React.FC<LunchGroupListProps> = ({
                   <span
                     className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                       isMyTeamHighlight
-                        ? "bg-[var(--ink-black)] text-white"
+                        ? "bg-[var(--xmas-green)] text-white"
                         : "bg-[var(--whisper-cream)] text-[var(--granite)]"
                     }`}
                   >
@@ -181,7 +181,7 @@ const LunchGroupList: React.FC<LunchGroupListProps> = ({
                   </span>
                 </div>
                 {isMyTeamHighlight && (
-                  <span className="rounded-full bg-[rgba(236,126,0,0.12)] px-2.5 py-1 text-xs font-medium text-[#9a4f00]">
+                  <span className="rounded-full bg-[var(--xmas-green-soft)] px-2.5 py-1 text-xs font-medium text-[var(--xmas-green-text)]">
                     내 조
                   </span>
                 )}
@@ -230,7 +230,7 @@ const LunchGroupList: React.FC<LunchGroupListProps> = ({
                       <div
                         className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium ${
                           isMe
-                            ? "bg-[var(--ink-black)] text-white"
+                            ? "bg-[var(--xmas-green)] text-white"
                             : "bg-white text-[var(--granite)]"
                         }`}
                       >

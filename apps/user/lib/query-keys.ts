@@ -115,6 +115,11 @@ export const queryKeys = {
     members: ["points", "members"] as const,
     vendors: (memberId: string) => ["points", "vendors", memberId] as const,
   },
+
+  // 크리스마스 트리 장식 (전 직원 공유)
+  xmasTree: {
+    ornaments: ["xmasTree", "ornaments"] as const,
+  },
 } as const;
 
 // 타입 유틸리티 함수들

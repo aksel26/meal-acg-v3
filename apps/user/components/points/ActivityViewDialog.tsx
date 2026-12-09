@@ -529,7 +529,7 @@ function LegendRow({
                   ))}
                 </div>
               ) : usageRecords.length > 0 ? (
-                <div className="space-y-1 max-h-60 overflow-y-auto">
+                <div className="space-y-1 max-h-60 overflow-y-auto overscroll-contain">
                   {usageRecords.map((record) => {
                     const recordDate = dayjs(record.used_at);
                     const dayOfWeekMap: Record<number, string> = {
@@ -549,7 +549,7 @@ function LegendRow({
                         className="flex justify-between items-center p-2.5 rounded-[12px] bg-gray-50 text-xs"
                       >
                         <div className="flex-1 min-w-0">
-                          <p className="font-medium text-gray-800 truncate">
+                          <p className="font-medium text-gray-800">
                             {record.description}
                           </p>
                           <p className="text-xs text-[var(--slate-gray)] mt-0.5">
@@ -566,7 +566,7 @@ function LegendRow({
                 </div>
               ) : (
                 <div className="text-center py-6 text-[var(--slate-gray)]">
-                  <p className="text-xs">이 달에 사용 내역이 없습니다.</p>
+                  <p className="text-xs">이 달 사용 내역이 없습니다.</p>
                 </div>
               )}
             </div>

@@ -810,9 +810,6 @@ function DrinkSelectionView({
 }
 
 // ─── 메인 페이지 ──────────────────────────────────────────────
-// TODO(임시 미리보기): 열린 취합이 없을 때 화면을 보려고 목록을 비움. 확인 후 되돌릴 것
-const PREVIEW_EMPTY = true;
-
 const MonthlyDrink = () => {
   const {
     data: collections,
@@ -822,10 +819,7 @@ const MonthlyDrink = () => {
   } = useCollections();
   const [selectedCollection, setSelectedCollection] =
     useState<DrinkCollectionItem | null>(null);
-  const visibleCollections = useMemo<DrinkCollectionItem[]>(
-    () => (PREVIEW_EMPTY ? [] : collections || []),
-    [collections],
-  );
+  const visibleCollections = useMemo(() => collections || [], [collections]);
   const hasCollections = visibleCollections.length > 0;
   const showsTwoColumns = collectionsLoading || hasCollections;
 

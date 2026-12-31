@@ -30,7 +30,6 @@ import { toast } from "@repo/ui/src/sonner";
 import Image from "next/image";
 import ClickSpark, { type ClickSparkHandle } from "@/components/ClickSpark/ClickSpark";
 import StateBlock from "@/components/StateBlock";
-import XmasTreeEmptyState from "@/components/xmas-tree/XmasTreeEmptyState";
 
 // 3일 이내 생성된 취합 건은 NEW 표시
 function isNewCollection(createdAt: string) {
@@ -442,13 +441,6 @@ function EmptyCollectionsState() {
   );
 }
 
-// 크리스마스 기간에는 숭이 대신 트리 꾸미기를 보여 준다. 테마를 걷을 때 false로 되돌린다
-const XMAS_TREE_ENABLED = true;
-
-function NoCollectionsState() {
-  return XMAS_TREE_ENABLED ? <XmasTreeEmptyState /> : <EmptyCollectionsState />;
-}
-
 // ─── 취합 건 리스트 (1단계) ───────────────────────────────────
 function CollectionListView({
   collections,
@@ -476,7 +468,7 @@ function CollectionListView({
             ))}
           </div>
         ) : collections.length === 0 ? (
-          <NoCollectionsState />
+          <EmptyCollectionsState />
         ) : (
           <div className="space-y-2">
             {collections.map((col, index) => (
@@ -486,9 +478,9 @@ function CollectionListView({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.04 }}
                 onClick={() => onSelect(col)}
-                className={`group w-full rounded-[18px] px-4 py-3 text-left transition-colors hover:bg-[var(--xmas-green)] hover:text-white active:scale-[0.96] ${
+                className={`group w-full rounded-[18px] px-4 py-3 text-left transition-colors hover:bg-[var(--ink-black)] hover:text-white active:scale-[0.96] ${
                   selectedCollectionId === col.id
-                    ? "bg-[var(--xmas-green)] text-white"
+                    ? "bg-[var(--ink-black)] text-white"
                     : "bg-[rgba(244,244,244,0.58)]"
                 }`}
               >
@@ -639,7 +631,7 @@ function DrinkSelectionView({
                 }}
                 className={`flex min-h-11 w-full items-center justify-between rounded-[18px] px-4 py-3 text-sm font-medium transition-colors ${
                   isMyDrink || isMyCustomDrink
-                    ? "bg-[var(--xmas-green-light)] text-[var(--xmas-green-text)]"
+                    ? "bg-[rgba(236,126,0,0.1)] text-[var(--ink-black)]"
                     : isNoSelection
                       ? "bg-[rgba(244,244,244,0.58)] text-[var(--slate-gray)]"
                       : "bg-[rgba(244,244,244,0.58)] text-[var(--granite)] hover:bg-[var(--whisper-cream)]"
@@ -655,7 +647,7 @@ function DrinkSelectionView({
                 </span>
                 {(isMyDrink || isMyCustomDrink) && (
                   <Check
-                    className="h-4 w-4 shrink-0 text-[var(--xmas-green-text)]"
+                    className="h-4 w-4 shrink-0 text-[#9a4f00]"
                     strokeWidth={3}
                   />
                 )}
@@ -714,19 +706,19 @@ function DrinkSelectionView({
                 <div className="skeleton h-5 w-32" />
               </div>
             ) : myDrink ? (
-              <div className="rounded-[18px] bg-[var(--xmas-green-light)] p-3">
+              <div className="rounded-[18px] bg-[rgba(236,126,0,0.1)] p-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs font-medium text-[var(--xmas-green-text)]">
+                    <p className="text-xs font-medium text-[#9a4f00]">
                       내 선택
                     </p>
                     <p className="mt-0.5 text-sm font-semibold text-[var(--ink-black)]">
                       {myDrink}
                     </p>
                   </div>
-                  <div className="flex h-5 w-5 items-center justify-center rounded-full bg-white">
+                  <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[rgba(236,126,0,0.18)]">
                     <Check
-                      className="h-3 w-3 text-[var(--xmas-green-text)]"
+                      className="h-3 w-3 text-[#9a4f00]"
                       strokeWidth={3}
                     />
                   </div>
@@ -792,7 +784,7 @@ function DrinkSelectionView({
               disabled={
                 isAssigning || (selectedDrink === "기타" && !customDrink.trim())
               }
-              className="h-11 sm:flex-1 bg-[var(--xmas-red)] hover:bg-[var(--xmas-red-hover)] text-white font-semibold rounded-full disabled:opacity-40"
+              className="h-11 sm:flex-1 bg-[var(--ink-black)] hover:opacity-85 text-white font-semibold rounded-full disabled:opacity-40"
             >
               {isAssigning ? "저장 중…" : "이 음료로 신청"}
             </Button>
@@ -847,7 +839,7 @@ const MonthlyDrink = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="card-premium col-span-full min-h-0 overflow-hidden rounded-bl-none"
+          className="card-premium col-span-full min-h-0 overflow-hidden rounded-t-none rounded-bl-none"
         >
           {collectionsError ? (
             <StateBlock
@@ -860,7 +852,7 @@ const MonthlyDrink = () => {
               className="h-full"
             />
           ) : (
-            <NoCollectionsState />
+            <EmptyCollectionsState />
           )}
         </motion.div>
 

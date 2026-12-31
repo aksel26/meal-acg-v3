@@ -4,8 +4,6 @@ import "@repo/ui/styles.css";
 import type { Metadata, Viewport } from "next";
 import QueryProvider from "./providers/QueryProvider"; // 위에서 생성한 Provider 임포트
 import MotionProvider from "./providers/MotionProvider";
-import SplashIntro from "./components/SplashIntro";
-import { SPLASH_DECIDE_SCRIPT } from "@/lib/splash";
 import { Analytics } from "@vercel/analytics/next";
 import dayjs from "dayjs";
 
@@ -55,10 +53,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // 모바일 상단 상태 표시줄 색. 크리스마스 배경 빨강(globals.css --xmas-login-bg)과 맞춘다. 테마를 걷을 때 #191c1f로 되돌린다
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#be2931" },
-    { media: "(prefers-color-scheme: dark)", color: "#be2931" },
+    { media: "(prefers-color-scheme: light)", color: "#191c1f" },
+    { media: "(prefers-color-scheme: dark)", color: "#191c1f" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -68,10 +65,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // <head>의 스플래시 판단 스크립트가 hydration 전에 data-splash 속성을 붙이므로 html의 속성 차이 경고를 끈다
-    <html lang="ko" suppressHydrationWarning>
+    <html lang="ko">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: SPLASH_DECIDE_SCRIPT }} />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -89,7 +84,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Analytics />
         </QueryProvider>
         <Sonner />
-        <SplashIntro />
       </body>
     </html>
   );

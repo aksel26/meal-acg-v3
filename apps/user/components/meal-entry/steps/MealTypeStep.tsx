@@ -51,7 +51,7 @@ export function MealTypeStep() {
               onClick={() => handleSelect(meal.value as "breakfast" | "lunch" | "dinner")}
               className={`relative flex flex-col items-center gap-2 py-5 px-4 rounded-[16px] transition-colors duration-200 ${
                 isSelected
-                  ? "bg-[var(--xmas-green)] text-white"
+                  ? "bg-[var(--ink-black)] text-white"
                   : "bg-[var(--whisper-cream)] text-[var(--granite)] hover:bg-[var(--soft-bone)]"
               }`}
             >

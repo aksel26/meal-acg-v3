@@ -14,7 +14,7 @@ const EMPTY_MEAL_DATA: MealData[] = [];
 
 const mealIndicatorStyles = {
   breakfast: "bg-[#7c5cff]",
-  lunch: "bg-[var(--xmas-green)]",
+  lunch: "bg-[var(--ink-black)]",
   dinner: "bg-[#3b82f6]",
   individualLunch: "border border-[var(--signal-orange)] bg-transparent",
 } as const;

@@ -15,6 +15,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from "@repo/ui/src/tooltip";
 import { motion } from "motion/react";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
+import NoDataIcon from "@/public/none.png";
 import Image from "next/image";
 import StateBlock from "@/components/StateBlock";
 import QuickActionsSection from "@/components/dashboard/QuickActionsSection";
@@ -140,7 +141,7 @@ function BudgetRow({
                 ? "bg-[var(--danger)]"
                 : isLow
                   ? "bg-[var(--warning)]"
-                  : "bg-[var(--xmas-green)]"
+                  : "bg-[var(--ink-black)]"
             }`}
           />
         </div>
@@ -855,7 +856,7 @@ export default function Points() {
                     <button className="relative h-11 w-11 flex items-center justify-center rounded-md bg-white">
                       <ListFilter className="w-4 h-4 text-[var(--granite)]" />
                       {typeFilter !== "all" && (
-                        <span className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[var(--xmas-green)]" />
+                        <span className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[var(--signal-orange)]" />
                       )}
                     </button>
                   </PopoverTrigger>
@@ -872,7 +873,7 @@ export default function Points() {
                         onClick={() => setTypeFilter(option.value)}
                         className={`w-full text-left px-3 py-2 text-sm rounded-[8px] transition-colors ${
                           typeFilter === option.value
-                            ? "bg-[var(--xmas-green-light)] font-medium text-[var(--xmas-green-text)]"
+                            ? "bg-[var(--whisper-cream)] font-medium text-[var(--ink-black)]"
                             : "text-[var(--granite)] hover:bg-[var(--soft-bone)]"
                         }`}
                       >
@@ -922,7 +923,7 @@ export default function Points() {
               <div className="card-premium flex min-h-0 flex-1 flex-col items-center justify-center py-12 text-center">
                 <div className="empty-icon-waddle mx-auto mb-3 h-[54px] w-[54px] opacity-80">
                   <Image
-                    src="/images/christmas/snowman.webp"
+                    src={NoDataIcon}
                     alt="No Data"
                     width={54}
                     height={54}

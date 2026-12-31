@@ -372,7 +372,7 @@ function CalculationResult({
     ? "bg-[var(--danger)]"
     : isLowBalance
       ? "bg-[var(--warning)]"
-      : "bg-[var(--xmas-green)]";
+      : "bg-[var(--ink-black)]";
 
   return (
     <div className="card-premium overflow-hidden lg:flex lg:h-full lg:min-h-0 lg:flex-col">

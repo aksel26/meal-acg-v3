@@ -43,6 +43,7 @@ import {
 import { useUserStore } from "@/stores/userStore";
 import { toast } from "@repo/ui/src/sonner";
 import dayjs from "dayjs";
+import { isPointsClosed, POINTS_CLOSED_MESSAGE } from "@/lib/points-closing";
 
 interface WelfarePoint {
   id: string;
@@ -573,6 +574,10 @@ export default function Points() {
       );
       return;
     }
+    if (isPointsClosed(record.used_at)) {
+      toast(POINTS_CLOSED_MESSAGE);
+      return;
+    }
     setEditingPoint(toEditablePoint(record));
     setIsNewPoint(false);
     setIsEditDialogOpen(true);
@@ -581,6 +586,10 @@ export default function Points() {
   const handleSavePoint = async () => {
     if (!editingPoint || !currentMemberId) return;
     if (isSaving) return;
+    if (isPointsClosed(editingPoint.date)) {
+      toast.error(POINTS_CLOSED_MESSAGE);
+      return;
+    }
 
     const pointType = editingPoint.type === "welfare" ? "welfare" : "activity";
 

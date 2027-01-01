@@ -22,6 +22,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@repo/ui/src/alert-dialog";
+import dayjs from "dayjs";
 import React, { useState, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { AutoCompleteInput } from "@repo/ui/src/autocomplete-input";
@@ -33,6 +34,7 @@ import { useUserStore } from "@/stores/userStore";
 import { toast } from "@repo/ui/src/sonner";
 import { X, ChevronLeft, Check, Pencil, Loader2 } from "@repo/ui/icons";
 import { stepMotion } from "@/lib/motion";
+import { isPointsClosed } from "@/lib/points-closing";
 
 // --- Types ---
 
@@ -675,6 +677,9 @@ export function EditPointDialog({
                       selected={selectedDate}
                       captionLayout="dropdown"
                       onSelect={handleDateSelect}
+                      disabled={(date) =>
+                        isPointsClosed(dayjs(date).format("YYYY-MM-DD"))
+                      }
                       showOutsideDays={false}
                       classNames={{
                         day_selected:

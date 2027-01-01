@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase/client";
+import { isPointsClosed, POINTS_CLOSED_MESSAGE } from "@/lib/points-closing";
 
 // "YYYY-MM" → "YYYY-H1" or "YYYY-H2" 변환
 function toHalfYearPeriod(monthlyPeriod: string): string {
@@ -146,6 +147,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (isPointsClosed(used_at)) {
+      return NextResponse.json({ error: POINTS_CLOSED_MESSAGE }, { status: 403 });
+    }
+
     const supabase = createServiceClient();
     if (!supabase) {
       return NextResponse.json(
@@ -233,7 +238,7 @@ export async function PUT(request: NextRequest) {
     // 검토 완료 여부 확인
     const { data: existing, error: fetchError } = await supabase
       .from("usage_records")
-      .select("id, is_reviewed, review_status, member_id")
+      .select("id, is_reviewed, review_status, member_id, used_at")
       .eq("id", id)
       .single();
 
@@ -249,6 +254,14 @@ export async function PUT(request: NextRequest) {
         { error: "P&C 확인된 내역은 수정할 수 없습니다. P&C에 문의 바랍니다." },
         { status: 403 }
       );
+    }
+
+    // 마감된 내역을 고치거나, 날짜를 마감된 기간으로 옮기는 것을 막는다
+    if (
+      isPointsClosed(existing.used_at) ||
+      (used_at !== undefined && isPointsClosed(used_at))
+    ) {
+      return NextResponse.json({ error: POINTS_CLOSED_MESSAGE }, { status: 403 });
     }
 
     // 수정할 필드만 업데이트 객체에 포함
@@ -347,7 +360,7 @@ export async function DELETE(request: NextRequest) {
     // 검토 완료 여부 확인
     const { data: existing, error: fetchError } = await supabase
       .from("usage_records")
-      .select("id, is_reviewed, review_status, member_id")
+      .select("id, is_reviewed, review_status, member_id, used_at")
       .eq("id", id)
       .single();
 
@@ -363,6 +376,10 @@ export async function DELETE(request: NextRequest) {
         { error: "P&C 확인된 내역은 삭제할 수 없습니다. P&C에 문의 바랍니다." },
         { status: 403 }
       );
+    }
+
+    if (isPointsClosed(existing.used_at)) {
+      return NextResponse.json({ error: POINTS_CLOSED_MESSAGE }, { status: 403 });
     }
 
     if (existing.member_id !== memberId) {
